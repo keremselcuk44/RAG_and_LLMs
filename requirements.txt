@@ -1,0 +1,38 @@
+# =============================================================================
+# RAG Dokümantasyon Pipeline'ı — Bağımlılıklar
+# Tez: "RAG Mimarisinin Yazılım Dokümantasyonu Doğruluğuna Etkisi"
+# =============================================================================
+
+# ── LangChain Ekosistemi (Çekirdek) ──
+langchain>=0.2.0
+langchain-community>=0.2.0
+langchain-chroma>=0.1.0
+langchain-huggingface>=0.0.3
+
+# ── LLM Sağlayıcıları ──
+langchain-openai>=0.1.0          # OpenAI (GPT-4o) kullanımı için
+langchain-ollama>=0.1.0          # Yerel (qwen2.5-coder vb.) modeller için EKLENDİ
+langchain-google-genai>=1.0.0    # Gemini (isteğe bağlı) kullanımı için EKLENDİ
+openai>=1.30.0
+
+# ── Vektör Veritabanı ve Gömme (Embedding) ──
+chromadb>=0.5.0
+sentence-transformers>=2.7.0     # Yerel (local) embedding kullanımı için
+tiktoken>=0.7.0                  # OpenAI tokenizer
+
+# ── Veri İşleme ve Loglama ──
+pandas>=2.0.0
+tabulate>=0.9.0                  # Terminalde DataFrame'leri güzel yazdırmak için
+
+# ── Değerlendirme (RAGAS & ROUGE) ──
+ragas>=0.1.0
+datasets>=2.19.0                 # RAGAS gereksinimi
+nest-asyncio>=1.6.0              # RAGAS'ın senkron script içinde çalışması için
+nltk>=3.8.0
+rouge-score>=0.1.2               # Vanilla ve RAG cevap taban çizgisi metrikleri
+
+# ── Yardımcı Araçlar ──
+python-dotenv>=1.0.0             # .env dosyasından ayarları yüklemek için
+tqdm>=4.66.0                     # Terminal ilerleme çubukları için
+colorama>=0.4.6                  # Windows terminal renk desteği için
+pypdf>=4.0.0                     # PDF okuma (isteğe bağlı)

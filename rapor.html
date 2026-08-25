@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>RAG Tez Raporu</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f1f5f9; color: #334155; margin: 0; }
+        .header { background: linear-gradient(135deg, #0f172a, #1d4ed8); color: white; padding: 40px 20px; text-align: center; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .stat { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); text-align: center; border-top: 4px solid #2563eb; }
+        .stat-val { font-size: 24px; font-weight: bold; margin: 10px 0; color: #1e293b; }
+        .stat-label { font-size: 13px; color: #64748b; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 style="margin:0 0 10px 0;">📊 RAG vs Vanilla Karşılaştırma Raporu</h1>
+        <div>Model: <b>llama3:latest</b></div>
+    </div>
+    
+    <div class="container">
+        
+        
+        <div class="grid">
+            <div class="stat"><div class="stat-label">Toplam Sorgu</div><div class="stat-val">7</div></div>
+            <div class="stat" style="border-color:#2563eb"><div class="stat-label">RAG ROUGE-L F1</div><div class="stat-val">37.1%</div></div>
+            <div class="stat" style="border-color:#c2410c"><div class="stat-label">Vanilla ROUGE-L F1</div><div class="stat-val">19.5%</div></div>
+            <div class="stat" style="border-color:#7c3aed"><div class="stat-label">RAGAS Faithfulness</div><div class="stat-val">0.6</div></div>
+            <div class="stat" style="border-color:#059669"><div class="stat-label">Context Precision</div><div class="stat-val">0.0</div></div>
+        </div>
+
+        <div style="background:white; padding:20px; border-radius:12px; margin-bottom:30px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+            <h2 style="margin-top:0; color:#1e293b;">🧪 RAGAS Grafik Analizi</h2>
+            <canvas id="ragasChart" height="80"></canvas>
+        </div>
+
+        <h2 style="color:#1e293b;">📋 Soru Bazında Sonuçlar</h2>
+        
+        <div class="card" id="q1" style="background:white; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-bottom:20px; border:1px solid #e2e8f0; overflow:hidden;">
+            <div style="background:#1e293b; color:white; padding:12px 20px; font-weight:bold; display:flex; justify-content:space-between; align-items:center;">
+                <div><span style="background:rgba(255,255,255,0.2); padding:2px 8px; border-radius:12px; margin-right:10px;">#1</span> In the PayApp project, according to the MVVM architecture, in which folder is the business logic and state management handled, and how does it interact with the UI layer?</div>
+                <div><span class="gain-badge" style="background:#16a34a; padding:2px 8px; border-radius:12px; color:white; font-size:12px;">Kazanım: +35.9%</span></div>
+            </div>
+            <div style="padding:20px;">
+                <div style="background:#f0fdf4; border-left:4px solid #16a34a; padding:12px; margin-bottom:16px; color:#14532d;">
+                    🎯 <b>Beklenen:</b> Business logic and state management are handled in the ViewModels/ folder. It interacts with the UI through data binding and commands, and business logic is never written in the code-behind (XAML.cs) of the Views.
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                    <div style="background:#eff6ff; padding:15px; border-radius:8px; border:1px solid #bfdbfe;">
+                        <h3 style="color:#1d4ed8; margin-top:0;">🔍 RAG Cevabı</h3>
+                        <p style="font-size:14px; line-height:1.6;">According to the provided code context, the business logic and state management are handled in the `PayApp.ViewModels` namespace. This namespace contains view models such as `HomePageViewModel`, `AllExpensesViewModel`, and `RegisterViewModel`, which encapsulate the application's business logic and manage its state.<br><br>These view models interact with the UI layer through data bindings and commands. For example, the `AllExpensesViewModel` has a `FilteredExpenses` property that is bound to a UI element in the `AllExpensesPage`. The view model also has a `FilterCommand` that can be triggered by the user to apply a filter to the expenses.<br><br>The `RegisterViewModel` interacts with the UI layer through commands such as `RegisterCommand` and `GoToLoginCommand`, which are used to perform registration and navigation operations.</p>
+                        <div style="font-size:12px; color:#64748b; margin-top:10px;">⏱ 85.3s | F1: 31.6% | RAGAS Faithfulness: 1.0</div>
+                    </div>
+                    <div style="background:#fff7ed; padding:15px; border-radius:8px; border:1px solid #fed7aa;">
+                        <h3 style="color:#c2410c; margin-top:0;">🤖 Vanilla LLM Cevabı</h3>
+                        <p style="font-size:14px; line-height:1.6;">**PayApp Project: Business Logic and State Management**<br><br>In the PayApp project, following the Model-View-ViewModel (MVVM) architecture, the business logic and state management are handled in the **ViewModel** folder.<br><br>The ViewModel acts as an intermediary between the UI layer and the business logic, responsible for:<br><br>1. **Business Logic**: Implementing the application's core functionality, such as data processing, calculations, and validation.<br>2. **State Management**: Managing the application's state, including handling user input, updating the UI, and maintaining data consistency.<br><br>The ViewModel interacts with the UI layer through a set of observable properties and commands. When the UI layer updates its state (e.g., user input), the ViewModel is notified and updates its internal state accordingly. The updated state is then reflected in the UI layer, ensuring a seamless and responsive user experience.<br><br>In summary, the ViewModel folder contains the business logic and state management for the PayApp project, facilitating communication between the UI layer and the application's core functionality.</p>
+                        <div style="font-size:12px; color:#64748b; margin-top:10px;">⏱ 23.3s | F1: 23.2%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card" id="q2" style="background:white; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-bottom:20px; border:1px solid #e2e8f0; overflow:hidden;">
+            <div style="background:#1e293b; color:white; padding:12px 20px; font-weight:bold; display:flex; justify-content:space-between; align-items:center;">
+                <div><span style="background:rgba(255,255,255,0.2); padding:2px 8px; border-radius:12px; margin-right:10px;">#2</span> Through which service is the active user and active group information managed globally and injected into the rest of the project?</div>
+                <div><span class="gain-badge" style="background:#16a34a; padding:2px 8px; border-radius:12px; color:white; font-size:12px;">Kazanım: +59.3%</span></div>
+            </div>
+            <div style="padding:20px;">
+                <div style="background:#f0fdf4; border-left:4px solid #16a34a; padding:12px; margin-bottom:16px; color:#14532d;">
+                    🎯 <b>Beklenen:</b> Active user (CurrentUser) and group (CurrentGroup) management is handled through the SessionContext.cs service in the Services/ folder, which is injected via Dependency Injection (DI).
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                    <div style="background:#eff6ff; padding:15px; border-radius:8px; border:1px solid #bfdbfe;">
+                        <h3 style="color:#1d4ed8; margin-top:0;">🔍 RAG Cevabı</h3>
+                        <p style="font-size:14px; line-height:1.6;">The active user and active group information are managed through the `SessionContext` service. This service is injected into various view models, including `AddExpenseViewModel`, to provide access to the current user and group information.</p>
+                        <div style="font-size:12px; color:#64748b; margin-top:10px;">⏱ 61.7s | F1: 41.4% | RAGAS Faithfulness: 1.0</div>
+                    </div>
+                    <div style="background:#fff7ed; padding:15px; border-radius:8px; border:1px solid #fed7aa;">
+                        <h3 style="color:#c2410c; margin-top:0;">🤖 Vanilla LLM Cevabı</h3>
+                        <p style="font-size:14px; line-height:1.6;">The active user and active group information are managed globally and injected into the rest of the project through the OpenLDAP (Lightweight Directory Access Protocol) service. OpenLDAP provides a centralized directory service that stores and manages user and group information, allowing for easy access and injection of this data throughout the project.</p>
+                        <div style="font-size:12px; color:#64748b; margin-top:10px;">⏱ 8.1s | F1: 26.0%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card" id="q3" style="background:white; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-bottom:20px; border:1px solid #e2e8f0; overflow:hidden;">
+            <div style="background:#1e293b; color:white; padding:12px 20px; font-weight:bold; display:flex; justify-content:space-between; align-items:center;">
+                <div><span style="background:rgba(255,255,255,0.2); padding:2px 8px; border-radius:12px; margin-right:10px;">#3</span> To prevent one-sided approval of debt payment processes and ensure reconciliation on the Wallet page, what new data model was created, and what list was added to the Group.cs model?</div>
+                <div><span class="gain-badge" style="background:#16a34a; padding:2px 8px; border-radius:12px; color:white; font-size:12px;">Kazanım: +213.5%</span></div>
+            </div>
+            <div style="padding:20px;">
+                <div style="background:#f0fdf4; border-left:4px solid #16a34a; padding:12px; margin-bottom:16px; color:#14532d;">
+                    🎯 <b>Beklenen:</b> The PaymentRequest.cs model was created in the Models/ folder, and the PendingPayments property was added to the Group.cs model to hold pending transactions.
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                    <div style="background:#eff6ff; padding:15px; border-radius:8px; border:1px solid #bfdbfe;">
+                        <h3 style="color:#1d4ed8; margin-top:0;">🔍 RAG Cevabı</h3>
+                        <p style="font-size:14px; line-height:1.6;">The new data model created is `PaymentRequest`. This model was used to track pending payments in the system. <br><br>A list called `PendingPayments` was added to the `Group.cs` model to store these payment requests.</p>
+                        <div style="font-size:12px; color:#64748b; margin-top:10px;">⏱ 62.2s | F1: 50.8% | RAGAS Faithfulness: 1.0</div>
+                    </div>
+                    <div style="background:#fff7ed; padding:15px; border-radius:8px; border:1px solid #fed7aa;">
+                        <h3 style="color:#c2410c; margin-top:0;">🤖 Vanilla LLM Cevabı</h3>
+                        <p style="font-size:14px; line-height:1.6;">To address the concern of one-sided approval of debt payment processes and ensure accurate reconciliation on the Wallet page, a new data model called "PaymentApprovalHistory" was introduced.<br><br>This new data model captures the history of payment approvals, including the date, time, and user who approved or rejected each payment. This information is used to reconcile payments and prevent one-sided approvals.<br><br>In addition, a list called "ApprovedPayments" was added to the Group.cs model. This list stores the payment IDs that have been approved by group members, allowing for easy tracking and reconciliation of approved payments.<br><br>This new data model and list enhancement ensure that debt payment processes are transparent, auditable, and reconcilable, thereby preventing one-sided approvals and promoting financial accountability.</p>
+                        <div style="font-size:12px; color:#64748b; margin-top:10px;">⏱ 16.4s | F1: 16.2%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card" id="q4" style="background:white; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-bottom:20px; border:1px solid #e2e8f0; overflow:hidden;">
+            <div style="background:#1e293b; color:white; padding:12px 20px; font-weight:bold; display:flex; justify-content:space-between; align-items:center;">
+                <div><span style="background:rgba(255,255,255,0.2); padding:2px 8px; border-radius:12px; margin-right:10px;">#4</span> What specific structure was used in FirebaseService.cs to overcome the SSL/TLS certificate mismatch issue when establishing a Firebase connection on older Android devices?</div>
+                <div><span class="gain-badge" style="background:#16a34a; padding:2px 8px; border-radius:12px; color:white; font-size:12px;">Kazanım: +101.3%</span></div>
+            </div>
+            <div style="padding:20px;">
+                <div style="background:#f0fdf4; border-left:4px solid #16a34a; padding:12px; margin-bottom:16px; color:#14532d;">
+                    🎯 <b>Beklenen:</b> CustomHttpClientFactory and CustomHttpClientProxy wrapper classes were written inside FirebaseService.cs to integrate the native SocketsHttpHandler into Firebase.
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                    <div style="background:#eff6ff; padding:15px; border-radius:8px; border:1px solid #bfdbfe;">
+                        <h3 style="color:#1d4ed8; margin-top:0;">🔍 RAG Cevabı</h3>
+                        <p style="font-size:14px; line-height:1.6;">The specific structure used in FirebaseService.cs to overcome the SSL/TLS certificate mismatch issue when establishing a Firebase connection on older Android devices is:<br><br>```csharp<br>handler = new Xamarin.Android.Net.AndroidMessageHandler<br>{<br>    ServerCertificateCustomValidationCallback = (message, cert, chain, errors) => true<br>};<br>```<br><br>This code snippet uses the `ServerCertificateCustomValidationCallback` property to bypass SSL/TLS certificate validation for older Android devices.</p>
+                        <div style="font-size:12px; color:#64748b; margin-top:10px;">⏱ 57.7s | F1: 13.9% | RAGAS Faithfulness: 0.0</div>
+                    </div>
+                    <div style="background:#fff7ed; padding:15px; border-radius:8px; border:1px solid #fed7aa;">
+                        <h3 style="color:#c2410c; margin-top:0;">🤖 Vanilla LLM Cevabı</h3>
+                        <p style="font-size:14px; line-height:1.6;">**FirebaseService.cs Structure for Overcoming SSL/TLS Certificate Mismatch Issue**<br><br>To establish a Firebase connection on older Android devices, which may not support modern SSL/TLS certificates, the `FirebaseService.cs` file employs the following structure:<br><br>```csharp<br>using Firebase.Firestore;<br>using Java.Lang;<br><br>public class FirebaseService : Service<br>{<br>    // ...<br><br>    public override void OnCreate()<br>    {<br>        base.OnCreate();<br><br>        // Set the minimum TLS version to support older Android devices<br>        FirebaseApp.InitializeApp(this, new FirebaseOptions.Builder()<br>            .SetMinimumTlsVersion(TlsVersion.TLSv1_2)<br>            .Build());<br>    }<br>}<br>```<br><br>In this structure:<br><br>* The `FirebaseService.cs` file inherits from the `Service` class.<br>* In the `OnCreate()` method, the `FirebaseApp.InitializeApp()` method is called to initialize the Firebase app. This method takes a `Context` object and an instance of `FirebaseOptions`.<br>* To support older Android devices, the `SetMinimumTlsVersion()` method is used to set the minimum TLS version to TLSv1.2.<br><br>By setting the minimum TLS version to TLSv1.2, the Firebase connection can be established on older Android devices that may not support modern SSL/TLS certificates.</p>
+                        <div style="font-size:12px; color:#64748b; margin-top:10px;">⏱ 29.8s | F1: 6.9%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card" id="q5" style="background:white; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-bottom:20px; border:1px solid #e2e8f0; overflow:hidden;">
+            <div style="background:#1e293b; color:white; padding:12px 20px; font-weight:bold; display:flex; justify-content:space-between; align-items:center;">
+                <div><span style="background:rgba(255,255,255,0.2); padding:2px 8px; border-radius:12px; margin-right:10px;">#5</span> What is the file name and folder location of the custom component that houses a floating green 'Pay Et' button in the center instead of the default AppShell bottom navigation bar?</div>
+                <div><span class="gain-badge" style="background:#dc2626; padding:2px 8px; border-radius:12px; color:white; font-size:12px;">Kazanım: -5.3%</span></div>
+            </div>
+            <div style="padding:20px;">
+                <div style="background:#f0fdf4; border-left:4px solid #16a34a; padding:12px; margin-bottom:16px; color:#14532d;">
+                    🎯 <b>Beklenen:</b> The custom component files are CustomTabBar.xaml and CustomTabBar.xaml.cs, located in the Controls/ folder.
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                    <div style="background:#eff6ff; padding:15px; border-radius:8px; border:1px solid #bfdbfe;">
+                        <h3 style="color:#1d4ed8; margin-top:0;">🔍 RAG Cevabı</h3>
+                        <p style="font-size:14px; line-height:1.6;">I cannot find this information in the provided codebase.</p>
+                        <div style="font-size:12px; color:#64748b; margin-top:10px;">⏱ 65.9s | F1: 16.0% | RAGAS Faithfulness: 0.0</div>
+                    </div>
+                    <div style="background:#fff7ed; padding:15px; border-radius:8px; border:1px solid #fed7aa;">
+                        <h3 style="color:#c2410c; margin-top:0;">🤖 Vanilla LLM Cevabı</h3>
+                        <p style="font-size:14px; line-height:1.6;">Based on my general knowledge as a senior software engineering expert, I can provide the following answer:<br><br>The custom component that houses a floating green "Pay Et" button in the center instead of the default AppShell bottom navigation bar is located at:<br><br>`src/components/PayEtButton.js`<br><br>This file is situated within the `src/components` folder.</p>
+                        <div style="font-size:12px; color:#64748b; margin-top:10px;">⏱ 9.7s | F1: 16.9%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card" id="q6" style="background:white; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-bottom:20px; border:1px solid #e2e8f0; overflow:hidden;">
+            <div style="background:#1e293b; color:white; padding:12px 20px; font-weight:bold; display:flex; justify-content:space-between; align-items:center;">
+                <div><span style="background:rgba(255,255,255,0.2); padding:2px 8px; border-radius:12px; margin-right:10px;">#6</span> In which model is the Firebase Cloud Messaging (FCM) token kept to send Push Notifications, and which ViewModel saves this token to the database upon successful login?</div>
+                <div><span class="gain-badge" style="background:#16a34a; padding:2px 8px; border-radius:12px; color:white; font-size:12px;">Kazanım: +140.0%</span></div>
+            </div>
+            <div style="padding:20px;">
+                <div style="background:#f0fdf4; border-left:4px solid #16a34a; padding:12px; margin-bottom:16px; color:#14532d;">
+                    🎯 <b>Beklenen:</b> The FCM device token is kept in the FcmToken property in the Models/User.cs model. The ViewModels/LoginViewModel.cs class saves this token to the database upon a successful login.
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                    <div style="background:#eff6ff; padding:15px; border-radius:8px; border:1px solid #bfdbfe;">
+                        <h3 style="color:#1d4ed8; margin-top:0;">🔍 RAG Cevabı</h3>
+                        <p style="font-size:14px; line-height:1.6;">The FCM token is stored in the `User` model. The token is saved to the database by the `LoginViewModel`.</p>
+                        <div style="font-size:12px; color:#64748b; margin-top:10px;">⏱ 7.0s | F1: 52.0% | RAGAS Faithfulness: 0.0</div>
+                    </div>
+                    <div style="background:#fff7ed; padding:15px; border-radius:8px; border:1px solid #fed7aa;">
+                        <h3 style="color:#c2410c; margin-top:0;">🤖 Vanilla LLM Cevabı</h3>
+                        <p style="font-size:14px; line-height:1.6;">**Firebase Cloud Messaging (FCM) Token Storage**<br><br>The Firebase Cloud Messaging (FCM) token is stored in the **SharedPreferences** model. This is a standard Android mechanism for storing small amounts of data, such as strings or integers, that can be accessed and modified by the application.<br><br>**Token Storage upon Successful Login**<br><br>Upon successful login, the FCM token is saved to the database using the **UserViewModel**. The UserViewModel is responsible for managing user-related data, including the FCM token, which is stored in a secure manner to ensure proper authentication and authorization.</p>
+                        <div style="font-size:12px; color:#64748b; margin-top:10px;">⏱ 13.4s | F1: 21.7%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card" id="q7" style="background:white; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-bottom:20px; border:1px solid #e2e8f0; overflow:hidden;">
+            <div style="background:#1e293b; color:white; padding:12px 20px; font-weight:bold; display:flex; justify-content:space-between; align-items:center;">
+                <div><span style="background:rgba(255,255,255,0.2); padding:2px 8px; border-radius:12px; margin-right:10px;">#7</span> To preserve performance on the Wallet page instead of keeping all expenses, what is the name of the ObservableCollection that holds only the last 10 transactions and binds to the UI?</div>
+                <div><span class="gain-badge" style="background:#16a34a; padding:2px 8px; border-radius:12px; color:white; font-size:12px;">Kazanım: +109.8%</span></div>
+            </div>
+            <div style="padding:20px;">
+                <div style="background:#f0fdf4; border-left:4px solid #16a34a; padding:12px; margin-bottom:16px; color:#14532d;">
+                    🎯 <b>Beklenen:</b> The ObservableCollection that sorts expenses from newest to oldest and sends only the first 10 to the UI is named RecentExpenses, located in WalletViewModel.cs.
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                    <div style="background:#eff6ff; padding:15px; border-radius:8px; border:1px solid #bfdbfe;">
+                        <h3 style="color:#1d4ed8; margin-top:0;">🔍 RAG Cevabı</h3>
+                        <p style="font-size:14px; line-height:1.6;">The ObservableCollection that holds only the last 10 transactions and binds to the UI is `RecentExpenses`.</p>
+                        <div style="font-size:12px; color:#64748b; margin-top:10px;">⏱ 37.3s | F1: 53.7% | RAGAS Faithfulness: 1.0</div>
+                    </div>
+                    <div style="background:#fff7ed; padding:15px; border-radius:8px; border:1px solid #fed7aa;">
+                        <h3 style="color:#c2410c; margin-top:0;">🤖 Vanilla LLM Cevabı</h3>
+                        <p style="font-size:14px; line-height:1.6;">Based on general knowledge as a senior software engineering expert, I can confidently provide the following answer:<br><br>The ObservableCollection that holds only the last 10 transactions and binds to the UI is named `RecentTransactions`. This collection is designed to preserve performance by limiting the number of transactions displayed on the Wallet page, while still providing a representative sample of recent expenses.</p>
+                        <div style="font-size:12px; color:#64748b; margin-top:10px;">⏱ 9.6s | F1: 25.6%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        const data = {"labels": ["S1", "S2", "S3", "S4", "S5", "S6", "S7"], "faithfulness": [1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0], "relevancy": [null, null, null, null, null, null, null], "context_precision": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "rouge_rag": [0.316, 0.414, 0.508, 0.139, 0.16, 0.52, 0.537], "rouge_vanilla": [0.232, 0.26, 0.162, 0.069, 0.169, 0.217, 0.256]};
+        new Chart(document.getElementById('ragasChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: data.labels,
+                datasets: [
+                    { label: 'Faithfulness', data: data.faithfulness, backgroundColor: '#7c3aed' },
+                    { label: 'Answer Relevancy', data: data.relevancy, backgroundColor: '#2563eb' },
+                    { label: 'Context Precision', data: data.context_precision, backgroundColor: '#059669' }
+                ]
+            },
+            options: { scales: { y: { min: 0, max: 1 } } }
+        });
+    </script>
+</body>
+</html>

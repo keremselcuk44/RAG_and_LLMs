@@ -1,0 +1,31 @@
+# Çevresel değişkenler (Çok Önemli!)
+.env
+.env.*
+
+# Vektör Veri Tabanı (Yerel depolanan dosyalar)
+chroma_db/
+vector_store/
+
+# Log dosyaları
+*.log
+ollama.log
+
+# Python temel önbellek ve derleme dosyaları
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Sanal ortamlar
+venv/
+.venv/
+env/
+.env/
+
+# IDE ve OS sistem dosyaları
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Bulut / Not Defteri önbellekleri
+.ipynb_checkpoints/
