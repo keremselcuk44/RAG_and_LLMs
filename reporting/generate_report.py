@@ -7,9 +7,32 @@ Tüm Modellerin Sonuçlarını Kapsayan Dinamik HTML ve Markdown Rapor Üreticis
 """
 
 import os
+import glob
 import math
 import json
 import pandas as pd
+
+
+def _pick_source_csv(proje_dizini: str) -> str | None:
+    """Rapor için okunacak CSV'yi seçer.
+
+    Öncelik: LATEST_COMPARISON_CSV env > en yeni results_comparison_*.csv >
+    results.csv > results_raw.csv
+    """
+    env_name = os.getenv("LATEST_COMPARISON_CSV", "").strip()
+    if env_name:
+        p = os.path.join(proje_dizini, env_name)
+        return p if os.path.exists(p) else None
+
+    comps = sorted(
+        glob.glob(os.path.join(proje_dizini, "results_comparison_*.csv")),
+        key=os.path.getmtime, reverse=True,
+    )
+    for cand in comps + [os.path.join(proje_dizini, "results.csv"),
+                         os.path.join(proje_dizini, "results_raw.csv")]:
+        if os.path.exists(cand):
+            return cand
+    return None
 
 def _safe(val, fmt=".1f", scale=100, suffix="%", default="—"):
     try:
@@ -21,17 +44,18 @@ def _safe(val, fmt=".1f", scale=100, suffix="%", default="—"):
 
 def generate_reports():
     proje_dizini = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-    
-    # compare_models.py'nin çevre değişkeninden (environment variable) kaydettiği güncel dosya adını al
-    hedef_csv_adi = os.getenv("LATEST_COMPARISON_CSV", "results_comparison_judge_qwen2.5-coder_7b.csv")
-    kaynak_csv = os.path.join(proje_dizini, hedef_csv_adi)
-    
-    if not os.path.exists(kaynak_csv):
-        print(f"[HATA] {kaynak_csv} bulunamadı.")
+
+    kaynak_csv = _pick_source_csv(proje_dizini)
+    if not kaynak_csv:
+        print("[HATA] Rapor için CSV bulunamadı (results_comparison_*.csv / results.csv / results_raw.csv).")
         return
 
     print(f"[generate_report] Okunuyor: {kaynak_csv}")
     df = pd.read_csv(kaynak_csv)
+
+    # main.py çıktısında 'model' kolonu yoktur; tek modelli rapor için sentezle
+    if "model" not in df.columns:
+        df["model"] = os.getenv("GEN_MODEL_LABEL", "model")
 
     # Hakem kimdi?
     judge_env = os.environ.get("RAGAS_JUDGE_MODEL", "qwen2.5-coder:7b").strip()

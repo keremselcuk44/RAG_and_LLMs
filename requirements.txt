@@ -1,38 +1,44 @@
 # =============================================================================
 # RAG Dokümantasyon Pipeline'ı — Bağımlılıklar
 # Tez: "RAG Mimarisinin Yazılım Dokümantasyonu Doğruluğuna Etkisi"
+# NOT: Kod, langchain 1.x + ragas 0.4.x API'sine göre yazılmıştır.
 # =============================================================================
 
-# ── LangChain Ekosistemi (Çekirdek) ──
-langchain>=0.2.0
-langchain-community>=0.2.0
-langchain-chroma>=0.1.0
-langchain-huggingface>=0.0.3
+# ── LangChain Ekosistemi (Çekirdek — 1.x) ──
+langchain>=1.0,<2.0
+langchain-core>=1.0,<2.0
+langchain-classic>=1.0,<2.0          # ParentDocumentRetriever burada
+langchain-community>=0.4,<0.5
+langchain-text-splitters>=1.0,<2.0
+langchain-chroma>=1.0,<2.0
+langchain-huggingface>=1.0,<2.0
 
 # ── LLM Sağlayıcıları ──
-langchain-openai>=0.1.0          # OpenAI (GPT-4o) kullanımı için
-langchain-ollama>=0.1.0          # Yerel (qwen2.5-coder vb.) modeller için EKLENDİ
-langchain-google-genai>=1.0.0    # Gemini (isteğe bağlı) kullanımı için EKLENDİ
+langchain-openai>=1.0,<2.0           # OpenAI (isteğe bağlı)
+langchain-ollama>=1.0,<2.0           # Yerel (qwen2.5-coder vb.) modeller
+langchain-google-genai>=4.0,<5.0     # Gemini (isteğe bağlı)
 openai>=1.30.0
 
 # ── Vektör Veritabanı ve Gömme (Embedding) ──
-chromadb>=0.5.0
-sentence-transformers>=2.7.0     # Yerel (local) embedding kullanımı için
-tiktoken>=0.7.0                  # OpenAI tokenizer
+chromadb>=1.0,<2.0
+sentence-transformers>=3.0           # Yerel embedding
+tiktoken>=0.7.0
 
-# ── Veri İşleme ve Loglama ──
+# ── Veri İşleme ──
 pandas>=2.0.0
-tabulate>=0.9.0                  # Terminalde DataFrame'leri güzel yazdırmak için
+tabulate>=0.9.0
 
 # ── Değerlendirme (RAGAS & ROUGE) ──
-ragas>=0.1.0
-datasets>=2.19.0                 # RAGAS gereksinimi
-nest-asyncio>=1.6.0              # RAGAS'ın senkron script içinde çalışması için
+ragas>=0.4,<0.5
+datasets>=3.0
 nltk>=3.8.0
-rouge-score>=0.1.2               # Vanilla ve RAG cevap taban çizgisi metrikleri
+rouge-score>=0.1.2
 
 # ── Yardımcı Araçlar ──
-python-dotenv>=1.0.0             # .env dosyasından ayarları yüklemek için
-tqdm>=4.66.0                     # Terminal ilerleme çubukları için
-colorama>=0.4.6                  # Windows terminal renk desteği için
-pypdf>=4.0.0                     # PDF okuma (isteğe bağlı)
+python-dotenv>=1.0.0
+tqdm>=4.66.0
+colorama>=0.4.6
+pypdf>=4.0.0                         # PDF okuma (isteğe bağlı)
+
+# torch: Kaggle/Colab imajlarında hazır gelir. Yerelde GPU embedding için:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121

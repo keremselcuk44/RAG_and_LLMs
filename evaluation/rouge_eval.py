@@ -31,5 +31,9 @@ def evaluate_rouge_both(results_df: pd.DataFrame) -> pd.DataFrame:
     results_df["rag_rouge_l_f1"] = rag_f1
     results_df["vanilla_rouge_l_f1"] = van_f1
 
-    logger.info(f"ROUGE Tamamlandı. RAG Ort F1: {sum(rag_f1)/len(rag_f1):.4f} | Vanilla Ort F1: {sum(van_f1)/len(van_f1):.4f}")
+    if rag_f1:
+        logger.info(
+            f"ROUGE Tamamlandı. RAG Ort F1: {sum(rag_f1)/len(rag_f1):.4f} | "
+            f"Vanilla Ort F1: {sum(van_f1)/len(van_f1):.4f}"
+        )
     return results_df

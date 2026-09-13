@@ -8,6 +8,11 @@ ezilmemesi için dosyaları eşsiz isimlerle kaydeder.
 ================================================================================
 """
 
+try:
+    import torch  # noqa: F401  (torch'u transformers'tan önce yükle — Kaggle torch 2.10 fix)
+except Exception:
+    pass
+
 import os
 import sys
 import json
@@ -25,11 +30,12 @@ from core.logger import logger
 from core.llm_factory import get_llm
 from core.document_loader import load_code_files
 from core.retriever import create_parent_document_retriever
+from core.queryset import resolve_queryset
 from generation.chains import build_rag_chain
 from generation.generator import generate_rag_answer, generate_vanilla_answer
-from evaluation.rouge_eval import evaluate_rouge_both
-from evaluation.ragas_eval import evaluate_with_ragas
 from reporting.generate_report import generate_reports
+# NOT: evaluation.ragas_eval / rouge_eval yalnızca --eval ragas|both iken import
+# edilir (üretim, ragas kütüphanesinin sağlıklı kurulmasına bağlı olmasın).
 
 def get_installed_ollama_models():
     try:
@@ -55,7 +61,11 @@ def pull_ollama_model(model_name):
         print(f"{Fore.RED}❌ Model indirilemedi: {e}{Style.RESET_ALL}")
         return False
 
-def github_reposunu_indir(repo_url, hedef_klasor="/content/temp_github_repo"):
+def github_reposunu_indir(repo_url, hedef_klasor=None):
+    # Colab: /content, Kaggle: /kaggle/working, yerel: cwd — ortama göre seç
+    if hedef_klasor is None:
+        base = next((b for b in ("/kaggle/working", "/content") if os.path.isdir(b)), os.getcwd())
+        hedef_klasor = os.path.join(base, "_external_repo")
     if os.path.exists(hedef_klasor):
         shutil.rmtree(hedef_klasor)
     
@@ -78,6 +88,14 @@ def main():
     load_dotenv()
     parser = argparse.ArgumentParser(description="Çoklu Ollama Model Karşılaştırma Testi")
     parser.add_argument("--models", nargs="+", help="Test edilecek model adları")
+    parser.add_argument("--codebase", help="Yerel kod tabanı klasörü (verilirse repo/klasör sorusu sorulmaz)")
+    parser.add_argument("--queryset", help="Soru seti CSV yolu (verilirse sorulmaz; varsayılan: queries/<klasör_adı>.csv)")
+    parser.add_argument("--collection", help="Chroma koleksiyon adı (varsayılan: multi_model_test)")
+    parser.add_argument("--subdirs", help="Virgülle ayrılmış alt dizinler (ör. pkg/scheduler,pkg/controller)")
+    parser.add_argument("--eval", choices=["none", "ragas", "judge", "both"], default="none",
+                        help="Üretimden sonra jüri: none = sadece cevap üret (self-preference için önerilen; "
+                             "sonra 'python run_ragas_eval.py --judges ...' ile çoklu hakemle puanla)")
+    parser.add_argument("--judge", help="--eval != none iken hakem modeli (varsayılan: RAGAS_JUDGE_MODEL env)")
     args = parser.parse_args()
 
     print(f"\n{Fore.CYAN}╔══════════════════════════════════════════════════════════════╗")
@@ -87,10 +105,13 @@ def main():
     installed = get_installed_ollama_models()
     print(f"📋 Sistemde Kurulu Modeller: {Fore.GREEN}{', '.join(installed)}{Style.RESET_ALL}")
 
-    # Hakem kim? (Raporlama ve Dosya İsimlendirme İçin)
-    judge_env = os.environ.get("RAGAS_JUDGE_MODEL", "qwen2.5-coder:7b").strip()
+    # Hakem kim? (Sadece --eval != none iken kullanılır)
+    judge_env = (args.judge or os.environ.get("RAGAS_JUDGE_MODEL", "qwen2.5-coder:7b")).strip()
     safe_judge_name = judge_env.replace(":", "_")
-    print(f"⚖️ Aktif Jüri (Hakem): {Fore.MAGENTA}{judge_env.upper()}{Style.RESET_ALL}")
+    if args.eval == "none":
+        print(f"🧪 Mod: SADECE ÜRETİM (jüri ayrı aşamada — run_ragas_eval.py)")
+    else:
+        print(f"⚖️ Aktif Jüri (Hakem): {Fore.MAGENTA}{judge_env.upper()}{Style.RESET_ALL} | eval={args.eval}")
 
     target_models = args.models
     if not target_models:
@@ -113,37 +134,56 @@ def main():
         print(f"{Fore.RED}Test edilecek geçerli model bulunamadı. Çıkılıyor.{Style.RESET_ALL}")
         return
 
-    csv_yolu = input("\nTest soruları içeren CSV (varsayılan: sample_queries.csv): ").strip().strip('"') or "sample_queries.csv"
+    # ── 1. Kod tabanı seçimi ──
+    if args.codebase:
+        klasor = args.codebase
+        print(f"📂 Kod tabanı (argüman): {klasor}")
+    else:
+        repo_linki = input("\nTest edilecek GitHub Repo Linkini girin (Yerel için boş bırakın): ").strip()
+        if repo_linki:
+            klasor = github_reposunu_indir(repo_linki)
+            if not klasor:
+                return
+        else:
+            varsayilan = str(Path("./PayApp").resolve()) if Path("./PayApp").exists() else "./test_project"
+            klasor = input(f"Yerel kod tabanı klasörü (varsayılan: {varsayilan}): ").strip() or varsayilan
+
+    # ── 2. Soru seti (projeye göre otomatik: queries/<klasör_adı>.csv) ──
+    qs_default = resolve_queryset(klasor) or "queries/payapp.csv"
+    if args.queryset:
+        csv_yolu = args.queryset
+    else:
+        csv_yolu = input(f"\nTest soruları içeren CSV (varsayılan: {qs_default}): ").strip().strip('"') or str(qs_default)
     if not Path(csv_yolu).exists():
         print(f"{Fore.RED}HATA: {csv_yolu} bulunamadı! Çoklu model testi için CSV şarttır.{Style.RESET_ALL}")
+        print(f"{Fore.YELLOW}İpucu: 'python build_queryset.py {klasor}' ile envanter + boş şablon oluşturabilirsin.{Style.RESET_ALL}")
         return
-    
+    print(f"📝 Soru seti: {csv_yolu}")
+
     df_queries = pd.read_csv(csv_yolu)
     sorgular = df_queries["query"].astype(str).tolist()
     beklenen_cevaplar = df_queries["expected_answer"].astype(str).tolist() if "expected_answer" in df_queries.columns else [""] * len(sorgular)
 
-    repo_linki = input("\nTest edilecek GitHub Repo Linkini girin (Yerel için boş bırakın): ").strip()
-    
-    if repo_linki:
-        klasor = github_reposunu_indir(repo_linki)
-        if not klasor:
-            return
-    else:
-        varsayilan = str(Path("./PayApp").resolve()) if Path("./PayApp").exists() else "./test_project"
-        klasor = input(f"Yerel kod tabanı klasörü (varsayılan: {varsayilan}): ").strip() or varsayilan
-        
-    koleksiyon = input(f"Koleksiyon adı (varsayılan: multi_model_test): ").strip() or "multi_model_test"
+    koleksiyon = args.collection or (input(f"Koleksiyon adı (varsayılan: multi_model_test): ").strip() or "multi_model_test")
+
+    subdirs = [s.strip() for s in args.subdirs.split(",") if s.strip()] if args.subdirs else None
 
     print(f"\n{Fore.CYAN}--- Kod Tabanı İndeksleniyor (Tüm modeller bu indeksi kullanacak) ---{Style.RESET_ALL}")
-    belgeler = load_code_files(klasor)
-    p_retriever, _, _ = create_parent_document_retriever(belgeler, koleksiyon)
+    belgeler = load_code_files(klasor, subdirs=subdirs)
+    # Proje değişiminde eski vektörlerin karışmaması için indeksi sıfırdan kur
+    p_retriever, _, _ = create_parent_document_retriever(belgeler, koleksiyon, force_rebuild=True)
 
     all_results = []
-    os.environ["PROVIDER"] = "ollama"
+    # Bu script sadece Ollama modellerini karşılaştırır. config.PROVIDER zaten
+    # varsayılan olarak "ollama"; farklıysa ortamda PROVIDER=ollama ayarlayın.
+    os.environ.setdefault("PROVIDER", "ollama")
 
     for model_name in valid_models:
+        # NOT: --eval none iken hiçbir hakem kullanılmaz; yanıltıcı olmaması için
+        # "(Jüri: ...)" etiketi yalnızca gerçekten puanlama yapılacaksa yazılır.
+        juri_etiketi = f" (Jüri: {judge_env})" if args.eval != "none" else ""
         print(f"\n{Fore.YELLOW}" + "="*70)
-        print(f" 🚀 TEST BAŞLIYOR: {model_name} (Hakem: {judge_env})")
+        print(f" 🚀 TEST BAŞLIYOR: {model_name}{juri_etiketi}")
         print("="*70 + f"{Style.RESET_ALL}")
 
         os.environ["OLLAMA_MODEL"] = model_name
@@ -152,15 +192,13 @@ def main():
 
         satirlar = []
         for sorgu, beklenen in tqdm(zip(sorgular, beklenen_cevaplar), total=len(sorgular), desc=f"{model_name} Test Ediliyor"):
-            filter_kw = {"auth": "auth", "login": "auth", "url": "url", "routing": "url", "view": "view", "api": "api"}
-            meta_filter = next(({'file_name': {'$contains': v}} for k, v in filter_kw.items() if k in sorgu.lower()), None)
-            
-            rag_res = generate_rag_answer(rag_chain, sorgu, meta_filter)
+            # Her sorgu tüm korpüs üzerinde salt anlamsal retrieval ile çalışır
+            # (adil karşılaştırma; indeks tüm modeller için ortak).
+            rag_res = generate_rag_answer(rag_chain, sorgu, None)
             van_res = generate_vanilla_answer(vanilla_llm, sorgu)
 
             satirlar.append({
                 "model": model_name,
-                "judge_model": judge_env, # Hakemi de CSV'ye yazıyoruz
                 "query": sorgu,
                 "expected_answer": beklenen,
                 "rag_answer": rag_res["answer"],
@@ -172,38 +210,54 @@ def main():
 
         df_model = pd.DataFrame(satirlar)
 
-        if any(b.strip() for b in beklenen_cevaplar):
-            print(f"[{model_name}] Metrikler hesaplanıyor (RAGAS & ROUGE)...")
+        if args.eval in ("ragas", "both") and any(str(b).strip() for b in beklenen_cevaplar):
+            from evaluation.ragas_eval import evaluate_with_ragas
+            from evaluation.rouge_eval import evaluate_rouge_both
+            print(f"[{model_name}] RAGAS & ROUGE (hakem: {judge_env})...")
+            os.environ["RAGAS_JUDGE_MODEL"] = judge_env
             ragas_df = evaluate_with_ragas(df_model)
-            if ragas_df is not None:
-                for col in [c for c in ragas_df.columns if c.startswith("ragas_")]:
-                    df_model[col] = ragas_df[col].values
+            for col in [c for c in ragas_df.columns if c.startswith("ragas_")]:
+                df_model[col] = ragas_df[col].values
             df_model = evaluate_rouge_both(df_model)
+        if args.eval in ("judge", "both") and any(str(b).strip() for b in beklenen_cevaplar):
+            from evaluation.judge_eval import judge_answers
+            print(f"[{model_name}] LLM-as-judge mutlak puan (hakem: {judge_env})...")
+            df_model = judge_answers(df_model, judge_env)
+
+        if args.eval != "none":
+            df_model["judge_model"] = judge_env
 
         # ── VERİ İZOLASYONU (ÜZERİNE YAZMAYI ENGELLER) ──
         safe_model_name = model_name.replace(":", "_")
-        bireysel_dosya = f"results_gen_{safe_model_name}_judge_{safe_judge_name}.csv"
+        suffix = "" if args.eval == "none" else f"_judge_{safe_judge_name}"
+        bireysel_dosya = f"results_gen_{safe_model_name}{suffix}.csv"
         df_model.to_csv(bireysel_dosya, index=False, encoding="utf-8")
         all_results.append(df_model)
-        
-        print(f"{Fore.GREEN}✓ {model_name} tamamlandı. Sonuçlar '{bireysel_dosya}' dosyasına kaydedildi.{Style.RESET_ALL}")
+
+        print(f"{Fore.GREEN}✓ {model_name} tamamlandı → '{bireysel_dosya}'{Style.RESET_ALL}")
 
     if all_results:
         combined = pd.concat(all_results, ignore_index=True)
-        karsilastirma_dosyasi = f"results_comparison_judge_{safe_judge_name}.csv"
+        if args.eval == "none":
+            karsilastirma_dosyasi = "results_generations.csv"
+        else:
+            karsilastirma_dosyasi = f"results_comparison_judge_{safe_judge_name}.csv"
         combined.to_csv(karsilastirma_dosyasi, index=False, encoding="utf-8")
-        
-        # generate_report.py'ye hangi dosyayı okuyacağını söylüyoruz
         os.environ["LATEST_COMPARISON_CSV"] = karsilastirma_dosyasi
-        
-        print(f"\n{Fore.GREEN}🎉 TÜM MODEL TESTLERİ TAMAMLANDI!")
-        print(f"Karşılaştırma sonuçları '{karsilastirma_dosyasi}' dosyasına kaydedildi.{Style.RESET_ALL}")
-        
-        try:
-            generate_reports()
-            print(f"{Fore.CYAN}✓ Rapor (rapor_judge_{safe_judge_name}.html) başarıyla oluşturuldu.{Style.RESET_ALL}")
-        except Exception as e:
-            logger.warning(f"Rapor oluşturulamadı: {e}")
+
+        print(f"\n{Fore.GREEN}🎉 TÜM MODEL ÜRETİMLERİ TAMAMLANDI!")
+        print(f"Birleşik dosya: '{karsilastirma_dosyasi}'{Style.RESET_ALL}")
+
+        if args.eval == "none":
+            print(f"\n{Fore.YELLOW}Sonraki adım (self-preference testi):{Style.RESET_ALL}")
+            print(f"  python run_ragas_eval.py --input {karsilastirma_dosyasi} \\")
+            print(f"      --judges {' '.join(valid_models)} --metrics both --analyze")
+        else:
+            try:
+                generate_reports()
+                print(f"{Fore.CYAN}✓ Rapor oluşturuldu.{Style.RESET_ALL}")
+            except Exception as e:
+                logger.warning(f"Rapor oluşturulamadı: {e}")
 
 if __name__ == "__main__":
     main()

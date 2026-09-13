@@ -2,114 +2,190 @@
 ================================================================================
 evaluation/ragas_eval.py
 ================================================================================
-RAGAS metriklerini hesaplar. Yerel modeller (Ollama) için timeout ve 
-paralel işlem (concurrency) sorunlarını çözen özel ayarlar içerir.
+RAGAS metriklerini hesaplar (ragas >= 0.4 API'si).
+Yerel modeller (Ollama) için timeout / seri (max_workers=1) ayarları içerir.
 Ayrıca "Ensemble Judge" (Çoklu Hakem Ortalaması) mimarisini destekler.
+================================================================================
 """
 
 import os
+import sys
 import json
+import types
+import warnings
 import pandas as pd
-from datasets import Dataset
-from ragas import evaluate
-from ragas.metrics import (
-    faithfulness,
-    answer_relevancy,
-    context_precision
-)
 
-# Hatalı yollar kalıcı olarak düzeltildi
-from langchain_community.chat_models import ChatOllama
-from langchain_community.embeddings import OllamaEmbeddings
+# ── KRİTİK SIRA: torch (ve mümkünse sentence-transformers) HER ŞEYDEN ÖNCE ──
+# Kaggle'da torch 2.10 + transformers 5.0, torch DOLAYLI import edilince
+# "partially initialized module 'torch' has no attribute 'fx'" dairesel import
+# hatası veriyor. Doğrudan ve ilk import bunu önler. Ayrıca aşağıdaki _load_ragas
+# stub'ları sys.modules'a girmeden önce transformers tam yüklenmiş olmalı.
+try:
+    import torch  # noqa: F401
+except Exception as _e:  # pragma: no cover
+    print(f"[ragas_eval] torch ön-yükleme uyarısı: {_e}")
+try:
+    import sentence_transformers  # noqa: F401
+except Exception:  # pragma: no cover
+    pass
+
+
+def _stub_missing(name: str) -> None:
+    """Eksik modülü İYİ BİÇİMLİ bir stub ile doldurur (import'un geçmesi için).
+
+    Bazı ragas sürümleri, langchain-community 0.4'te KALDIRILAN alt-modülleri
+    (ör. langchain_community.chat_models.vertexai) modül düzeyinde import eder.
+    Bu yollar bizim akışımızda (yerel ChatOllama hakem) hiç kullanılmıyor.
+    Dunder'lar (`__file__`, `__spec__` …) için AttributeError yükseltiriz ki
+    başka kütüphanelerin sys.modules taraması normal davransın.
+    """
+    if name in sys.modules:
+        return
+    m = types.ModuleType(name)
+    m.__file__ = None
+    m.__spec__ = None
+    m.__path__ = []
+    m.__all__ = []
+
+    def _fake_getattr(attr):
+        if attr.startswith("__") and attr.endswith("__"):
+            raise AttributeError(attr)
+        return type(attr, (), {})
+
+    m.__getattr__ = _fake_getattr  # PEP 562
+    sys.modules[name] = m
+
+
+def _load_ragas():
+    last_err = None
+    for _ in range(20):
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                from ragas import evaluate, RunConfig
+                from ragas.dataset_schema import EvaluationDataset
+                from ragas.metrics import (
+                    faithfulness, answer_relevancy, context_precision,
+                )
+            return (evaluate, RunConfig, EvaluationDataset,
+                    faithfulness, answer_relevancy, context_precision)
+        except ModuleNotFoundError as e:
+            name = getattr(e, "name", "") or ""
+            if not name.startswith(("langchain_community", "langchain.")):
+                raise
+            _stub_missing(name)
+            last_err = e
+    raise ImportError(f"ragas import edilemedi: {last_err}")
+
+
+(evaluate, RunConfig, EvaluationDataset,
+ faithfulness, answer_relevancy, context_precision) = _load_ragas()
+
+# RAGAS <-> LangChain köprü sarmalayıcıları (yerel model kararlılığı için açıkça kullan)
+try:
+    from ragas.llms import LangchainLLMWrapper
+except Exception:  # pragma: no cover
+    LangchainLLMWrapper = None
+try:
+    from ragas.embeddings import LangchainEmbeddingsWrapper
+except Exception:  # pragma: no cover
+    LangchainEmbeddingsWrapper = None
 
 from core.logger import logger
-from core.llm_factory import get_embeddings
-from ragas.run_config import RunConfig
+from core.llm_factory import get_embeddings, get_judge_llm
+from config.settings import OLLAMA_CHAT_MODEL
+
 
 def evaluate_with_ragas(results_df: pd.DataFrame) -> pd.DataFrame:
-    logger.info("RAGAS değerlendirmesi başlıyor (Bu işlem yerel modelde uzun sürebilir)...")
-    
+    logger.info("RAGAS değerlendirmesi başlıyor (yerel modelde uzun sürebilir)...")
+
     if results_df.empty:
         return results_df
 
-    # RAGAS'ın beklediği veri formatını hazırlayalım
-    data = {
-        "question": results_df["query"].tolist(),
-        "answer": results_df["rag_answer"].tolist(),
-        "contexts": [],
-        "ground_truth": results_df["expected_answer"].tolist(),
-    }
-
-    for ctx_str in results_df["retrieved_contexts"]:
+    # ── ragas >= 0.2 kolon adları: user_input / response / retrieved_contexts / reference
+    samples = []
+    for _, row in results_df.iterrows():
         try:
-            ctx_list = json.loads(ctx_str)
-            data["contexts"].append(ctx_list if isinstance(ctx_list, list) else [ctx_list])
+            ctx = json.loads(row["retrieved_contexts"])
+            if not isinstance(ctx, list):
+                ctx = [str(ctx)]
         except Exception:
-            data["contexts"].append([str(ctx_str)])
+            ctx = [str(row.get("retrieved_contexts", ""))]
+        samples.append({
+            "user_input": str(row["query"]),
+            "response": str(row["rag_answer"]),
+            "retrieved_contexts": [str(c) for c in ctx] or [""],
+            "reference": str(row.get("expected_answer", "")),
+        })
+    dataset = EvaluationDataset.from_list(samples)
 
-    dataset = Dataset.from_dict(data)
+    try:
+        import torch
+        logger.info(f"[ragas] torch {torch.__version__} | CUDA görünür: {torch.cuda.is_available()}")
+    except Exception as _te:
+        logger.warning(f"[ragas] torch kontrolü başarısız: {_te}")
+
     ragas_embeddings = get_embeddings()
+    if LangchainEmbeddingsWrapper is not None:
+        ragas_embeddings = LangchainEmbeddingsWrapper(ragas_embeddings)
 
-    # PARALEL İŞLEMİ KAPATMA (En Kritik Nokta)
-    custom_run_config = RunConfig(
-        timeout=600, 
-        max_workers=1, 
-        max_retries=3 # Hata verirse 3 kere daha dene
-    )
+    # Paralel isteği kapat (yerel model timeout/kararlılık için en kritik nokta)
+    custom_run_config = RunConfig(timeout=600, max_workers=1, max_retries=3)
 
-    # ── YENİ: DİNAMİK VE ENSEMBLE HAKEM YÖNETİMİ ──
-    # Çevre değişkeninden (environment variable) hakemi al
-    judge_env = os.environ.get("RAGAS_JUDGE_MODEL", "qwen2.5-coder:7b").strip()
-    
+    # ── DİNAMİK / ENSEMBLE HAKEM ──
+    judge_env = os.environ.get("RAGAS_JUDGE_MODEL", OLLAMA_CHAT_MODEL).strip()
     if judge_env.lower() == "ensemble":
-        # Ensemble modu: Tüm modellerden ortak karar çıkar
         judges = ["qwen2.5-coder:7b", "llama3:latest", "deepseek-coder:6.7b"]
-        logger.info("🏆 ENSEMBLE JUDGE AKTİF: 3 farklı modelin ortak jüri kararı hesaplanacak.")
+        logger.info("🏆 ENSEMBLE JUDGE AKTİF: 3 modelin ortak kararı hesaplanacak.")
     else:
-        # Tekil mod
         judges = [judge_env]
         logger.info(f"⚖️ TEKİL HAKEM AKTİF: {judge_env}")
 
+    metric_cols = ["faithfulness", "answer_relevancy", "context_precision"]
     all_eval_results = []
 
     for judge_model in judges:
         logger.info(f"Hakem {judge_model} değerlendiriyor...")
-        ragas_llm = ChatOllama(model=judge_model, timeout=600)
-        
         try:
-            # Değerlendirmeyi çalıştır
+            ragas_llm = get_judge_llm(judge_model)
+            if LangchainLLMWrapper is not None:
+                ragas_llm = LangchainLLMWrapper(ragas_llm)
             result = evaluate(
                 dataset=dataset,
                 metrics=[faithfulness, answer_relevancy, context_precision],
                 llm=ragas_llm,
                 embeddings=ragas_embeddings,
                 run_config=custom_run_config,
-                raise_exceptions=False
+                raise_exceptions=False,
+                show_progress=True,
             )
             all_eval_results.append(result.to_pandas())
         except Exception as e:
-            logger.error(f"❌ {judge_model} ile değerlendirme başarısız oldu: {e}")
+            import traceback
+            logger.error(f"❌ {judge_model} ile değerlendirme başarısız: {e}")
+            traceback.print_exc()  # TAM hata izi (stdout)
 
-    # Eğer hiçbir model başarılı olamadıysa çökmemesi için sıfırla
+    # NOT: Başarısız/eksik skorlar NaN olarak BIRAKILIR (0.0'a çevrilmez).
+    # Hakem-kayırma (self-preference) analizinde 0.0, gerçek düşük skorla
+    # karışıp bir hakemin ortalamasını sahte biçimde düşürür.
     if not all_eval_results:
-        results_df["ragas_faithfulness"] = 0.0
-        results_df["ragas_answer_relevancy"] = 0.0
-        results_df["ragas_context_precision"] = 0.0
+        for col in metric_cols:
+            results_df[f"ragas_{col}"] = float("nan")
         return results_df
 
-    # ── ENSEMBLE (ORTALAMA) HESAPLAMA ──
     if len(all_eval_results) == 1:
-        # Tek hakem varsa doğrudan al
-        final_df = all_eval_results[0]
+        final_df = all_eval_results[0].reset_index(drop=True)
     else:
-        # Birden fazla hakem varsa birleştir ve sayısal sütunların ortalamasını al
-        combined = pd.concat(all_eval_results)
-        final_df = combined[['faithfulness', 'answer_relevancy', 'context_precision']].groupby(combined.index).mean()
+        combined = pd.concat(all_eval_results, ignore_index=False)
+        final_df = combined[metric_cols].groupby(combined.index).mean().reset_index(drop=True)
 
-    # Sonuçları orijinal DataFrame ile birleştir (Eksik verileri sıfırla doldur)
-    results_df["ragas_faithfulness"] = final_df["faithfulness"].fillna(0.0).values
-    results_df["ragas_answer_relevancy"] = final_df["answer_relevancy"].fillna(0.0).values
-    results_df["ragas_context_precision"] = final_df["context_precision"].fillna(0.0).values
-    
-    logger.info("✓ RAGAS metrikleri başarıyla hesaplandı ve tabloya eklendi.")
+    for col in metric_cols:
+        if col in final_df.columns:
+            vals = list(final_df[col].values)[: len(results_df)]
+        else:
+            vals = []
+        vals += [float("nan")] * (len(results_df) - len(vals))
+        results_df[f"ragas_{col}"] = vals
+
+    logger.info("✓ RAGAS metrikleri tabloya eklendi.")
     return results_df
