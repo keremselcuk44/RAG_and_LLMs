@@ -103,6 +103,37 @@
    "id": 1,
    "date": "2026-10-27",
    "summary": "urllib3 korpusu 8883fd9 -> 2.8.0 (b1d30ab); bkz. PREREGISTRATION.md Amendment 1"
+  },
+  {
+   "id": 2,
+   "date": "2026-10-27",
+   "summary": "operasyonel: proje-proje yürütme (RUN/PROJECTS_TO_RUN) ve sürüm sabitleme (runtime)"
   }
- ]
+ ],
+ "runtime": {
+  "_doc": "Amendment 2: projeler farklı oturumlarda koşulur; bu sürümler kaggle/rag_full_run.ipynb hücre 1-2'de kurulur ve hücre 5'te denetlenir (core.provenance.check_runtime). Kaynak: yerel kombine doğrulama ortamı (ROOT_CAUSE_REPORT §12).",
+  "ollama": "0.40.11",
+  "pip": {
+   "ragas": "0.4.3",
+   "langchain": "1.3.12",
+   "langchain-core": "1.5.3",
+   "langchain-classic": "1.0.8",
+   "langchain-community": "0.4.2",
+   "langchain-text-splitters": "1.1.2",
+   "langchain-chroma": "1.1.0",
+   "langchain-huggingface": "1.2.2",
+   "langchain-ollama": "1.1.0",
+   "langchain-openai": "1.3.4",
+   "chromadb": "1.5.9",
+   "sentence-transformers": "5.6.0",
+   "rouge-score": "0.1.2",
+   "datasets": "5.0.1"
+  },
+  "recorded_only": [
+   "torch",
+   "transformers",
+   "numpy",
+   "nltk"
+  ]
+ }
 }

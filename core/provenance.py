@@ -166,6 +166,89 @@ def check_lock(models: Optional[List[str]] = None, manifest: Optional[dict] = No
     return problems
 
 
+def ollama_version() -> Optional[str]:
+    """`ollama --version` çıktısından sürüm (ör. '0.40.11'); okunamazsa None."""
+    import re
+    try:
+        out = subprocess.run(["ollama", "--version"], capture_output=True, text=True, timeout=30)
+        m = re.search(r"version is (\S+)", (out.stdout or "") + (out.stderr or ""))
+        return m.group(1) if m else None
+    except Exception:
+        return None
+
+
+def check_runtime(lock_path: Optional[str] = None) -> List[str]:
+    """Ollama ve sabitlenmiş pip paketlerinin sürümleri kilitteki 'runtime' ile aynı mı?
+
+    Projeler farklı haftalarda koşulduğu için (PREREGISTRATION.md Amendment 2)
+    kütüphane/sunucu sürümü oturumlar arasında sessizce kaymamalı.
+    """
+    import importlib.metadata as md
+    rt = load_lock(lock_path).get("runtime", {})
+    problems: List[str] = []
+    exp_ollama = rt.get("ollama")
+    if exp_ollama:
+        got = ollama_version()
+        if got != exp_ollama:
+            problems.append(f"Ollama sürümü {got} ≠ ön-kayıt {exp_ollama}")
+    for pkg, exp in rt.get("pip", {}).items():
+        try:
+            got = md.version(pkg)
+        except md.PackageNotFoundError:
+            got = None
+        if got != exp:
+            problems.append(f"paket {pkg} = {got} ≠ ön-kayıt {exp}")
+    return problems
+
+
+def session_env(extra: Optional[dict] = None) -> dict:
+    """Oturum ortamı kaydı: tarih, GPU, Ollama sürümü, model digest'leri, pip freeze."""
+    import datetime
+    import platform
+    import sys
+    gpu = None
+    try:
+        gpu = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,driver_version", "--format=csv,noheader"],
+                             capture_output=True, text=True, timeout=30).stdout.strip() or None
+    except Exception:
+        pass
+    try:
+        freeze = subprocess.run([sys.executable, "-m", "pip", "freeze"], capture_output=True, text=True,
+                                timeout=300).stdout.splitlines()
+    except Exception as exc:
+        freeze = [f"pip freeze başarısız: {exc}"]
+    rec = {
+        "utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+        "gpu": gpu,
+        "ollama_version": ollama_version(),
+        "model_digests": ollama_digests(list(load_lock().get("models", {}))),
+        "python": sys.version,
+        "platform": platform.platform(),
+        "pip_freeze": freeze,
+    }
+    rec.update(extra or {})
+    return rec
+
+
+def append_session_env(path: str, extra: Optional[dict] = None) -> dict:
+    """results/<proje>/env.json'a bu oturumun kaydını EKLER (liste; önceki oturumlar korunur)."""
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    hist = []
+    if p.exists():
+        try:
+            hist = json.load(open(p, encoding="utf-8"))
+            if isinstance(hist, dict):
+                hist = [hist]
+        except Exception:
+            hist = []
+    rec = session_env(extra)
+    hist.append(rec)
+    with open(p, "w", encoding="utf-8") as fh:
+        json.dump(hist, fh, ensure_ascii=False, indent=1)
+    return rec
+
+
 def enforce_lock(**kw) -> None:
     """check_lock uyuşmazlık bulursa koşuyu DURDURUR (SystemExit).
 

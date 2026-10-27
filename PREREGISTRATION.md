@@ -277,3 +277,67 @@ altın etiketler, metrik tanımları, ret kuralı.
 * `core/provenance.check_lock(models=[])` artık gerçekten "model denetimi yok" anlamına
   geliyor (önceden boş liste tüm modelleri denetliyordu; sonucu değiştirmez, yalnız
   korpus-only denetimin gereksiz yere Ollama'ya bağlanmasını önler).
+
+---
+
+## Amendment 2 — operasyonel: proje-proje yürütme ve sürüm sabitleme (2026-10-27)
+
+**Durum:** Tam koşu başlamadı; hiçbir tam-koşu sonucu görülmedi. Bu değişiklik **yalnız
+yürütmeyi** düzenler; korpuslar, modeller, prompt'lar, embedding, altın etiketler, metrik
+tanımları, ret kuralı ve analiz **değişmez**.
+
+**Neden.** Tam koşu tek bir Kaggle oturumuna sığmıyor; projeler ayrı oturumlarda, muhtemelen
+farklı haftalarda koşulacak. Bu iki risk getiriyor: (1) bir oturumda yanlış aşamanın/projenin
+yeniden koşulup önceki çıktının ezilmesi, (2) oturumlar arasında Ollama veya Python paket
+sürümlerinin sessizce değişmesi (Kaggle imajı ve `pip install` "en son" sürümü çeker) ve
+projelerin farklı yazılım yığınlarıyla ölçülmesi.
+
+**Proje sırası: urllib3 → PayApp → Kubernetes.** Sıra **maliyete göre** seçildi, sonuca
+göre değil: urllib3 en küçük korpus ve soru seti (34 dosya, 12 soru), PayApp orta (87 dosya,
+20 soru), Kubernetes en büyük (87 dosya / 4373 child chunk, 24 soru). Böylece olası bir
+altyapı sorunu en ucuz projede ortaya çıkar. Hiçbir projenin sonucu bir sonrakinin koşulup
+koşulmayacağını veya nasıl koşulacağını belirlemez; üçü de §10'daki aşamaların tamamıyla
+koşulur.
+
+**Yürütme kontrolü** (`kaggle/rag_full_run.ipynb`):
+* **AYARLAR hücresi** (hücre 0'dan hemen sonra): `PROJECTS_TO_RUN` ve
+  `RUN = dict(smoke, gen, retrieval, judge, ragas, ablation)`. Her oturumda yalnız bu hücre
+  düzenlenir.
+* Hücre 7–12 ilgili `RUN` bayrağı `False` ise "⏭ atlandı" yazıp hiçbir şey yapmaz (hata
+  fırlatmaz). Hücre 4 (korpus çekme), 5 (kilit denetimi), 8, 9, 10, 11, 12 yalnız
+  `PROJECTS_TO_RUN`'daki projeleri işler. Smoke test `PROJECTS_TO_RUN[0]` üzerinde koşar.
+* **Smoke test başarısızsa** hücre `RuntimeError` fırlatır ve "Run all" kuyruğu durur.
+  Kilit/sürüm uyuşmazlığında da aynı.
+* Hücre 13 her oturumda `results_full_run.zip`'i yazar. Amendment 1'deki RESTORE (3b),
+  "üretim varsa atla" koruması ve `.partial.csv`'den devam aynen geçerli.
+
+**Sürüm sabitleme** (`preregistration/lock.json` → `runtime`; kaynak: §12'deki yerel kombine
+doğrulama ortamı):
+
+| bileşen | sürüm |
+|---|---|
+| Ollama | `0.40.11` (`curl -fsSL https://ollama.com/install.sh \| OLLAMA_VERSION=0.40.11 sh`) |
+| ragas | 0.4.3 |
+| langchain / -core / -classic | 1.3.12 / 1.5.3 / 1.0.8 |
+| langchain-community / -text-splitters | 0.4.2 / 1.1.2 |
+| langchain-chroma / -huggingface / -ollama / -openai | 1.1.0 / 1.2.2 / 1.1.0 / 1.3.4 |
+| chromadb | 1.5.9 |
+| sentence-transformers | 5.6.0 |
+| rouge-score | 0.1.2 |
+| datasets | 5.0.1 |
+
+* Hücre 1 bu paketleri `==` ile kurar, hücre 2 Ollama'yı sabit sürümle kurar.
+* Hücre 5'teki kilit denetimi (`core.provenance.check_runtime`) kurulu Ollama ve paket
+  sürümlerini bu tabloyla karşılaştırır; uyuşmazlıkta **durur**.
+* `torch`, `transformers`, `numpy`, `nltk` Kaggle'ın GPU imajından gelir ve sabitlenmez
+  (yerel ortamdaki CPU torch'u GPU ortamına taşınamaz); sürümleri her oturumda kaydedilir.
+  `langchain-openai` istenen listede yoktu ama RAGAS'ın import zincirinde olduğu için
+  sabitlendi.
+* Her oturum `results/<proje>/env.json`'a bir kayıt **ekler** (önceki oturumlar korunur):
+  UTC tarih, GPU tipi/belleği/sürücüsü, Ollama sürümü, model digest'leri, Python sürümü,
+  `pip freeze` çıktısı, koşulan aşamalar, korpus içerik özeti.
+
+**Bilinen risk:** Bu paket sürümleri Windows / Python 3.13 üzerinde doğrulandı. Kaggle'ın
+Python sürümünde bir sabit sürüm kurulamazsa hücre 1 hata verir veya hücre 5 durur; bu
+durumda yapılacak değişiklik bu belgeye **Amendment 3** olarak, tam koşu sonucu görülmeden
+yazılır.
