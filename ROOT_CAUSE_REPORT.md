@@ -913,14 +913,14 @@ Betikler ve ham çıktılar: `validation/combined_2026-10-26/` (`combined.py`,
 
 | proje | kaynak | commit SHA | kapsam | dosya | child / parent | manifest |
 |---|---|---|---|---|---|---|
-| PayApp | yerel depo, `main` | **`150b8a906b87c2425dd4b92ae629746954d03073`** | depo kökü (`Platforms/`, `Properties/` hariç) | 87 | 2854 / 902 | `manifests/corpus_manifest_payapp.json` |
+| PayApp | yerel depo, `main` | **`4acb12b58e1c2061494fc0c1508bbe7058bba16e`** | depo kökü (`Platforms/`, `Properties/` hariç) | 87 | 2854 / 902 | `manifests/corpus_manifest_payapp.json` |
 | Kubernetes | github.com/kubernetes/kubernetes, tag **v1.32.0** (tag nesnesi `7e247d1a…`) | **`70d3cc986aa8221cd1dfb1121852688902d3bf53`** | sparse checkout, 5 alt ağaç (aşağıda) | 87 | 4373 / 1359 | `manifests/corpus_manifest_kubernetes.json` |
 | urllib3 | github.com/urllib3/urllib3 (etiketsiz `main`) | **`8883fd900057ee65f553586389ecd70269f05e04`** | `src/` | 34 | 2512 / 788 | `manifests/corpus_manifest_urllib3.json` |
 
 Üçünde de `git_dirty: false`.
 
 * **PayApp:** 87 dosyalık çalışma ağacı (22 değiştirilmiş + 10 takipsiz dosya)
-  `150b8a9` olarak commit'lendi. Bu commit'ten önceki hiçbir PayApp ölçümü
+  `4acb12b` olarak commit'lendi. Bu commit'ten önceki hiçbir PayApp ölçümü
   (§2–§9 dahil) resmi değildir.
 * **Kubernetes:** Önceki raporda kullanılan kapsam hiçbir yere yazılmamıştı
   (§8.2). Soru setinin anahtar tanımlayıcılarından kapsam yeniden çıkarıldı:
@@ -1314,7 +1314,7 @@ kararlar soru bazındaki farklara değil, **retrieval'in deterministik**
 
 ## 13. NO-GO maddelerinin kapatılması ve ön-kayıt (2026-10-27)
 
-**Ön-kayıt commit'i:** `46e60f9d8daa7e5a72331a5d8797bbc1a70760ba` (dal `prereg-2026-10-27`)
+**Ön-kayıt commit'i:** `373c1814f45bf0f88bd479da738180f56401fb34`
 Bu commit `PREREGISTRATION.md`, `preregistration/lock.json` ve aşağıdaki tüm kod
 değişikliklerini tek seferde içerir. Bu commit'ten sonra yapılandırma, prompt'lar, altın
 etiketler, metrik tanımları ve ret kuralı değişmez. (SHA, commit'in kendi içine
@@ -1414,7 +1414,7 @@ RAG prompt'u ve jüri rubriği yayınlananla birebir aynı. Üç şablonun sha25
 
 ### 13.7 Amendment 1 — urllib3 2.8.0'a sabitlendi (2026-10-27)
 
-**Amendment commit'i:** `495feeea038d6e5284c49cdd62817799c05107cf`
+**Amendment commit'i:** `8e4b66f5ffaff074f424f8f7e0aba4a93853ffcd`
 
 Tam koşu başlamadan, sonuç görülmeden yapılan denetimde bulundu: ön-kayıttaki urllib3
 commit'i `8883fd9` (2026-10-23) yayınlanan koşudan sonra geliyor ve

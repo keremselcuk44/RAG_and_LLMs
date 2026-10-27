@@ -5,7 +5,7 @@
  "index_s": 110.2,
  "checks": {
   "n_files": 87,
-  "git_commit": "150b8a906b87c2425dd4b92ae629746954d03073",
+  "git_commit": "4acb12b58e1c2061494fc0c1508bbe7058bba16e",
   "git_dirty": false,
   "n_child": 2854,
   "n_parent": 902,

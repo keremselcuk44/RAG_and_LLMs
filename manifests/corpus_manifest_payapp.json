@@ -24,7 +24,7 @@
   ".xaml": 25
  },
  "total_chars": 515695,
- "git_commit": "150b8a906b87c2425dd4b92ae629746954d03073",
+ "git_commit": "4acb12b58e1c2061494fc0c1508bbe7058bba16e",
  "git_dirty": false,
  "content_sha256": "3a68799dc56fa4941113e997c1673b299e2ec2e2f2594f3866d02def983d9e99",
  "files": [
@@ -123,6 +123,6 @@
  },
  "provenance": {
   "source": "C:/Users/kerem/Desktop/PayApp (yerel depo, branch main)",
-  "pinned_commit_note": "2026-10-26: 87 dosyalık çalışma ağacı 150b8a9 olarak commit'lendi"
+  "pinned_commit_note": "2026-10-26: 87 dosyalık çalışma ağacı 4acb12b olarak commit'lendi"
  }
 }

@@ -13,7 +13,7 @@ kuralı **değişmez**. Makine-denetlenebilir karşılığı: `preregistration/l
 
 | proje | kaynak | commit | kapsam | dosya | içerik özeti (sha256) |
 |---|---|---|---|---|---|
-| PayApp | yerel depo `main` → Kaggle'a zip dataset | `150b8a906b87c2425dd4b92ae629746954d03073` | depo kökü | 87 | `3a68799dc56fa4941113e997c1673b299e2ec2e2f2594f3866d02def983d9e99` |
+| PayApp | yerel depo `main` → Kaggle'a zip dataset | `4acb12b58e1c2061494fc0c1508bbe7058bba16e` | depo kökü | 87 | `3a68799dc56fa4941113e997c1673b299e2ec2e2f2594f3866d02def983d9e99` |
 | Kubernetes | github.com/kubernetes/kubernetes, tag `v1.32.0` | `70d3cc986aa8221cd1dfb1121852688902d3bf53` | sparse: `pkg/apis/flowcontrol`, `pkg/registry/flowcontrol`, `staging/src/k8s.io/api/flowcontrol`, `staging/src/k8s.io/apiserver/pkg/apis/flowcontrol`, `staging/src/k8s.io/apiserver/pkg/util/flowcontrol` | 87 | `c7dca89edf0815fd03fdd830acab2a3b0be7aa3c4703df113ed02c6f127285af` |
 | urllib3 | github.com/urllib3/urllib3, tag `2.8.0` *(Amendment 1)* | `b1d30ab61fe0db8f11092805e8c5ac43e091064a` | `src/` | 34 | `4da97643370cd1a6aaedadef9d062e6a908f5e3c97724fa7d9a5a4be8ec9e504` |
 

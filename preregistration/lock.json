@@ -26,12 +26,12 @@
  },
  "corpora": {
   "payapp": {
-   "git_commit": "150b8a906b87c2425dd4b92ae629746954d03073",
+   "git_commit": "4acb12b58e1c2061494fc0c1508bbe7058bba16e",
    "git_dirty": false,
    "n_files": 87,
    "content_sha256": "3a68799dc56fa4941113e997c1673b299e2ec2e2f2594f3866d02def983d9e99",
    "subdirs": [],
-   "source": "Kaggle'a zip dataset olarak yüklenir (yerel depo C:/Users/kerem/Desktop/PayApp @ 150b8a9); .git yoksa içerik özeti belirleyicidir",
+   "source": "Kaggle'a zip dataset olarak yüklenir (yerel depo C:/Users/kerem/Desktop/PayApp @ 4acb12b); .git yoksa içerik özeti belirleyicidir",
    "queryset": "queries/payapp.csv",
    "gold": "gold/payapp.json"
   },
