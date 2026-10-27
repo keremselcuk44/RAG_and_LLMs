@@ -1414,7 +1414,7 @@ RAG prompt'u ve jüri rubriği yayınlananla birebir aynı. Üç şablonun sha25
 
 ### 13.7 Amendment 1 — urllib3 2.8.0'a sabitlendi (2026-10-27)
 
-**Amendment commit'i:** `AMEND1_SHA_PLACEHOLDER`
+**Amendment commit'i:** `495feeea038d6e5284c49cdd62817799c05107cf`
 
 Tam koşu başlamadan, sonuç görülmeden yapılan denetimde bulundu: ön-kayıttaki urllib3
 commit'i `8883fd9` (2026-10-23) yayınlanan koşudan sonra geliyor ve
