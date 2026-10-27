@@ -1314,7 +1314,7 @@ kararlar soru bazındaki farklara değil, **retrieval'in deterministik**
 
 ## 13. NO-GO maddelerinin kapatılması ve ön-kayıt (2026-10-27)
 
-**Ön-kayıt commit'i:** `PREREG_SHA_PLACEHOLDER`
+**Ön-kayıt commit'i:** `46e60f9d8daa7e5a72331a5d8797bbc1a70760ba` (dal `prereg-2026-10-27`)
 Bu commit `PREREGISTRATION.md`, `preregistration/lock.json` ve aşağıdaki tüm kod
 değişikliklerini tek seferde içerir. Bu commit'ten sonra yapılandırma, prompt'lar, altın
 etiketler, metrik tanımları ve ret kuralı değişmez. (SHA, commit'in kendi içine
