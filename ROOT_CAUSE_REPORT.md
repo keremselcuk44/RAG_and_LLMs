@@ -1411,3 +1411,28 @@ RAG prompt'u ve jüri rubriği yayınlananla birebir aynı. Üç şablonun sha25
    çıkarılmaz, oranı raporlanır. Ret-hariç n < 5 hücre yorumlanmaz.
 2. **§11.1'deki "yalnız C olumluysa F" koşulu kaldırıldı.** Aşamaları ara sonuca göre
    atlamak ön-kayıtla çelişir; tüm aşamalar koşulur, yalnız teknik hata durdurur.
+
+### 13.7 Amendment 1 — urllib3 2.8.0'a sabitlendi (2026-10-27)
+
+**Amendment commit'i:** `AMEND1_SHA_PLACEHOLDER`
+
+Tam koşu başlamadan, sonuç görülmeden yapılan denetimde bulundu: ön-kayıttaki urllib3
+commit'i `8883fd9` (2026-10-23) yayınlanan koşudan sonra geliyor ve
+`get_backoff_time()` formülünü `math.ldexp`'e çeviriyor. U3'ün referansı ise 2.8.0
+formülünü (`backoff_factor * (2 ** (consecutive_errors_len - 1))`) harfiyen yazıyor.
+Yayınlanan 30 benzersiz bağlamın korpusta bulunma oranı 2.8.0'da daha yüksek
+(25/30 → 29/30; ilk-150-karakter eşleştirmesiyle 29/30 → 30/30). urllib3 tag **2.8.0**'a
+(`b1d30ab61fe0db8f11092805e8c5ac43e091064a`) sabitlendi. Dosya kümesi aynı (34), içerik özeti
+`4da97643…`; altın yolların hepsi mevcut. Gerekçe ve ayrıntılar: `PREREGISTRATION.md`
+"Amendment 1".
+
+**§12'deki urllib3 sayıları için not:** §12.2–§12.5'teki urllib3 ölçümleri (Recall@10
+1.000, jüri farkları) `8883fd9` korpusuyla alınmıştı. U3/U4 dışındaki sorularda kod
+değişmediği için bu sayıların büyük ölçüde geçerli kalması beklenir, ama tam koşunun
+urllib3 sonuçları §12 ile birebir karşılaştırılmamalı.
+
+Aynı commit'te notebook'a oturumlar arası devam eklendi: RESTORE hücresi (3b), hücre 8'de
+"üretim varsa atla" koruması, hücre 10/11'de `PROJECTS_TO_RUN` ve `results/` zip'i. RESTORE
+mantığı sahte bir `/kaggle/input` yapısıyla test edildi (kısmi dosyalar geri yükleniyor,
+hedefteki dosya ezilmiyor). Ayrıca `check_lock(models=[])` hatası düzeltildi (boş liste
+tüm modelleri denetliyordu).

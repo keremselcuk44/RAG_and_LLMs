@@ -116,8 +116,9 @@ def check_lock(models: Optional[List[str]] = None, manifest: Optional[dict] = No
     problems: List[str] = []
 
     want = lock.get("models", {})
-    names = models or list(want)
-    have = ollama_digests(names)
+    # None = kilitteki tüm modeller; [] = model denetimi YOK (yalnız korpus/prompt/yapılandırma)
+    names = list(want) if models is None else list(models)
+    have = ollama_digests(names) if names else {}
     for m in names:
         exp = (want.get(m) or {}).get("digest")
         got = have.get(m)

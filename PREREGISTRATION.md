@@ -15,7 +15,7 @@ kuralı **değişmez**. Makine-denetlenebilir karşılığı: `preregistration/l
 |---|---|---|---|---|---|
 | PayApp | yerel depo `main` → Kaggle'a zip dataset | `150b8a906b87c2425dd4b92ae629746954d03073` | depo kökü | 87 | `3a68799dc56fa4941113e997c1673b299e2ec2e2f2594f3866d02def983d9e99` |
 | Kubernetes | github.com/kubernetes/kubernetes, tag `v1.32.0` | `70d3cc986aa8221cd1dfb1121852688902d3bf53` | sparse: `pkg/apis/flowcontrol`, `pkg/registry/flowcontrol`, `staging/src/k8s.io/api/flowcontrol`, `staging/src/k8s.io/apiserver/pkg/apis/flowcontrol`, `staging/src/k8s.io/apiserver/pkg/util/flowcontrol` | 87 | `c7dca89edf0815fd03fdd830acab2a3b0be7aa3c4703df113ed02c6f127285af` |
-| urllib3 | github.com/urllib3/urllib3 | `8883fd900057ee65f553586389ecd70269f05e04` | `src/` | 34 | `fdbb0e744551c635a23c5d5c6467122499695f36fc89cbc1adcb7d92f1a16c8f` |
+| urllib3 | github.com/urllib3/urllib3, tag `2.8.0` *(Amendment 1)* | `b1d30ab61fe0db8f11092805e8c5ac43e091064a` | `src/` | 34 | `4da97643370cd1a6aaedadef9d062e6a908f5e3c97724fa7d9a5a4be8ec9e504` |
 
 * **İçerik özeti** = yükleyicinin (`core.document_loader.load_code_files`) döndürdüğü
   (göreli yol, metin) çiftlerinin sha256'sı; satır sonlarından bağımsız. `.git`'i olmayan
@@ -171,7 +171,7 @@ etiketlerden: **Recall@10** ve **MRR** birincil.
 |---|---|---|
 | `gold/payapp.json` | 20 | elle etiketlenmiş (rapor §8, §9, §12.3 "elle etiket"); `.xaml.cs` adları doğru |
 | `gold/kubernetes.json` | 24 | anahtar tanımlayıcının tanımlandığı dosya(lar), v1.32.0'da grep, `_test.go` hariç; çok sürümlü tanımlarda hepsi kabul |
-| `gold/urllib3.json` | 12 | Q1–11 `src/urllib3/util/retry.py`; Q12 `connectionpool.py` + `retry.py` (rapor §8.2) |
+| `gold/urllib3.json` | 12 | Q1–11 `src/urllib3/util/retry.py`; Q12 `connectionpool.py` + `retry.py` (rapor §8.2); yolların hepsi 2.8.0 korpusunda var (Amendment 1) |
 
 Eşleme: soru metniyle; yol eşleşmesi tam göreli yol. Recall = herhangi bir altın dosya
 top-k'da. **Referans metninden regex ile etiket türetmek (eski `gold.py`) emekliye
@@ -229,3 +229,51 @@ nedenle tekrarlanması) tarih, neden ve etkisiyle `ROOT_CAUSE_REPORT.md`'ye yaz�
 * Hakemler yerel 7B modeller ve üreticilerle aynı; hakem-kayırma ikincil analizde raporlanır.
 * deepseek-coder vanilla reddi çözülmedi; §6'daki kuralla ele alınır.
 * Tek örnekleme (temperature 0.1); tekrar ölçümü yok.
+
+---
+
+## Amendment 1 — urllib3 korpusu 2.8.0'a sabitlendi (2026-10-27)
+
+**Durum:** Tam koşu başlamadı; hiçbir tam-koşu sonucu görülmedi. Değişiklik, sonuçtan
+bağımsız bir **korpus–referans denetiminde** bulunan uyuşmazlığa dayanıyor.
+
+**Bulgu.** İlk ön-kayıt urllib3'ü `8883fd9`'a (2026-10-23, 2.8.0 sonrası `main`) sabitlemişti.
+Bu commit, yayınlanan koşudan **sonra** gelir ve `Retry.get_backoff_time()` formülünü
+değiştirir:
+
+| | `src/urllib3/util/retry.py` |
+|---|---|
+| 2.8.0 (`b1d30ab`) | `backoff_value = self.backoff_factor * (2 ** (consecutive_errors_len - 1))` |
+| `8883fd9` | `backoff_value = math.ldexp(self.backoff_factor, consecutive_errors_len - 1)` |
+
+`queries/urllib3.csv` 3. sorusunun referansı ("What formula does Retry.get_backoff_time()
+use…") 2.8.0 formülünü harfiyen yazıyor; 4. soru aynı fonksiyonun erken dönüş koşulunu
+soruyor. `8883fd9` korpusuyla RAG, referansın tarif etmediği bir kodu getirir.
+
+Yayınlanan koşunun 30 benzersiz `retrieved_context`'inin pinlenmiş korpusta birebir bulunma
+sayısı da aynı yönde: denetimde 8883fd9'da 25/30, 2.8.0'da 29/30 ölçüldü; bağlamın ilk 150
+karakteriyle yapılan ikinci bir eşleştirme 8883fd9'da 29/30, 2.8.0'da **30/30** verdi.
+Yani yayınlanan koşu 2.8.0'a (veya ona çok yakın bir sürüme) karşı koşulmuştu.
+
+**Değişiklik.**
+* urllib3: `8883fd9…` → tag **2.8.0**, commit **`b1d30ab61fe0db8f11092805e8c5ac43e091064a`**.
+  Dosya kümesi aynı (34 → 34 dosya, ekleme/çıkarma yok; yalnız içerik farklı). Yeni içerik
+  özeti `4da97643370cd1a6aaedadef9d062e6a908f5e3c97724fa7d9a5a4be8ec9e504`.
+* `gold/urllib3.json`'daki tüm yollar 2.8.0 korpusunda mevcut (değişiklik gerekmedi).
+  Referansların dayandığı tanımlar 2.8.0'da doğrulandı: `DEFAULT_BACKOFF_MAX = 120`,
+  `DEFAULT_RETRY_AFTER_MAX = 21600`, `consecutive_errors_len <= 1` erken dönüşü,
+  `Retry.DEFAULT = Retry(3)` ve `connectionpool.py`'de `retries = Retry.DEFAULT`.
+* Güncellenenler: `preregistration/lock.json` (urllib3 girdisi + `amendments`),
+  `manifests/corpus_manifest_urllib3.json`, `kaggle/rag_full_run.ipynb` (hücre 0 ve 4).
+
+**Etkilenmeyenler:** PayApp ve Kubernetes korpusları, modeller, prompt'lar, embedding,
+altın etiketler, metrik tanımları, ret kuralı.
+
+**Aynı commit'te, ön-kayıtlı analizi değiştirmeyen iki altyapı değişikliği:**
+* Notebook'a oturumlar arası devam eklendi: hücre 3b (RESTORE: önceki oturumun
+  `results/<proje>/` çıktısını üzerine yazmadan geri yükler), hücre 8'de "üretim zaten
+  varsa atla" koruması, hücre 10 ve 11'de `PROJECTS_TO_RUN` parametresi ve sonda
+  `results/` zip'i.
+* `core/provenance.check_lock(models=[])` artık gerçekten "model denetimi yok" anlamına
+  geliyor (önceden boş liste tüm modelleri denetliyordu; sonucu değiştirmez, yalnız
+  korpus-only denetimin gereksiz yere Ollama'ya bağlanmasını önler).

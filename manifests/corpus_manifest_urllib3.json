@@ -24,10 +24,10 @@
  "extensions": {
   ".py": 34
  },
- "total_chars": 438263,
- "git_commit": "8883fd900057ee65f553586389ecd70269f05e04",
+ "total_chars": 434151,
+ "git_commit": "b1d30ab61fe0db8f11092805e8c5ac43e091064a",
  "git_dirty": false,
- "content_sha256": "fdbb0e744551c635a23c5d5c6467122499695f36fc89cbc1adcb7d92f1a16c8f",
+ "content_sha256": "4da97643370cd1a6aaedadef9d062e6a908f5e3c97724fa7d9a5a4be8ec9e504",
  "files": [
   "src/urllib3/__init__.py",
   "src/urllib3/_base_connection.py",
@@ -71,6 +71,7 @@
  },
  "provenance": {
   "source": "https://github.com/urllib3/urllib3.git",
-  "note": "etiketsiz main commit'i; §8.2 ölçümüyle aynı SHA. Yalnız src/ indekslenir."
+  "tag": "2.8.0",
+  "note": "Amendment 1 (2026-10-27): 8883fd9'dan 2.8.0'a sabitlendi — 8883fd9 get_backoff_time() formülünü math.ldexp'e çeviriyor, U4 referansı 2.8.0 formülünü yazıyor. Yalnız src/ indekslenir."
  }
 }

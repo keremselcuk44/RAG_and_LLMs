@@ -53,16 +53,17 @@
    "tag": "v1.32.0"
   },
   "urllib3": {
-   "git_commit": "8883fd900057ee65f553586389ecd70269f05e04",
+   "git_commit": "b1d30ab61fe0db8f11092805e8c5ac43e091064a",
    "git_dirty": false,
    "n_files": 34,
-   "content_sha256": "fdbb0e744551c635a23c5d5c6467122499695f36fc89cbc1adcb7d92f1a16c8f",
+   "content_sha256": "4da97643370cd1a6aaedadef9d062e6a908f5e3c97724fa7d9a5a4be8ec9e504",
    "subdirs": [
     "src"
    ],
-   "source": "git clone https://github.com/urllib3/urllib3.git; git checkout 8883fd900057ee65f553586389ecd70269f05e04",
+   "source": "git clone https://github.com/urllib3/urllib3.git; git checkout b1d30ab61fe0db8f11092805e8c5ac43e091064a (tag 2.8.0)",
    "queryset": "queries/urllib3.csv",
-   "gold": "gold/urllib3.json"
+   "gold": "gold/urllib3.json",
+   "tag": "2.8.0"
   }
  },
  "prompts_sha256": {
@@ -96,5 +97,12 @@
   "qwen2.5-coder:7b",
   "llama3:latest",
   "deepseek-coder:6.7b"
+ ],
+ "amendments": [
+  {
+   "id": 1,
+   "date": "2026-10-27",
+   "summary": "urllib3 korpusu 8883fd9 -> 2.8.0 (b1d30ab); bkz. PREREGISTRATION.md Amendment 1"
+  }
  ]
 }
