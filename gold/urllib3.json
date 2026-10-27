@@ -1,0 +1,94 @@
+{
+ "project": "urllib3",
+ "frozen": "2026-10-27",
+ "match": "exact relative_path (corpus_manifest 'files' biçimi)",
+ "recall_rule": "herhangi bir altın dosya top-k içindeyse isabet",
+ "source": "Q1–Q11 urllib3/util/retry.py; Q12 urllib3/connectionpool.py + retry.py (ROOT_CAUSE_REPORT §8.2). Yollar korpus köküne (src/) göredir.",
+ "questions": [
+  {
+   "qid": 1,
+   "query": "Which six HTTP methods are included in Retry.DEFAULT_ALLOWED_METHODS by default?",
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ]
+  },
+  {
+   "qid": 2,
+   "query": "What is the value of Retry.DEFAULT_BACKOFF_MAX, and what does it constrain?",
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ]
+  },
+  {
+   "qid": 3,
+   "query": "What formula does Retry.get_backoff_time() use to compute the backoff delay, and how does backoff_jitter modify it?",
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ]
+  },
+  {
+   "qid": 4,
+   "query": "Under what condition does Retry.get_backoff_time() return 0 immediately, without evaluating the exponential formula?",
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ]
+  },
+  {
+   "qid": 5,
+   "query": "Which three HTTP status codes are included in Retry.RETRY_AFTER_STATUS_CODES by default?",
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ]
+  },
+  {
+   "qid": 6,
+   "query": "What is the value of Retry.DEFAULT_RETRY_AFTER_MAX, and what does it constrain?",
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ]
+  },
+  {
+   "qid": 7,
+   "query": "In Retry.parse_retry_after(), what happens if the computed Retry-After value in seconds is negative?",
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ]
+  },
+  {
+   "qid": 8,
+   "query": "In Retry.increment(), when the newly-created Retry object is exhausted (is_exhausted() returns True), which exception is raised, and what three arguments are passed to it?",
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ]
+  },
+  {
+   "qid": 9,
+   "query": "Which three headers are included in Retry.DEFAULT_REMOVE_HEADERS_ON_REDIRECT by default?",
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ]
+  },
+  {
+   "qid": 10,
+   "query": "According to Retry.is_retry(), under what two distinct conditions is a request (with a retryable method) considered retryable?",
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ]
+  },
+  {
+   "qid": 11,
+   "query": "In Retry.increment(), when the error is classified as a connection error (self._is_connection_error(error) is True) and self.connect has been explicitly set to False, what happens instead of decrementing a retry counter?",
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ]
+  },
+  {
+   "qid": 12,
+   "query": "When HTTPConnectionPool.__init__ receives retries=None, what does it assign to self.retries, and what is the value of that default?",
+   "gold": [
+    "src/urllib3/connectionpool.py",
+    "src/urllib3/util/retry.py"
+   ]
+  }
+ ]
+}

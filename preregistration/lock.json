@@ -1,0 +1,100 @@
+{
+ "_doc": "Ön-kayıt kilidi — PREREGISTRATION.md. core/provenance.check_lock() bununla karşılaştırır; uyuşmazlıkta compare_models.py / run_ragas_eval.py --project ile DURUR.",
+ "frozen": "2026-10-27",
+ "models": {
+  "qwen2.5-coder:7b": {
+   "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+   "role": [
+    "üretici",
+    "hakem"
+   ]
+  },
+  "llama3:latest": {
+   "digest": "365c0bd3c000a25d28ddbf732fe1c6add414de7275464c4e4d1c3b5fcb5d8ad1",
+   "role": [
+    "üretici",
+    "hakem"
+   ]
+  },
+  "deepseek-coder:6.7b": {
+   "digest": "ce298d984115b93bb1b191b47fee6b39e4e9fbd5f18e651c02f9fa74e0edcd13",
+   "role": [
+    "üretici",
+    "hakem"
+   ]
+  }
+ },
+ "corpora": {
+  "payapp": {
+   "git_commit": "150b8a906b87c2425dd4b92ae629746954d03073",
+   "git_dirty": false,
+   "n_files": 87,
+   "content_sha256": "3a68799dc56fa4941113e997c1673b299e2ec2e2f2594f3866d02def983d9e99",
+   "subdirs": [],
+   "source": "Kaggle'a zip dataset olarak yüklenir (yerel depo C:/Users/kerem/Desktop/PayApp @ 150b8a9); .git yoksa içerik özeti belirleyicidir",
+   "queryset": "queries/payapp.csv",
+   "gold": "gold/payapp.json"
+  },
+  "kubernetes": {
+   "git_commit": "70d3cc986aa8221cd1dfb1121852688902d3bf53",
+   "git_dirty": false,
+   "n_files": 87,
+   "content_sha256": "c7dca89edf0815fd03fdd830acab2a3b0be7aa3c4703df113ed02c6f127285af",
+   "subdirs": [
+    "pkg/apis/flowcontrol",
+    "pkg/registry/flowcontrol",
+    "staging/src/k8s.io/api/flowcontrol",
+    "staging/src/k8s.io/apiserver/pkg/apis/flowcontrol",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol"
+   ],
+   "source": "git clone --filter=blob:none --no-checkout --depth 1 --branch v1.32.0 https://github.com/kubernetes/kubernetes.git; git sparse-checkout set <subdirs>; git checkout",
+   "queryset": "queries/kubernetes.csv",
+   "gold": "gold/kubernetes.json",
+   "tag": "v1.32.0"
+  },
+  "urllib3": {
+   "git_commit": "8883fd900057ee65f553586389ecd70269f05e04",
+   "git_dirty": false,
+   "n_files": 34,
+   "content_sha256": "fdbb0e744551c635a23c5d5c6467122499695f36fc89cbc1adcb7d92f1a16c8f",
+   "subdirs": [
+    "src"
+   ],
+   "source": "git clone https://github.com/urllib3/urllib3.git; git checkout 8883fd900057ee65f553586389ecd70269f05e04",
+   "queryset": "queries/urllib3.csv",
+   "gold": "gold/urllib3.json"
+  }
+ },
+ "prompts_sha256": {
+  "RAG_PROMPT_TEMPLATE": "8cfaee92af7b460a053c717072e6dce0ef4b77bfc31554c3f68cbdd1ee34f28a",
+  "VANILLA_PROMPT_TEMPLATE": "334db3d8e00c9b4ec4a794f785be1f32774cafbf2f0c82068ccd434160460d72",
+  "JUDGE_RUBRIC": "410e1d84ebc629da558d9f52cd146bb4aea944f459ebc154797f7e067a38d22f"
+ },
+ "config": {
+  "EMBEDDING_PROVIDER": "local",
+  "LOCAL_EMBEDDING_MODEL": "all-MiniLM-L6-v2",
+  "CHILD_CHUNK_SIZE": 300,
+  "CHILD_CHUNK_OVERLAP": 50,
+  "PARENT_CHUNK_SIZE": 800,
+  "PARENT_CHUNK_OVERLAP": 100,
+  "RETRIEVAL_K": 10,
+  "INJECT_PATH_HEADER": true,
+  "HYBRID_RETRIEVAL": false,
+  "IGNORED_PATH_PREFIXES": [
+   "Platforms/",
+   "Properties/"
+  ],
+  "TEMPERATURE": 0.1,
+  "OLLAMA_NUM_CTX": 8192
+ },
+ "judges": [
+  "qwen2.5-coder:7b",
+  "llama3:latest",
+  "deepseek-coder:6.7b"
+ ],
+ "generators": [
+  "qwen2.5-coder:7b",
+  "llama3:latest",
+  "deepseek-coder:6.7b"
+ ]
+}

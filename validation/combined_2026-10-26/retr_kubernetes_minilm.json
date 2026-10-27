@@ -1,0 +1,570 @@
+{
+ "project": "kubernetes",
+ "arm": "minilm",
+ "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+ "index_s": 152.4,
+ "checks": {
+  "n_files": 87,
+  "git_commit": "70d3cc986aa8221cd1dfb1121852688902d3bf53",
+  "git_dirty": false,
+  "n_child": 4373,
+  "n_parent": 1359,
+  "query_prefix": null,
+  "doc_prefix": null,
+  "child_with_header": 4373,
+  "parent_with_header": 1359,
+  "child_text_contains_query_prefix": 0,
+  "parent_max_len": 894,
+  "parent_max_len_wo_header": 799,
+  "platforms_files_in_corpus": 0,
+  "manifest_parent_chunk": [
+   800,
+   100
+  ]
+ },
+ "retrieval": {
+  "n": 24,
+  "Recall10": 0.833,
+  "GoldPrec10": 0.357,
+  "MRR": 0.637,
+  "AllGold10": 0.773,
+  "missed": [
+   9,
+   10,
+   12,
+   21
+  ]
+ },
+ "per_q": [
+  {
+   "qid": 1,
+   "files": [
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "staging/src/k8s.io/api/flowcontrol/v1/types.go",
+    "pkg/registry/flowcontrol/ensurer/flowschema.go"
+   ],
+   "gold": [
+    "pkg/registry/flowcontrol/flowschema/strategy.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 0.4444444444444444,
+   "allg": 1.0
+  },
+  {
+   "qid": 2,
+   "files": [
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types_swagger_doc_generated.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types_swagger_doc_generated.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types_swagger_doc_generated.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types_swagger_doc_generated.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types_swagger_doc_generated.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ],
+   "hit": true,
+   "rank": 3,
+   "gp": 0.4,
+   "allg": 1.0
+  },
+  {
+   "qid": 3,
+   "files": [
+    "pkg/apis/flowcontrol/v1beta3/defaults.go",
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/strategy.go",
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/strategy.go",
+    "pkg/apis/flowcontrol/internalbootstrap/default-internal.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ],
+   "hit": true,
+   "rank": 5,
+   "gp": 0.25,
+   "allg": 1.0
+  },
+  {
+   "qid": 4,
+   "files": [
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/api/flowcontrol/v1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 0.5,
+   "allg": 0.5
+  },
+  {
+   "qid": 5,
+   "files": [
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/strategy.go",
+    "pkg/apis/flowcontrol/types.go",
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/strategy.go",
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/strategy.go",
+    "pkg/apis/flowcontrol/types.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ],
+   "gold": [
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/strategy.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 0.3,
+   "allg": 1.0
+  },
+  {
+   "qid": 6,
+   "files": [
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/registry/flowcontrol/flowschema/storage/storage.go",
+    "pkg/apis/flowcontrol/types.go",
+    "pkg/registry/flowcontrol/flowschema/storage/storage.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/registry/flowcontrol/rest/storage_flowcontrol.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/registry/flowcontrol/flowschema/doc.go"
+   ],
+   "gold": [
+    "pkg/registry/flowcontrol/flowschema/strategy.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 0.4444444444444444,
+   "allg": 1.0
+  },
+  {
+   "qid": 7,
+   "files": [
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/strategy.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ],
+   "gold": [
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ],
+   "hit": true,
+   "rank": 2,
+   "gp": 0.8888888888888888,
+   "allg": 0.8
+  },
+  {
+   "qid": 8,
+   "files": [
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "pkg/registry/flowcontrol/ensurer/strategy.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go",
+    "pkg/registry/flowcontrol/ensurer/strategy.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 0.4444444444444444,
+   "allg": 1.0
+  },
+  {
+   "qid": 9,
+   "files": [
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/strategy.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "pkg/apis/flowcontrol/internalbootstrap/default-internal.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/apis/flowcontrol/bootstrap/default.go"
+   ],
+   "hit": false,
+   "rank": null,
+   "gp": 0.0,
+   "allg": 0.0
+  },
+  {
+   "qid": 10,
+   "files": [
+    "pkg/registry/flowcontrol/ensurer/prioritylevelconfiguration.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types_swagger_doc_generated.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/apis/flowcontrol/bootstrap/default.go"
+   ],
+   "hit": false,
+   "rank": null,
+   "gp": 0.0,
+   "allg": 0.0
+  },
+  {
+   "qid": 11,
+   "files": [
+    "pkg/apis/flowcontrol/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "staging/src/k8s.io/api/flowcontrol/v1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/apiserver/pkg/apis/flowcontrol/bootstrap/default.go",
+    "pkg/apis/flowcontrol/v1beta2/defaults.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/apis/flowcontrol/bootstrap/default.go"
+   ],
+   "hit": true,
+   "rank": 6,
+   "gp": 0.125,
+   "allg": 1.0
+  },
+  {
+   "qid": 12,
+   "files": [
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/strategy.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/apis/flowcontrol/bootstrap/default.go"
+   ],
+   "hit": false,
+   "rank": null,
+   "gp": 0.0,
+   "allg": 0.0
+  },
+  {
+   "qid": 13,
+   "files": [
+    "pkg/apis/flowcontrol/v1beta1/defaults.go",
+    "pkg/apis/flowcontrol/v1/defaults.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go",
+    "pkg/apis/flowcontrol/v1beta2/defaults.go",
+    "staging/src/k8s.io/api/flowcontrol/v1/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "pkg/apis/flowcontrol/v1beta1/defaults.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go"
+   ],
+   "gold": [
+    "pkg/apis/flowcontrol/v1/defaults.go",
+    "pkg/apis/flowcontrol/v1beta1/defaults.go",
+    "pkg/apis/flowcontrol/v1beta2/defaults.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 0.5,
+   "allg": 1.0
+  },
+  {
+   "qid": 14,
+   "files": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/fairqueuing/queueset/queueset.go",
+    "staging/src/k8s.io/apiserver/pkg/apis/flowcontrol/bootstrap/default.go",
+    "pkg/apis/flowcontrol/v1/defaults.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/fairqueuing/interface.go",
+    "pkg/apis/flowcontrol/v1beta1/defaults.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/fairqueuing/interface.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/fairqueuing/interface.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/fairqueuing/queueset/queueset.go"
+   ],
+   "gold": [
+    "pkg/apis/flowcontrol/v1/defaults.go",
+    "pkg/apis/flowcontrol/v1beta1/defaults.go",
+    "pkg/apis/flowcontrol/v1beta2/defaults.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go"
+   ],
+   "hit": true,
+   "rank": 3,
+   "gp": 0.3,
+   "allg": 0.75
+  },
+  {
+   "qid": 15,
+   "files": [
+    "pkg/apis/flowcontrol/v1beta3/defaults.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "pkg/apis/flowcontrol/v1beta1/conversion.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "pkg/apis/flowcontrol/v1beta2/conversion.go"
+   ],
+   "gold": [
+    "pkg/apis/flowcontrol/v1/defaults.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 0.2,
+   "allg": 0.5
+  },
+  {
+   "qid": 16,
+   "files": [
+    "pkg/apis/flowcontrol/v1beta2/conversion.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/v1beta2/conversion.go",
+    "pkg/apis/flowcontrol/v1beta1/conversion.go",
+    "pkg/apis/flowcontrol/v1beta1/conversion.go",
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/storage/storage.go",
+    "pkg/registry/flowcontrol/flowschema/storage/storage.go",
+    "pkg/apis/flowcontrol/v1beta2/conversion.go",
+    "pkg/apis/flowcontrol/v1beta3/conversion.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types_swagger_doc_generated.go"
+   ],
+   "gold": [
+    "pkg/apis/flowcontrol/validation/validation.go"
+   ],
+   "hit": true,
+   "rank": 2,
+   "gp": 0.1,
+   "allg": 1.0
+  },
+  {
+   "qid": 17,
+   "files": [
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/types.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go"
+   ],
+   "gold": [
+    "pkg/apis/flowcontrol/validation/validation.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 0.8888888888888888,
+   "allg": 1.0
+  },
+  {
+   "qid": 18,
+   "files": [
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go"
+   ],
+   "gold": [
+    "pkg/apis/flowcontrol/validation/validation.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 1.0,
+   "allg": 1.0
+  },
+  {
+   "qid": 19,
+   "files": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/apf_filter.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/apf_controller.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/apf_controller.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/max_seats.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/width.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/max_seats.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/max_seats.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/apf_controller.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/max_seats.go"
+   ],
+   "hit": true,
+   "rank": 4,
+   "gp": 0.3333333333333333,
+   "allg": 1.0
+  },
+  {
+   "qid": 20,
+   "files": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/seat_seconds.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/seat_seconds.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/seat_seconds.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/seat_seconds.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/seat_seconds.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 0.4,
+   "allg": 1.0
+  },
+  {
+   "qid": 21,
+   "files": [
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/width.go"
+   ],
+   "hit": false,
+   "rank": null,
+   "gp": 0.0,
+   "allg": 0.0
+  },
+  {
+   "qid": 22,
+   "files": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/width.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/fairqueuing/queueset/queueset.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/width.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/mutating_work_estimator.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/list_work_estimator.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/width.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/list_work_estimator.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/list_work_estimator.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/list_work_estimator.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/mutating_work_estimator.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/width.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 0.3,
+   "allg": 1.0
+  },
+  {
+   "qid": 23,
+   "files": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/rule.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/rule.go",
+    "staging/src/k8s.io/api/flowcontrol/v1/types_swagger_doc_generated.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types_swagger_doc_generated.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types_swagger_doc_generated.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types_swagger_doc_generated.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/rule.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 0.2,
+   "allg": 1.0
+  },
+  {
+   "qid": 24,
+   "files": [
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/registry/flowcontrol/flowschema/storage/storage.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/apis/flowcontrol/types.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/storage/storage.go",
+    "pkg/apis/flowcontrol/types.go"
+   ],
+   "gold": [
+    "pkg/registry/flowcontrol/flowschema/strategy.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 0.5555555555555556,
+   "allg": 1.0
+  }
+ ]
+}

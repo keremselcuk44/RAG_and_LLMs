@@ -1,0 +1,231 @@
+# Ön-kayıt — RAG vs Vanilla tam koşusu (3 proje × 3 model × 2 koşul)
+
+**Dondurulma tarihi:** 2026-10-27
+**Bağlayıcı sürüm:** bu dosyayı ilk kez içeren commit (SHA'sı `ROOT_CAUSE_REPORT.md` §13'te).
+Bu commit'ten sonra yapılandırma, prompt'lar, altın etiketler, metrik tanımları ve ret
+kuralı **değişmez**. Makine-denetlenebilir karşılığı: `preregistration/lock.json`.
+
+**Kararların kanıtı:** `ROOT_CAUSE_REPORT.md` §12 (kombine doğrulama, 2026-10-26/27).
+
+---
+
+## 1. Korpuslar
+
+| proje | kaynak | commit | kapsam | dosya | içerik özeti (sha256) |
+|---|---|---|---|---|---|
+| PayApp | yerel depo `main` → Kaggle'a zip dataset | `150b8a906b87c2425dd4b92ae629746954d03073` | depo kökü | 87 | `3a68799dc56fa4941113e997c1673b299e2ec2e2f2594f3866d02def983d9e99` |
+| Kubernetes | github.com/kubernetes/kubernetes, tag `v1.32.0` | `70d3cc986aa8221cd1dfb1121852688902d3bf53` | sparse: `pkg/apis/flowcontrol`, `pkg/registry/flowcontrol`, `staging/src/k8s.io/api/flowcontrol`, `staging/src/k8s.io/apiserver/pkg/apis/flowcontrol`, `staging/src/k8s.io/apiserver/pkg/util/flowcontrol` | 87 | `c7dca89edf0815fd03fdd830acab2a3b0be7aa3c4703df113ed02c6f127285af` |
+| urllib3 | github.com/urllib3/urllib3 | `8883fd900057ee65f553586389ecd70269f05e04` | `src/` | 34 | `fdbb0e744551c635a23c5d5c6467122499695f36fc89cbc1adcb7d92f1a16c8f` |
+
+* **İçerik özeti** = yükleyicinin (`core.document_loader.load_code_files`) döndürdüğü
+  (göreli yol, metin) çiftlerinin sha256'sı; satır sonlarından bağımsız. `.git`'i olmayan
+  kopyada (Kaggle'daki PayApp zip'i) korpus kimliğini bu belirler.
+* Dosya filtreleri: `config/settings.py` — `SUPPORTED_EXTENSIONS`, `IGNORED_DIRS`,
+  `EXCLUDED_FILENAME_PATTERNS`, `EXCLUDED_FILENAME_PREFIXES` ve MAUI şablon iskeleti
+  dışlaması `IGNORED_PATH_PREFIXES = ["Platforms/", "Properties/"]`.
+* Soru setleri: `queries/payapp.csv` (20), `queries/kubernetes.csv` (24), `queries/urllib3.csv` (12).
+  Referanslar yayınlanan koşununkilerle birebir aynı.
+* Ayrıntılı manifestler: `manifests/corpus_manifest_<proje>.json`.
+
+## 2. Modeller
+
+| model | rol | Ollama digest (tam) |
+|---|---|---|
+| `qwen2.5-coder:7b` | üretici + hakem | `dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364` |
+| `llama3:latest` | üretici + hakem | `365c0bd3c000a25d28ddbf732fe1c6add414de7275464c4e4d1c3b5fcb5d8ad1` |
+| `deepseek-coder:6.7b` | üretici + hakem | `ce298d984115b93bb1b191b47fee6b39e4e9fbd5f18e651c02f9fa74e0edcd13` |
+
+* Üretim: `temperature = 0.1`. Hakem (rubrik + RAGAS): `temperature = 0.0`.
+* **`num_ctx = 8192`** her Ollama çağrısında açıkça verilir (`OLLAMA_NUM_CTX`). Gerekçe:
+  Ollama'nın varsayılanı sürüme bağlı (yerelde 4096) ve aşan prompt'u **baştan** kırpar
+  (rapor §12.1). Ölçülen en büyük RAG prompt'u 2281 token.
+* `llama3:latest` hareketli bir etikettir; Kaggle'da çekilen digest yukarıdakinden farklıysa
+  koşu **durur** (§4). Bu durumda digest ile çekilir veya sapma §11'e göre belgelenir.
+
+## 3. Retrieval yapılandırması
+
+| ayar | değer |
+|---|---|
+| embedding | **`all-MiniLM-L6-v2`** (yerel, simetrik — önek yok) |
+| child chunk | 300 / 50 |
+| parent chunk | 800 / 100 |
+| k | 10 |
+| yol header'ı (`// file: <yol>` vb.) | açık (`INJECT_PATH_HEADER = true`) |
+| bağlam biçimi | her parça `[n] FILE: <yol>` ile etiketli (`generation/chains.format_docs_list`) |
+| hibrit BM25 | kapalı |
+| MAUI iskelet dışlama | `Platforms/`, `Properties/` |
+
+**Embedding kararı — MiniLM (yayınlanan baz çizgisi).** bge-base-en-v1.5 + asimetrik önek
+benimsenmedi, çünkü:
+* PayApp'teki recall kazancı altın etiket protokolüne bağlı: bge − MiniLM recall farkı
+  protokole göre **−0.100 … +0.200** (rapor §12.3). Önceki "+0.200" bir regex hatasından
+  (`X.xaml.cs` → `X.xaml`) geliyordu. Dondurulmuş elle etiketlerle (§7) MiniLM 0.850,
+  bge 0.750.
+* Kubernetes'te recall eşit (0.833 / 0.833), urllib3'te ikisi de 1.000. Tutarlı tek
+  kazanç MRR (+0.031 … +0.042; PayApp'te +0.041).
+* Uçtan uca PayApp RAG−vanilla farkı bge ile **+1.00 → +0.30** (aynı dilim, rapor §12.5a).
+
+**bge ablasyonu** tam koşudan **sonra**, yalnız retrieval-only olarak raporlanır:
+`run_retrieval_eval.py`, iki kol (`minilm`, `bge`), üç proje, Recall@10 / GoldPrec@10 /
+MRR / AllGold@10. Uçtan uca (üretim/jüri) bge koşusu yapılmaz. Önek mekanizması
+(`EMBED_PREFIX_REGISTRY`, `PrefixedEmbeddings`) kodda kalır; MiniLM'de devre dışıdır.
+
+## 4. Yeniden-üretilebilirlik denetimleri (koşuyu durdurur)
+
+`core/provenance.py`; `compare_models.py --project <p>` ve `run_ragas_eval.py --project <p>`
+ile çalışır, Kaggle notebook'unda hücre 5 ve 7.
+
+1. **Model digest'leri** (`/api/tags`) §2 ile birebir aynı olmalı.
+2. **Korpus içerik özeti** §1 ile aynı olmalı; git commit'i biliniyorsa o da.
+3. **Prompt'lar**: RAG, vanilla ve jüri rubriği sha256'ları `lock.json` ile aynı olmalı.
+4. **Yapılandırma**: §3'teki ayarlar + `TEMPERATURE`, `OLLAMA_NUM_CTX` aynı olmalı.
+
+Herhangi biri tutmazsa koşu `SystemExit` ile durur. `PREREG_LOCK=off` denetimi kapatır;
+o koşu **ön-kayıtlı koşu sayılmaz**.
+
+**Kırpma kaydı.** Her RAG ve vanilla çağrısı için CSV'ye `*_prompt_eval_count`,
+`*_prompt_chars`, `num_ctx`, `*_truncation` yazılır. `*_truncation`:
+* `at_limit` — `prompt_eval_count >= num_ctx`
+* `suspect_truncated` — değerlendirilen token sayısı, gönderilen metnin muhafazakâr alt
+  tahmininin (karakter / 4.5) %60'ından az. **Neden ikinci kural:** Ollama kırptığında
+  `prompt_eval_count` `num_ctx`'e ulaşmaz, yaklaşık yarısına iner (4096 pencerede
+  5841 → 2050; rapor §12.1). Yalnız `>= num_ctx` denetimi gerçek kırpmayı kaçırır.
+
+Kırpma işaretli satırlar raporlanır; analizden **çıkarılmaz** (sayıları ayrıca verilir).
+
+## 5. Prompt'lar (son hâl)
+
+**RAG** — yayınlanan prompt'la **birebir aynı**:
+
+```text
+You are a senior technical documentation expert analyzing source code.
+
+INSTRUCTIONS:
+- Answer the user's question ONLY using the provided code snippets as context.
+- If the answer cannot be found in the provided context, say exactly: "I cannot find this information in the provided codebase."
+- Do not add any information outside of the provided context.
+- Keep your answer CONCISE. Maximum 3-4 sentences.
+- Always mention the relevant file names if they are visible in the context.
+- Do not use unnecessary introductory or concluding sentences.
+
+RECEIVED CODE CONTEXT:
+{context}
+─────────────────────────────────────────────────────
+QUESTION: {question}
+ANSWER:
+```
+
+**Vanilla** — yayınlanan prompt'tan tek fark uzunluk bütçesi (RAG ile eşitlendi; rapor §6.3).
+Reddetme yasağı **geri alındı**: aynı 15 soruda deepseek reddi yayınlanan prompt ile 8/15,
+yasaklı prompt ile 11/15, "no access" maddesi çıkarılınca 9/15 (rapor §12.6).
+
+```diff
+ You are a senior software engineering expert.
+
+ Answer the following question based on your general knowledge as accurately as possible.
+ Use a professional, documentation-style tone.
+-Keep your answer concise and direct.
++Keep your answer CONCISE. Maximum 3-4 sentences.
++Do not use unnecessary introductory or concluding sentences.
+
+ QUESTION: {question}
+ ANSWER:
+```
+
+**Jüri rubriği** — `evaluation/judge_eval.py:RUBRIC`, yayınlanan hâliyle aynı (1–5; "cannot
+find" türü cevap = 1).
+
+## 6. Birincil metrikler
+
+**(a) Rubrikli jüri farkı** — `reporting/primary_table.py`, her proje için ayrı:
+
+| sütun | tanım |
+|---|---|
+| `RAG`, `vanilla` | ortalama jüri puanı (1–5) |
+| `fark_ham` | RAG − vanilla, tüm satırlar |
+| `fark_ret_haric` | RAG − vanilla, **vanilla cevabı ret olan satırlar eşli çıkarılarak** |
+| `ret_orani_rag`, `ret_orani_vanilla` | ret oranı, model × koşul |
+
+Tablolar iki düzeyde üretilir: üretici model × hakem ve üretici model (üç hakemin
+ortalaması). Proje düzeyi özet = üç modelin ortalaması, her iki fark için.
+
+**Ret tanımı:** `evaluation/refusal.is_noncommittal` (dondurulmuş regex). Üretim CSV'sinde
+`rag_noncommittal` / `vanilla_noncommittal` olarak her cevap için yazılır.
+
+**deepseek ret kuralı.** deepseek-coder:6.7b üçüncü üretici olarak **kalır**. Vanilla
+reddi model davranışıdır ve prompt ile çözülmedi (rapor §12.6). Bu nedenle:
+1. Her model için **ham fark ve ret-hariç fark birlikte** raporlanır, ret oranlarıyla.
+2. RAG'ın faydası hakkındaki ana iddia, **ret-hariç fark** üzerinden kurulur; ham fark
+   yanında verilir. Bu kural tüm modellere aynı uygulanır (qwen/llama3'te ret ≈ 0 olduğu
+   için iki fark çakışır).
+3. Yalnız **vanilla** retleri çıkarılır. RAG'ın "I cannot find…" cevabı prompt'un talimat
+   ettiği meşru bir sonuçtur ve sistemin başarısızlığı sayılır; çıkarılmaz, oranı raporlanır.
+4. Ret-hariç n'si 5'in altına düşen hücreler "yetersiz n" diye işaretlenir, yorumlanmaz.
+
+**(b) Retrieval** — `evaluation/retrieval_metrics.py`, yalnız §7'deki dondurulmuş
+etiketlerden: **Recall@10** ve **MRR** birincil.
+
+## 7. Altın etiketler (dondurulmuş)
+
+| dosya | soru | kaynak |
+|---|---|---|
+| `gold/payapp.json` | 20 | elle etiketlenmiş (rapor §8, §9, §12.3 "elle etiket"); `.xaml.cs` adları doğru |
+| `gold/kubernetes.json` | 24 | anahtar tanımlayıcının tanımlandığı dosya(lar), v1.32.0'da grep, `_test.go` hariç; çok sürümlü tanımlarda hepsi kabul |
+| `gold/urllib3.json` | 12 | Q1–11 `src/urllib3/util/retry.py`; Q12 `connectionpool.py` + `retry.py` (rapor §8.2) |
+
+Eşleme: soru metniyle; yol eşleşmesi tam göreli yol. Recall = herhangi bir altın dosya
+top-k'da. **Referans metninden regex ile etiket türetmek (eski `gold.py`) emekliye
+ayrılmıştır** ve hiçbir metrikte kullanılmaz.
+
+## 8. İkincil metrikler
+
+* **GoldPrec@10, AllGold@10** (retrieval).
+* **RAGAS** `faithfulness`, `answer_relevancy`, `context_precision` — her hakem için ayrı.
+  * `faithfulness`: cevap esaslıyken (ret değil, ≥ 80 karakter) tam 0.0 olan değerler
+    hakem ayrıştırma hatası sayılıp **NaN** yapılır; ham değer `ragas_faithfulness_raw`,
+    işaret `ragas_faithfulness_suspect` sütunlarında korunur. NaN sayısı raporlanır.
+  * `context_precision`: **hakem başına değer + aralık** ve üç hakem ortalaması birlikte
+    raporlanır; tek başına sunulmaz (hakemler 2.1–4.9 kat farklı; rapor §12.8).
+    Proje başına bir kez hesaplanır (üreticiden bağımsız).
+* **ROUGE-L F1** (RAG ve vanilla) — uzunluk konfaundu nedeniyle ikincil.
+* Hakem-kayırma analizi (`analyze_bias.py`) — ikincil.
+
+## 9. Hakem seti
+
+Üç hakem: `qwen2.5-coder:7b`, `llama3:latest`, `deepseek-coder:6.7b` (hem rubrik hem RAGAS).
+Her hakem tüm cevapları körleme puanlar (hangi modelin ürettiği ve diğer koşulun cevabı
+gösterilmez). Birincil tablo hakem başına ve hakemler ortalaması olarak verilir.
+
+## 10. Aşamalı koşu planı
+
+`kaggle/rag_full_run.ipynb`. ROOT_CAUSE_REPORT §11.1'deki sıra korunur ama **aşamalar
+sonuca bağlı olarak atlanmaz**; yalnız teknik hata (kilit uyuşmazlığı, smoke test
+başarısızlığı, çökme) durdurur.
+
+| aşama | notebook hücresi | iş |
+|---|---|---|
+| 0 | 5 | kilit denetimi (modeller, korpuslar, prompt'lar, yapılandırma) |
+| 0' | 7 | **smoke test**: 5 satır üretim + 5 satır jüri/RAGAS; `prompt_eval_count`, kırpma, digest, `ragas_faithfulness_raw/_suspect`, NaN ≤ 2/5, ara kayıt dosyası, birincil tablo |
+| A | 8 | üretim, 3 proje × 3 model × {RAG, vanilla} |
+| B | 9 | retrieval metrikleri (§6b, §7) |
+| C | 10 | rubrikli jüri, 3 hakem → birincil tablo |
+| D/E | 11 | RAGAS + ROUGE-L, 3 hakem |
+| ablasyon | 12 | bge-base + önek, retrieval-only (§3) |
+
+Jüri ve RAGAS **her 5 soruda bir** diske ara kayıt yazar (`*.partial.csv`); kesintide aynı
+hücre kaldığı yerden devam eder.
+
+## 11. Sapmalar
+
+Bu belgeden her sapma (ör. bir modelin digest'inin değişmesi, bir aşamanın teknik
+nedenle tekrarlanması) tarih, neden ve etkisiyle `ROOT_CAUSE_REPORT.md`'ye yazılır.
+`PREREG_LOCK=off` ile yapılan koşular ön-kayıtlı sonuç olarak sunulmaz.
+
+## 12. Bilinen sınırlamalar (önceden beyan)
+
+* Soru setleri projeler arasında tür olarak farklı (PayApp konumsal/mimari, diğerleri API
+  semantiği; rapor §5.3) — projeler arası mutlak karşılaştırma yapılmaz.
+* n küçük (20 / 24 / 12 soru); soru bazındaki farklar yorumlanmaz.
+* Hakemler yerel 7B modeller ve üreticilerle aynı; hakem-kayırma ikincil analizde raporlanır.
+* deepseek-coder vanilla reddi çözülmedi; §6'daki kuralla ele alınır.
+* Tek örnekleme (temperature 0.1); tekrar ölçümü yok.

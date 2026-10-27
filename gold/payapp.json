@@ -1,0 +1,161 @@
+{
+ "project": "payapp",
+ "frozen": "2026-10-27",
+ "match": "exact relative_path (corpus_manifest 'files' biçimi)",
+ "recall_rule": "herhangi bir altın dosya top-k içindeyse isabet",
+ "source": "Elle etiketlendi (ROOT_CAUSE_REPORT §8, §9, §12.3 protokol 'elle etiket'). Referans metnindeki dosya adlarını regex ile türeten eski gold.py emekliye ayrıldı: `X.xaml.cs` adlarını `X.xaml` olarak yakalıyordu (Q1, Q6, Q10) ve uzantılı ad geçmeyen 5 soruyu düşürüyordu.",
+ "questions": [
+  {
+   "qid": 1,
+   "query": "In the PayApp project, according to the MVVM architecture, in which folder is the business logic and state management handled, and how does it interact with the UI layer?",
+   "gold": [
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "Views/WalletPage.xaml.cs"
+   ]
+  },
+  {
+   "qid": 2,
+   "query": "Through which service is the active user and active group information managed globally, and how is that service registered for dependency injection?",
+   "gold": [
+    "Services/SessionContext.cs",
+    "MauiProgram.cs"
+   ]
+  },
+  {
+   "qid": 3,
+   "query": "To prevent one-sided approval of debt payment processes and ensure reconciliation on the Wallet page, what new data model was created, and what list was added to the Group.cs model?",
+   "gold": [
+    "Models/PaymentRequest.cs",
+    "Models/Group.cs"
+   ]
+  },
+  {
+   "qid": 4,
+   "query": "What specific structure was used in FirebaseService.cs to overcome the SSL/TLS certificate validation problem when connecting to Firebase on older Android devices?",
+   "gold": [
+    "Services/FirebaseService.cs"
+   ]
+  },
+  {
+   "qid": 5,
+   "query": "What is the file name and folder location of the custom component that replaces the default AppShell bottom navigation bar with a floating green 'Pay Et' button in the center?",
+   "gold": [
+    "Controls/CustomTabBar.xaml",
+    "Controls/CustomTabBar.xaml.cs",
+    "AppShell.xaml"
+   ]
+  },
+  {
+   "qid": 6,
+   "query": "In which model property is the Firebase Cloud Messaging (FCM) device token stored, and which method writes it to the database?",
+   "gold": [
+    "Models/User.cs",
+    "Services/FirebaseService.cs"
+   ]
+  },
+  {
+   "qid": 7,
+   "query": "To preserve performance on the Wallet page instead of keeping all expenses, what is the name of the ObservableCollection that holds only the most recent transactions, and how many items does it keep?",
+   "gold": [
+    "ViewModels/WalletViewModel.cs"
+   ]
+  },
+  {
+   "qid": 8,
+   "query": "How does PayApp keep the active group's data synchronized in real time when another member changes it?",
+   "gold": [
+    "Services/FirebaseService.cs",
+    "Services/SessionContext.cs"
+   ]
+  },
+  {
+   "qid": 9,
+   "query": "Which specific color codes define the primary brand identity and UI theme of the PayApp application, and in which file are they declared?",
+   "gold": [
+    "Resources/Styles/Colors.xaml"
+   ]
+  },
+  {
+   "qid": 10,
+   "query": "What is the Android package identifier of PayApp, and where does it appear in the source code?",
+   "gold": [
+    "AppShell.xaml.cs"
+   ]
+  },
+  {
+   "qid": 11,
+   "query": "How does PayApp automatically approve an expense that has been pending for too long, and why does it not use the device clock for this countdown?",
+   "gold": [
+    "Services/FirebaseService.cs"
+   ]
+  },
+  {
+   "qid": 12,
+   "query": "What is the default expense-adding quota of a new user, and how can the user earn more quota when it runs out?",
+   "gold": [
+    "Models/User.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "Services/AdConfig.cs"
+   ]
+  },
+  {
+   "qid": 13,
+   "query": "Why was Services/AdService.cs introduced as a singleton instead of subscribing to the AdMob reward event inside each ViewModel?",
+   "gold": [
+    "Services/AdService.cs",
+    "MauiProgram.cs"
+   ]
+  },
+  {
+   "qid": 14,
+   "query": "What problem does Models/JoinedGroupIdsConverter.cs solve, and how does it decide where the real group ID is stored?",
+   "gold": [
+    "Models/JoinedGroupIdsConverter.cs"
+   ]
+  },
+  {
+   "qid": 15,
+   "query": "How does PayApp prevent Firebase requests from failing with HTTP 401 after the app has been open for more than an hour?",
+   "gold": [
+    "Services/FirebaseService.cs"
+   ]
+  },
+  {
+   "qid": 16,
+   "query": "How does Services/ExpenseManager.cs store debts between members, and what happens when two members owe each other?",
+   "gold": [
+    "Services/ExpenseManager.cs"
+   ]
+  },
+  {
+   "qid": 17,
+   "query": "Which class validates form input against SQL injection and XSS attempts in PayApp, and what rules does it apply?",
+   "gold": [
+    "Services/InputValidator.cs"
+   ]
+  },
+  {
+   "qid": 18,
+   "query": "Why was the Models/MyGroupsResult.cs type introduced instead of returning a plain list of groups?",
+   "gold": [
+    "Models/MyGroupsResult.cs"
+   ]
+  },
+  {
+   "qid": 19,
+   "query": "How is the force-update check implemented in PayApp, and which database node holds the minimum required version?",
+   "gold": [
+    "Services/FirebaseService.cs",
+    "AppShell.xaml.cs"
+   ]
+  },
+  {
+   "qid": 20,
+   "query": "Which services are registered as singletons in MauiProgram.cs, and which registrations are transient?",
+   "gold": [
+    "MauiProgram.cs"
+   ]
+  }
+ ]
+}

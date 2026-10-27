@@ -1,0 +1,458 @@
+{
+ "project": "payapp",
+ "arm": "bge",
+ "embedding_model": "BAAI/bge-base-en-v1.5",
+ "index_s": 554.1,
+ "checks": {
+  "n_files": 87,
+  "git_commit": "150b8a906b87c2425dd4b92ae629746954d03073",
+  "git_dirty": false,
+  "n_child": 2854,
+  "n_parent": 902,
+  "query_prefix": "Represent this sentence for searching relevant passages: ",
+  "doc_prefix": "",
+  "child_with_header": 2854,
+  "parent_with_header": 902,
+  "child_text_contains_query_prefix": 0,
+  "parent_max_len": 837,
+  "parent_max_len_wo_header": 796,
+  "platforms_files_in_corpus": 0,
+  "manifest_parent_chunk": [
+   800,
+   100
+  ]
+ },
+ "retrieval": {
+  "n": 20,
+  "Recall10": 0.75,
+  "GoldPrec10": 0.371,
+  "MRR": 0.604,
+  "AllGold10": 0.6,
+  "missed": [
+   1,
+   3,
+   9,
+   10,
+   11
+  ]
+ },
+ "per_q": [
+  {
+   "qid": 1,
+   "files": [
+    "Views/WalletPage.xaml",
+    "Views/FaqPage.xaml",
+    "Views/HomePage.xaml",
+    "App.xaml",
+    "Views/PendingApprovalsPage.xaml",
+    "AppShell.xaml"
+   ],
+   "gold": [
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "Views/WalletPage.xaml.cs"
+   ],
+   "hit": false,
+   "rank": null,
+   "gp": 0.0,
+   "allg": 0.0
+  },
+  {
+   "qid": 2,
+   "files": [
+    "Services/SessionContext.cs",
+    "ViewModels/JoinGroupViewModel.cs",
+    "ViewModels/CreateGroupViewModel.cs",
+    "Services/SessionContext.cs",
+    "Services/SessionContext.cs",
+    "Services/AdService.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "ViewModels/EditGroupViewModel.cs",
+    "Services/SessionContext.cs",
+    "ViewModels/CreateGroupViewModel.cs"
+   ],
+   "gold": [
+    "Services/SessionContext.cs",
+    "MauiProgram.cs"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 0.4,
+   "allg": 0.5
+  },
+  {
+   "qid": 3,
+   "files": [
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/WalletViewModel.cs",
+    "Views/WalletPage.xaml",
+    "ViewModels/WalletViewModel.cs"
+   ],
+   "gold": [
+    "Models/PaymentRequest.cs",
+    "Models/Group.cs"
+   ],
+   "hit": false,
+   "rank": null,
+   "gp": 0.0,
+   "allg": 0.0
+  },
+  {
+   "qid": 4,
+   "files": [
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs"
+   ],
+   "gold": [
+    "Services/FirebaseService.cs"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 1.0,
+   "allg": 1.0
+  },
+  {
+   "qid": 5,
+   "files": [
+    "AppShell.xaml",
+    "AppShell.xaml",
+    "Views/ProfilePage.xaml",
+    "Controls/CustomTabBar.xaml",
+    "Views/HomePage.xaml",
+    "Views/WalletPage.xaml",
+    "Views/AddExpensePage.xaml"
+   ],
+   "gold": [
+    "Controls/CustomTabBar.xaml",
+    "Controls/CustomTabBar.xaml.cs",
+    "AppShell.xaml"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 0.42857142857142855,
+   "allg": 0.6666666666666666
+  },
+  {
+   "qid": 6,
+   "files": [
+    "ViewModels/WalletViewModel.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "ViewModels/WalletViewModel.cs",
+    "Services/FirebaseService.cs",
+    "ViewModels/WalletViewModel.cs",
+    "Services/FirebaseService.cs"
+   ],
+   "gold": [
+    "Models/User.cs",
+    "Services/FirebaseService.cs"
+   ],
+   "hit": true,
+   "rank": 2,
+   "gp": 0.7,
+   "allg": 0.5
+  },
+  {
+   "qid": 7,
+   "files": [
+    "Views/WalletPage.xaml",
+    "Views/WalletPage.xaml",
+    "ViewModels/WalletViewModel.cs",
+    "Views/WalletPage.xaml",
+    "Views/WalletPage.xaml",
+    "Views/WalletPage.xaml",
+    "Views/WalletPage.xaml",
+    "ViewModels/WalletViewModel.cs"
+   ],
+   "gold": [
+    "ViewModels/WalletViewModel.cs"
+   ],
+   "hit": true,
+   "rank": 3,
+   "gp": 0.25,
+   "allg": 1.0
+  },
+  {
+   "qid": 8,
+   "files": [
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/WalletViewModel.cs",
+    "Services/SessionContext.cs",
+    "ViewModels/JoinGroupViewModel.cs",
+    "ViewModels/EditExpenseViewModel.cs",
+    "Views/WalletPage.xaml",
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/EditExpenseViewModel.cs",
+    "ViewModels/WalletViewModel.cs"
+   ],
+   "gold": [
+    "Services/FirebaseService.cs",
+    "Services/SessionContext.cs"
+   ],
+   "hit": true,
+   "rank": 4,
+   "gp": 0.1,
+   "allg": 0.5
+  },
+  {
+   "qid": 9,
+   "files": [
+    "App.xaml",
+    "Views/WalletPage.xaml",
+    "Views/HomePage.xaml",
+    "AppShell.xaml",
+    "Views/ProfilePage.xaml",
+    "Views/PendingApprovalsPage.xaml",
+    "Views/FaqPage.xaml",
+    "Resources/Styles/Styles.xaml",
+    "MainPage.xaml.cs"
+   ],
+   "gold": [
+    "Resources/Styles/Colors.xaml"
+   ],
+   "hit": false,
+   "rank": null,
+   "gp": 0.0,
+   "allg": 0.0
+  },
+  {
+   "qid": 10,
+   "files": [
+    "Services/NotificationService.cs",
+    "App.xaml",
+    "Views/WalletPage.xaml",
+    "Services/NotificationService.cs",
+    "Models/PaymentRequest.cs",
+    "Views/AddExpensePage.xaml.cs",
+    "Services/NotificationService.cs",
+    "Constants.Secret.cs",
+    "AppShell.xaml"
+   ],
+   "gold": [
+    "AppShell.xaml.cs"
+   ],
+   "hit": false,
+   "rank": null,
+   "gp": 0.0,
+   "allg": 0.0
+  },
+  {
+   "qid": 11,
+   "files": [
+    "ViewModels/PendingApprovalsViewModel.cs",
+    "ViewModels/PendingApprovalsViewModel.cs",
+    "Models/Expense.cs",
+    "ViewModels/PendingApprovalsViewModel.cs",
+    "ViewModels/PendingApprovalsViewModel.cs",
+    "ViewModels/EditExpenseViewModel.cs",
+    "ViewModels/WalletViewModel.cs"
+   ],
+   "gold": [
+    "Services/FirebaseService.cs"
+   ],
+   "hit": false,
+   "rank": null,
+   "gp": 0.0,
+   "allg": 0.0
+  },
+  {
+   "qid": 12,
+   "files": [
+    "Services/ExpenseManager.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "Services/ExpenseManager.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "Models/Expense.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "Services/ExpenseVisibility.cs",
+    "Services/ExpenseVisibility.cs"
+   ],
+   "gold": [
+    "Models/User.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "Services/AdConfig.cs"
+   ],
+   "hit": true,
+   "rank": 2,
+   "gp": 0.5,
+   "allg": 0.3333333333333333
+  },
+  {
+   "qid": 13,
+   "files": [
+    "Services/AdService.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "Services/AdService.cs",
+    "Services/AdService.cs",
+    "Services/AdService.cs",
+    "ViewModels/SettingsViewModel.cs",
+    "ViewModels/SettingsViewModel.cs"
+   ],
+   "gold": [
+    "Services/AdService.cs",
+    "MauiProgram.cs"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 0.5,
+   "allg": 0.5
+  },
+  {
+   "qid": 14,
+   "files": [
+    "Models/JoinedGroupIdsConverter.cs",
+    "Models/JoinedGroupIdsConverter.cs",
+    "Models/JoinedGroupIdsConverter.cs",
+    "Models/JoinedGroupIdsConverter.cs",
+    "Models/JoinedGroupIdsConverter.cs"
+   ],
+   "gold": [
+    "Models/JoinedGroupIdsConverter.cs"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 1.0,
+   "allg": 1.0
+  },
+  {
+   "qid": 15,
+   "files": [
+    "ViewModels/ProfileViewModel.cs",
+    "Services/FirebaseService.cs",
+    "ViewModels/PendingApprovalsViewModel.cs",
+    "Services/FirebaseService.cs",
+    "ViewModels/WalletViewModel.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "ViewModels/WalletViewModel.cs",
+    "Constants.Secret.cs"
+   ],
+   "gold": [
+    "Services/FirebaseService.cs"
+   ],
+   "hit": true,
+   "rank": 2,
+   "gp": 0.4,
+   "allg": 1.0
+  },
+  {
+   "qid": 16,
+   "files": [
+    "Services/ExpenseManager.cs",
+    "Services/ExpenseManager.cs",
+    "Models/Debt.cs",
+    "Services/ExpenseManager.cs",
+    "Services/ExpenseManager.cs",
+    "Services/ExpenseManager.cs",
+    "Services/ExpenseVisibility.cs",
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/WalletViewModel.cs"
+   ],
+   "gold": [
+    "Services/ExpenseManager.cs"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 0.5555555555555556,
+   "allg": 1.0
+  },
+  {
+   "qid": 17,
+   "files": [
+    "Services/InputValidator.cs",
+    "Views/WalletPage.xaml",
+    "Views/FaqPage.xaml",
+    "Models/PaymentRequest.cs",
+    "Views/HomePage.xaml",
+    "Services/InputValidator.cs",
+    "Views/SettingsPage.xaml",
+    "Views/EditGroupPage.xaml",
+    "Views/PendingApprovalsPage.xaml"
+   ],
+   "gold": [
+    "Services/InputValidator.cs"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 0.2222222222222222,
+   "allg": 1.0
+  },
+  {
+   "qid": 18,
+   "files": [
+    "Models/MyGroupsResult.cs",
+    "Models/Group.cs",
+    "Models/Group.cs",
+    "Models/Group.cs",
+    "Models/JoinedGroupIdsConverter.cs",
+    "ViewModels/GroupSelectionViewModel.cs",
+    "ViewModels/HomePageViewModel.cs"
+   ],
+   "gold": [
+    "Models/MyGroupsResult.cs"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 0.14285714285714285,
+   "allg": 1.0
+  },
+  {
+   "qid": 19,
+   "files": [
+    "Services/FirebaseService.cs",
+    "ViewModels/WalletViewModel.cs",
+    "Services/ExpenseManager.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "ViewModels/WalletViewModel.cs",
+    "AppShell.xaml.cs",
+    "ViewModels/PendingApprovalsViewModel.cs",
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/AddExpenseViewModel.cs"
+   ],
+   "gold": [
+    "Services/FirebaseService.cs",
+    "AppShell.xaml.cs"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 0.2222222222222222,
+   "allg": 1.0
+  },
+  {
+   "qid": 20,
+   "files": [
+    "MauiProgram.cs",
+    "MauiProgram.cs",
+    "MauiProgram.cs",
+    "MauiProgram.cs",
+    "MauiProgram.cs",
+    "MauiProgram.cs"
+   ],
+   "gold": [
+    "MauiProgram.cs"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 1.0,
+   "allg": 1.0
+  }
+ ]
+}

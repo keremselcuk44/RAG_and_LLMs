@@ -1,0 +1,274 @@
+{
+ "project": "urllib3",
+ "arm": "minilm",
+ "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+ "index_s": 99.5,
+ "checks": {
+  "n_files": 34,
+  "git_commit": "8883fd900057ee65f553586389ecd70269f05e04",
+  "git_dirty": false,
+  "n_child": 2512,
+  "n_parent": 788,
+  "query_prefix": null,
+  "doc_prefix": null,
+  "child_with_header": 2512,
+  "parent_with_header": 788,
+  "child_text_contains_query_prefix": 0,
+  "parent_max_len": 847,
+  "parent_max_len_wo_header": 797,
+  "platforms_files_in_corpus": 0,
+  "manifest_parent_chunk": [
+   800,
+   100
+  ]
+ },
+ "retrieval": {
+  "n": 12,
+  "Recall10": 1.0,
+  "GoldPrec10": 0.911,
+  "MRR": 0.958,
+  "AllGold10": 0.958,
+  "missed": []
+ },
+ "per_q": [
+  {
+   "qid": 1,
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 1.0,
+   "allg": 1.0
+  },
+  {
+   "qid": 2,
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 1.0,
+   "allg": 1.0
+  },
+  {
+   "qid": 3,
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 1.0,
+   "allg": 1.0
+  },
+  {
+   "qid": 4,
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 1.0,
+   "allg": 1.0
+  },
+  {
+   "qid": 5,
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 1.0,
+   "allg": 1.0
+  },
+  {
+   "qid": 6,
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 1.0,
+   "allg": 1.0
+  },
+  {
+   "qid": 7,
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 1.0,
+   "allg": 1.0
+  },
+  {
+   "qid": 8,
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 1.0,
+   "allg": 1.0
+  },
+  {
+   "qid": 9,
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 1.0,
+   "allg": 1.0
+  },
+  {
+   "qid": 10,
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 1.0,
+   "allg": 1.0
+  },
+  {
+   "qid": 11,
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/connectionpool.py",
+    "src/urllib3/__init__.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/connectionpool.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/connectionpool.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gp": 0.6,
+   "allg": 1.0
+  },
+  {
+   "qid": 12,
+   "files": [
+    "src/urllib3/poolmanager.py",
+    "src/urllib3/connectionpool.py",
+    "src/urllib3/poolmanager.py",
+    "src/urllib3/poolmanager.py",
+    "src/urllib3/__init__.py",
+    "src/urllib3/connectionpool.py",
+    "src/urllib3/contrib/emscripten/response.py",
+    "src/urllib3/poolmanager.py",
+    "src/urllib3/connectionpool.py"
+   ],
+   "gold": [
+    "urllib3/connectionpool.py",
+    "urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 2,
+   "gp": 0.3333333333333333,
+   "allg": 0.5
+  }
+ ]
+}

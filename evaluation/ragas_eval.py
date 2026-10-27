@@ -95,6 +95,55 @@ from core.logger import logger
 from core.llm_factory import get_embeddings, get_judge_llm
 from config.settings import OLLAMA_CHAT_MODEL
 
+# ── NONCOMMITTAL / RED CEVAP TESPİTİ ────────────────────────────────────────
+# Tanım evaluation/refusal.py'de (ragas'a bağımlı olmadan üretim aşamasında da
+# kullanılabilsin diye). Geriye dönük uyumluluk için buradan da dışa veriliyor.
+from evaluation.refusal import is_noncommittal  # noqa: F401
+
+
+def flag_suspect_faithfulness(df: pd.DataFrame,
+                              col: str = "ragas_faithfulness",
+                              answer_col: str = "rag_answer",
+                              min_len: int = 80) -> pd.DataFrame:
+    """faithfulness'taki YANLIŞ SIFIRLARI NaN'a çevirir ve işaretler.
+
+    GEREKÇE (ölçülmüş, bkz. rapor §5):
+    `evaluate(..., raise_exceptions=False)` ile çağrıldığında RAGAS, bir
+    örnekte ifade çıkarımı veya yargı ayrıştırması başarısız olursa istisna
+    fırlatmaz — metriği 0.0 olarak kaydeder. Bu 0.0, "hiçbir iddia bağlamca
+    desteklenmiyor" anlamındaki GERÇEK sıfırdan ayırt edilemez.
+
+    Üç projede de tutarlı bir bant ölçtük: reddetmeyen VE insan-rubrikli jüri
+    tarafından >=3 puan almış cevapların %11-17'sinde faithfulness tam 0.0.
+    Bu satırlar faithfulness ortalamasını aşağı çekiyordu (PayApp 29/60 sıfırın
+    yarısı bu türden).
+
+    Modülün 168. satırındaki yorum "başarısız skorlar NaN olarak BIRAKILIR"
+    diyor; ama RAGAS'ın kendi iç hatası 0.0 döndürdüğü için bu koruma hiç
+    devreye girmiyordu. Bu fonksiyon o niyeti gerçekten uygular.
+    """
+    if col not in df.columns or answer_col not in df.columns:
+        return df
+    out = df.copy()
+    ans = out[answer_col].astype(str)
+    noncommittal = ans.map(is_noncommittal)
+    substantive = (~noncommittal) & (ans.str.len() >= min_len)
+    suspect = (out[col] == 0.0) & substantive
+
+    out[f"{col}_raw"] = out[col]
+    out[f"{col}_suspect"] = suspect
+    out["answer_noncommittal"] = noncommittal
+    out.loc[suspect, col] = float("nan")
+
+    n = int(suspect.sum())
+    if n:
+        logger.warning(
+            f"[ragas] faithfulness: {n}/{len(out)} satırda tam 0.0 ama cevap esaslı "
+            f"(reddetme değil, >={min_len} karakter) → hakem ayrıştırma hatası kabul "
+            f"edilip NaN'a çevrildi. Ham değerler '{col}_raw' sütununda korunuyor."
+        )
+    return out
+
 
 def evaluate_with_ragas(results_df: pd.DataFrame) -> pd.DataFrame:
     logger.info("RAGAS değerlendirmesi başlıyor (yerel modelde uzun sürebilir)...")
@@ -144,22 +193,57 @@ def evaluate_with_ragas(results_df: pd.DataFrame) -> pd.DataFrame:
     metric_cols = ["faithfulness", "answer_relevancy", "context_precision"]
     all_eval_results = []
 
+    # ── context_precision ÜRETİCİ MODELDEN BAĞIMSIZ ─────────────────────────
+    # RAGAS'ın context_precision'ı yalnızca user_input + retrieved_contexts +
+    # reference kullanır, `response`'u KULLANMAZ. Çağıran taraf bu fonksiyona
+    # tüm (model × soru) satırlarını birlikte verdiği için aynı hesap her
+    # üretici model için bir kez, yani 3 kez yapılıyordu — ve gerçekten de üç
+    # model için birebir aynı değerler çıkıyordu (bkz. ROOT_CAUSE_REPORT §6.4).
+    # Burada benzersiz (soru, bağlam, referans) üçlüleri üzerinde BİR KEZ
+    # hesaplayıp satırlara geri eşliyoruz. CPU-only kurulumda ölçülen RAGAS
+    # maliyetinin ~1/3'ünü siler; sayılar değişmez.
+    uniq_key = [(s["user_input"], tuple(s["retrieved_contexts"]), s["reference"])
+                for s in samples]
+    first_idx, key_to_pos = [], {}
+    for i, k in enumerate(uniq_key):
+        if k not in key_to_pos:
+            key_to_pos[k] = len(first_idx)
+            first_idx.append(i)
+    dedup_possible = len(first_idx) < len(samples)
+    if dedup_possible:
+        ctx_dataset = EvaluationDataset.from_list([samples[i] for i in first_idx])
+        logger.info(
+            f"context_precision tekilleştirildi: {len(samples)} satır → "
+            f"{len(first_idx)} benzersiz (soru, bağlam) — aynı sonuç, ~"
+            f"{100 - 100 * len(first_idx) // max(1, len(samples))}% daha az hakem çağrısı."
+        )
+
     for judge_model in judges:
         logger.info(f"Hakem {judge_model} değerlendiriyor...")
         try:
             ragas_llm = get_judge_llm(judge_model)
             if LangchainLLMWrapper is not None:
                 ragas_llm = LangchainLLMWrapper(ragas_llm)
-            result = evaluate(
-                dataset=dataset,
-                metrics=[faithfulness, answer_relevancy, context_precision],
-                llm=ragas_llm,
-                embeddings=ragas_embeddings,
-                run_config=custom_run_config,
-                raise_exceptions=False,
-                show_progress=True,
-            )
-            all_eval_results.append(result.to_pandas())
+
+            common = dict(llm=ragas_llm, embeddings=ragas_embeddings,
+                          run_config=custom_run_config, raise_exceptions=False,
+                          show_progress=True)
+            if dedup_possible:
+                # cevaba bağlı metrikler: tüm satırlar
+                res = evaluate(dataset=dataset,
+                               metrics=[faithfulness, answer_relevancy], **common).to_pandas()
+                # cevaba bağlı OLMAYAN metrik: yalnızca benzersiz üçlüler
+                cres = evaluate(dataset=ctx_dataset,
+                                metrics=[context_precision], **common).to_pandas()
+                cp = list(cres["context_precision"].values)
+                res["context_precision"] = [cp[key_to_pos[k]] for k in uniq_key]
+            else:
+                res = evaluate(
+                    dataset=dataset,
+                    metrics=[faithfulness, answer_relevancy, context_precision],
+                    **common,
+                ).to_pandas()
+            all_eval_results.append(res)
         except Exception as e:
             import traceback
             logger.error(f"❌ {judge_model} ile değerlendirme başarısız: {e}")
@@ -186,6 +270,9 @@ def evaluate_with_ragas(results_df: pd.DataFrame) -> pd.DataFrame:
             vals = []
         vals += [float("nan")] * (len(results_df) - len(vals))
         results_df[f"ragas_{col}"] = vals
+
+    # Hakem ayrıştırma hatasından gelen yanlış sıfırları ayıkla (yukarıya bkz.)
+    results_df = flag_suspect_faithfulness(results_df)
 
     logger.info("✓ RAGAS metrikleri tabloya eklendi.")
     return results_df

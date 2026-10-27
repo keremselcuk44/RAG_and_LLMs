@@ -1,0 +1,76 @@
+{
+ "embedding": {
+  "provider": "local",
+  "model": "all-MiniLM-L6-v2",
+  "query_prefix": "",
+  "doc_prefix": "",
+  "child_chunk": [
+   300,
+   50
+  ],
+  "parent_chunk": [
+   800,
+   100
+  ],
+  "retrieval_k": 10,
+  "inject_path_header": true,
+  "hybrid": false
+ },
+ "root": "C:\\Users\\kerem\\Desktop\\corpora\\urllib3",
+ "subdirs": [
+  "src"
+ ],
+ "n_files": 34,
+ "extensions": {
+  ".py": 34
+ },
+ "total_chars": 438263,
+ "git_commit": "8883fd900057ee65f553586389ecd70269f05e04",
+ "git_dirty": false,
+ "content_sha256": "fdbb0e744551c635a23c5d5c6467122499695f36fc89cbc1adcb7d92f1a16c8f",
+ "files": [
+  "src/urllib3/__init__.py",
+  "src/urllib3/_base_connection.py",
+  "src/urllib3/_collections.py",
+  "src/urllib3/_request_methods.py",
+  "src/urllib3/connection.py",
+  "src/urllib3/connectionpool.py",
+  "src/urllib3/contrib/emscripten/__init__.py",
+  "src/urllib3/contrib/emscripten/connection.py",
+  "src/urllib3/contrib/emscripten/fetch.py",
+  "src/urllib3/contrib/emscripten/request.py",
+  "src/urllib3/contrib/emscripten/response.py",
+  "src/urllib3/contrib/pyopenssl.py",
+  "src/urllib3/contrib/socks.py",
+  "src/urllib3/exceptions.py",
+  "src/urllib3/fields.py",
+  "src/urllib3/filepost.py",
+  "src/urllib3/http2/__init__.py",
+  "src/urllib3/http2/connection.py",
+  "src/urllib3/http2/probe.py",
+  "src/urllib3/poolmanager.py",
+  "src/urllib3/response.py",
+  "src/urllib3/util/__init__.py",
+  "src/urllib3/util/connection.py",
+  "src/urllib3/util/proxy.py",
+  "src/urllib3/util/request.py",
+  "src/urllib3/util/response.py",
+  "src/urllib3/util/retry.py",
+  "src/urllib3/util/ssl_.py",
+  "src/urllib3/util/ssl_match_hostname.py",
+  "src/urllib3/util/ssltransport.py",
+  "src/urllib3/util/timeout.py",
+  "src/urllib3/util/url.py",
+  "src/urllib3/util/util.py",
+  "src/urllib3/util/wait.py"
+ ],
+ "models": {
+  "qwen2.5-coder:7b": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "llama3:latest": "365c0bd3c000a25d28ddbf732fe1c6add414de7275464c4e4d1c3b5fcb5d8ad1",
+  "deepseek-coder:6.7b": "ce298d984115b93bb1b191b47fee6b39e4e9fbd5f18e651c02f9fa74e0edcd13"
+ },
+ "provenance": {
+  "source": "https://github.com/urllib3/urllib3.git",
+  "note": "etiketsiz main commit'i; §8.2 ölçümüyle aynı SHA. Yalnız src/ indekslenir."
+ }
+}

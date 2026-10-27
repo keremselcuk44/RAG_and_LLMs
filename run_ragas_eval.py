@@ -213,6 +213,12 @@ def main():
     ap.add_argument("--outdir", default=".")
     ap.add_argument("--no-vanilla-judge", dest="vanilla_judge", action="store_false")
     ap.add_argument("--analyze", action="store_true", help="Bitince analyze_bias.py çalıştır")
+    ap.add_argument("--checkpoint-every", type=int, default=5,
+                    help="Her N SORUDA bir (tüm üretici modellerin satırlarıyla) ara sonucu diske yaz; "
+                         "kesintiden sonra aynı komut kaldığı yerden devam eder. 0 = kapalı.")
+    ap.add_argument("--limit", type=int, default=0, help="Yalnız ilk N satır (smoke test)")
+    ap.add_argument("--project", help="Verilirse hakem digest'leri, prompt'lar ve yapılandırma "
+                                      "preregistration/lock.json ile denetlenir; uyuşmazlıkta DURUR.")
     args = ap.parse_args()
 
     csv_path = args.input or _pick_input()
@@ -230,7 +236,13 @@ def main():
         df["model"] = os.getenv("GEN_MODEL_LABEL", os.getenv("OLLAMA_MODEL", "model"))
         logger.info("'model' sütunu yok — tek üretici varsayıldı.")
 
+    if args.limit:
+        df = df.head(args.limit).copy()
+
     judges = args.judges or [os.getenv("RAGAS_JUDGE_MODEL", OLLAMA_CHAT_MODEL).strip()]
+    if args.project:
+        from core.provenance import enforce_lock
+        enforce_lock(models=judges)
     logger.info(f"Girdi: {csv_path} ({len(df)} satır) | Hakemler: {judges} | Metrik: {args.metrics}")
 
     outdir = Path(args.outdir)
@@ -238,37 +250,68 @@ def main():
     written = []
     frames = []
 
+    # Soru grupları: context_precision tekilleştirmesi (ragas_eval) aynı sorunun
+    # TÜM üretici satırlarını aynı çağrıda görmeyi gerektirir; bu yüzden parçalar
+    # satır değil SORU bazında kesilir.
+    queries = list(dict.fromkeys(df["query"].astype(str)))
+    step = args.checkpoint_every if args.checkpoint_every and args.checkpoint_every > 0 else len(queries)
+    chunks = [queries[i:i + step] for i in range(0, len(queries), step)]
+
     for judge in judges:
         logger.info("=" * 70)
         logger.info(f" HAKEM: {judge}")
         logger.info("=" * 70)
-        jdf = df.copy()
-
-        if args.metrics in ("judge", "both"):
-            jdf = judge_answers(jdf, judge, score_vanilla=args.vanilla_judge)
-
-        if args.metrics in ("ragas", "both"):
-            # ROUGE-L saf sözlükseldir (model kullanmaz) — RAGAS'tan bağımsız çalışsın.
-            try:
-                from evaluation.rouge_eval import evaluate_rouge_both
-                jdf = evaluate_rouge_both(jdf)
-            except Exception as e:
-                logger.error(f"ROUGE atlandı: {e}")
-            # RAGAS: Kaggle'da paket çakışması (ragas ↔ langchain-community) olabilir.
-            # Hatası; judge (1-5) + ROUGE + HTML sonuçlarını düşürmesin.
-            try:
-                from evaluation.ragas_eval import evaluate_with_ragas
-                os.environ["RAGAS_JUDGE_MODEL"] = judge  # evaluate_with_ragas bunu okur
-                ragas_df = evaluate_with_ragas(jdf)
-                for col in [c for c in ragas_df.columns if c.startswith("ragas_")]:
-                    jdf[col] = ragas_df[col].values
-            except Exception as e:
-                import traceback
-                logger.error(f"RAGAS atlandı (judge + ROUGE korunuyor): {e}")
-                traceback.print_exc()  # TAM hata izi — RAGAS'ın neden çalışmadığını görmek için
-
-        jdf["judge_model"] = judge
         out = outdir / f"results_judged_by_{_safe(judge)}.csv"
+        # ARA KAYIT (ROOT_CAUSE_REPORT §12.7): 45 satırlık RAGAS koşusu bitmek
+        # üzereyken süreç öldü ve sonuçlar yalnız sonda yazıldığı için hepsi
+        # kayboldu. Artık her parça bitince .partial.csv'ye EKLENİR; aynı komut
+        # yeniden çalıştırılınca bitmiş sorular atlanır.
+        partial = outdir / f"results_judged_by_{_safe(judge)}.partial.csv"
+        done = set()
+        if partial.exists():
+            done = set(pd.read_csv(partial)["query"].astype(str))
+            logger.info(f"↻ Ara kayıt bulundu: {partial} — {len(done)} soru atlanacak.")
+
+        for ci, chunk in enumerate(chunks, 1):
+            todo = [q for q in chunk if q not in done]
+            if not todo:
+                continue
+            jdf = df[df["query"].astype(str).isin(todo)].copy()
+            logger.info(f"[{judge}] parça {ci}/{len(chunks)}: {len(todo)} soru, {len(jdf)} satır")
+
+            if args.metrics in ("judge", "both"):
+                jdf = judge_answers(jdf, judge, score_vanilla=args.vanilla_judge)
+
+            if args.metrics in ("ragas", "both"):
+                # ROUGE-L saf sözlükseldir (model kullanmaz) — RAGAS'tan bağımsız çalışsın.
+                try:
+                    from evaluation.rouge_eval import evaluate_rouge_both
+                    jdf = evaluate_rouge_both(jdf)
+                except Exception as e:
+                    logger.error(f"ROUGE atlandı: {e}")
+                # RAGAS: Kaggle'da paket çakışması (ragas ↔ langchain-community) olabilir.
+                # Hatası; judge (1-5) + ROUGE + HTML sonuçlarını düşürmesin.
+                try:
+                    from evaluation.ragas_eval import evaluate_with_ragas
+                    os.environ["RAGAS_JUDGE_MODEL"] = judge  # evaluate_with_ragas bunu okur
+                    ragas_df = evaluate_with_ragas(jdf.copy())
+                    for col in [c for c in ragas_df.columns if c.startswith("ragas_")]:
+                        jdf[col] = ragas_df[col].values
+                except Exception as e:
+                    import traceback
+                    logger.error(f"RAGAS atlandı (judge + ROUGE korunuyor): {e}")
+                    traceback.print_exc()  # TAM hata izi — RAGAS'ın neden çalışmadığını görmek için
+
+            jdf["judge_model"] = judge
+            jdf.to_csv(partial, mode="a", header=not partial.exists(), index=False, encoding="utf-8")
+            done.update(todo)
+            logger.info(f"  ✓ ara kayıt: {partial} ({len(done)}/{len(queries)} soru)")
+
+        jdf = pd.read_csv(partial)
+        # Girdi sırasına geri diz (model, soru)
+        order = {(str(m), str(q)): i for i, (m, q) in enumerate(zip(df["model"], df["query"]))}
+        jdf["_o"] = [order.get((str(m), str(q)), 10**9) for m, q in zip(jdf["model"], jdf["query"])]
+        jdf = jdf.sort_values("_o").drop(columns="_o").reset_index(drop=True)
         jdf.to_csv(out, index=False, encoding="utf-8")
         written.append(str(out))
         frames.append(jdf)
@@ -284,6 +327,17 @@ def main():
         comb_csv = outdir / "results_evaluated.csv"
         combined.to_csv(comb_csv, index=False, encoding="utf-8")
         logger.info(f"✓ Birleşik CSV (tüm jüriler): {comb_csv}")
+        # Ön-kayıtlı birincil tablo: ham fark, ret-hariç fark, ret oranı
+        if {"judge_rag_score", "judge_vanilla_score"} <= set(combined.columns):
+            try:
+                from reporting.primary_table import write_primary_tables
+                pt = write_primary_tables(combined, str(outdir))
+                logger.info("✓ Birincil tablo (model, hakemler ortalaması):\n"
+                            + pt["model"].to_string(index=False))
+                for pth in pt["paths"].values():
+                    logger.info(f"  - {pth}")
+            except Exception as e:
+                logger.error(f"Birincil tablo oluşturulamadı: {e}")
         try:
             report_html = outdir / "rapor_degerlendirme.html"
             build_html_report(combined, report_html)

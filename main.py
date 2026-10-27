@@ -19,7 +19,7 @@ from core.llm_factory import get_llm
 from core.document_loader import load_code_files
 from core.retriever import create_parent_document_retriever
 from core.queryset import resolve_queryset
-from generation.chains import build_rag_chain
+from generation.chains import build_rag_chain, format_docs_list
 from generation.generator import generate_rag_answer, generate_vanilla_answer
 # evaluation.* yalnızca beklenen cevap varsa (değerlendirme aşamasında) import edilir
 
@@ -118,7 +118,7 @@ def main():
         rag_res = generate_rag_answer(rag_chain, sorgu, None)
         van_res = generate_vanilla_answer(vanilla_llm, sorgu)
 
-        alinan_baglamlar = [doc.page_content for doc in rag_res["source_chunks"]]
+        alinan_baglamlar = format_docs_list(rag_res["source_chunks"])
         satirlar.append({
             "model": os.getenv("OLLAMA_MODEL", PROVIDER),
             "query": sorgu,

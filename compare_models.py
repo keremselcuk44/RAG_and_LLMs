@@ -28,11 +28,14 @@ from dotenv import load_dotenv
 # Yeni Mimari İçe Aktarmaları
 from core.logger import logger
 from core.llm_factory import get_llm
-from core.document_loader import load_code_files
+from core.document_loader import load_code_files, corpus_manifest
 from core.retriever import create_parent_document_retriever
 from core.queryset import resolve_queryset
-from generation.chains import build_rag_chain
+from generation.chains import build_rag_chain, format_docs_list
 from generation.generator import generate_rag_answer, generate_vanilla_answer
+from evaluation.refusal import is_noncommittal
+from core.provenance import ollama_digests, truncation_flag, enforce_lock
+from config.settings import OLLAMA_NUM_CTX
 from reporting.generate_report import generate_reports
 # NOT: evaluation.ragas_eval / rouge_eval yalnızca --eval ragas|both iken import
 # edilir (üretim, ragas kütüphanesinin sağlıklı kurulmasına bağlı olmasın).
@@ -96,6 +99,11 @@ def main():
                         help="Üretimden sonra jüri: none = sadece cevap üret (self-preference için önerilen; "
                              "sonra 'python run_ragas_eval.py --judges ...' ile çoklu hakemle puanla)")
     parser.add_argument("--judge", help="--eval != none iken hakem modeli (varsayılan: RAGAS_JUDGE_MODEL env)")
+    parser.add_argument("--project", help="Ön-kayıt kilidindeki korpus anahtarı (payapp | kubernetes | urllib3). "
+                             "Verilirse model digest'leri, korpus içerik özeti, prompt'lar ve yapılandırma "
+                             "preregistration/lock.json ile denetlenir; uyuşmazlıkta koşu DURUR.")
+    parser.add_argument("--limit", type=int, default=0, help="Yalnız ilk N soru (smoke test)")
+    parser.add_argument("--outdir", default=".", help="Çıktı dizini (smoke test için ayrı tutmak üzere)")
     args = parser.parse_args()
 
     print(f"\n{Fore.CYAN}╔══════════════════════════════════════════════════════════════╗")
@@ -161,6 +169,8 @@ def main():
     print(f"📝 Soru seti: {csv_yolu}")
 
     df_queries = pd.read_csv(csv_yolu)
+    if args.limit:
+        df_queries = df_queries.head(args.limit)
     sorgular = df_queries["query"].astype(str).tolist()
     beklenen_cevaplar = df_queries["expected_answer"].astype(str).tolist() if "expected_answer" in df_queries.columns else [""] * len(sorgular)
 
@@ -170,6 +180,25 @@ def main():
 
     print(f"\n{Fore.CYAN}--- Kod Tabanı İndeksleniyor (Tüm modeller bu indeksi kullanacak) ---{Style.RESET_ALL}")
     belgeler = load_code_files(klasor, subdirs=subdirs)
+
+    # Korpus kapsamını sonuçların yanına yaz — bu kayıt olmadığı için eski
+    # Kubernetes koşusu üzerinde sonradan Recall@k ölçümü yapılamadı.
+    # Dosya adı proje adını içerir: projeler aynı dizinde art arda koşulunca
+    # önceki manifest ezilmesin.
+    manifest = corpus_manifest(belgeler, klasor, subdirs)
+    # Üretici modellerin TAM Ollama digest'leri: aynı etiket (ör. llama3:latest)
+    # zamanla farklı ağırlıklara işaret edebilir.
+    manifest["models"] = ollama_digests(valid_models)
+    manifest["num_ctx"] = OLLAMA_NUM_CTX
+    if args.project:
+        enforce_lock(models=valid_models, manifest=manifest, project=args.project)
+    os.makedirs(args.outdir, exist_ok=True)
+    manifest_dosyasi = os.path.join(args.outdir, f"corpus_manifest_{Path(klasor).resolve().name.lower()}.json")
+    with open(manifest_dosyasi, "w", encoding="utf-8") as fh:
+        json.dump(manifest, fh, ensure_ascii=False, indent=1)
+    print(f"{Fore.GREEN}✓ Korpus manifesti → {manifest_dosyasi} "
+          f"({manifest['n_files']} dosya){Style.RESET_ALL}")
+
     # Proje değişiminde eski vektörlerin karışmaması için indeksi sıfırdan kur
     p_retriever, _, _ = create_parent_document_retriever(belgeler, koleksiyon, force_rebuild=True)
 
@@ -205,10 +234,36 @@ def main():
                 "vanilla_answer": van_res["answer"],
                 "rag_latency_s": round(rag_res["latency_s"], 3),
                 "vanilla_latency_s": round(van_res["latency_s"], 3),
-                "retrieved_contexts": json.dumps([doc.page_content for doc in rag_res["source_chunks"]], ensure_ascii=False),
+                "retrieved_contexts": json.dumps(format_docs_list(rag_res["source_chunks"]), ensure_ascii=False),
+                # Ret bayrağı (PREREGISTRATION.md §6): birincil tablodaki ret-hariç
+                # fark ve ret oranı bundan hesaplanır.
+                "rag_noncommittal": is_noncommittal(rag_res["answer"]),
+                "vanilla_noncommittal": is_noncommittal(van_res["answer"]),
+                # Kırpma denetimi (PREREGISTRATION.md §4)
+                "num_ctx": OLLAMA_NUM_CTX,
+                "rag_prompt_eval_count": rag_res.get("prompt_eval_count"),
+                "vanilla_prompt_eval_count": van_res.get("prompt_eval_count"),
+                "rag_prompt_chars": rag_res.get("prompt_chars"),
+                "vanilla_prompt_chars": van_res.get("prompt_chars"),
+                "rag_truncation": truncation_flag(rag_res.get("prompt_eval_count"),
+                                                  rag_res.get("prompt_chars"), OLLAMA_NUM_CTX),
+                "vanilla_truncation": truncation_flag(van_res.get("prompt_eval_count"),
+                                                      van_res.get("prompt_chars"), OLLAMA_NUM_CTX),
+                "model_digest": manifest["models"].get(model_name),
             })
 
         df_model = pd.DataFrame(satirlar)
+        for kosul in ("rag", "vanilla"):
+            kotu = df_model[df_model[f"{kosul}_truncation"].isin(["at_limit", "suspect_truncated"])]
+            if len(kotu):
+                logger.warning(
+                    f"[{model_name}] {kosul}: {len(kotu)}/{len(df_model)} çağrıda prompt bağlam penceresine "
+                    f"ulaştı veya kırpılmış görünüyor (num_ctx={OLLAMA_NUM_CTX}; prompt_eval_count >= num_ctx "
+                    f"ya da gönderilen metnin altında). Bu satırların bağlamı eksik olabilir.")
+            bilinmeyen = int((df_model[f"{kosul}_truncation"] == "unknown").sum())
+            if bilinmeyen:
+                logger.warning(f"[{model_name}] {kosul}: {bilinmeyen} çağrıda prompt_eval_count dönmedi "
+                               f"(Ollama dışı sağlayıcı veya hata).")
 
         if args.eval in ("ragas", "both") and any(str(b).strip() for b in beklenen_cevaplar):
             from evaluation.ragas_eval import evaluate_with_ragas
@@ -230,7 +285,7 @@ def main():
         # ── VERİ İZOLASYONU (ÜZERİNE YAZMAYI ENGELLER) ──
         safe_model_name = model_name.replace(":", "_")
         suffix = "" if args.eval == "none" else f"_judge_{safe_judge_name}"
-        bireysel_dosya = f"results_gen_{safe_model_name}{suffix}.csv"
+        bireysel_dosya = os.path.join(args.outdir, f"results_gen_{safe_model_name}{suffix}.csv")
         df_model.to_csv(bireysel_dosya, index=False, encoding="utf-8")
         all_results.append(df_model)
 
@@ -239,9 +294,9 @@ def main():
     if all_results:
         combined = pd.concat(all_results, ignore_index=True)
         if args.eval == "none":
-            karsilastirma_dosyasi = "results_generations.csv"
+            karsilastirma_dosyasi = os.path.join(args.outdir, "results_generations.csv")
         else:
-            karsilastirma_dosyasi = f"results_comparison_judge_{safe_judge_name}.csv"
+            karsilastirma_dosyasi = os.path.join(args.outdir, f"results_comparison_judge_{safe_judge_name}.csv")
         combined.to_csv(karsilastirma_dosyasi, index=False, encoding="utf-8")
         os.environ["LATEST_COMPARISON_CSV"] = karsilastirma_dosyasi
 

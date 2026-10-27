@@ -1,0 +1,191 @@
+{
+ "project": "kubernetes",
+ "frozen": "2026-10-27",
+ "match": "exact relative_path (corpus_manifest 'files' biçimi)",
+ "recall_rule": "herhangi bir altın dosya top-k içindeyse isabet",
+ "source": "Her sorunun anahtar tanımlayıcısının TANIMLANDIĞI dosya(lar), v1.32.0 üzerinde grep ile (_test.go hariç). Birden çok API sürümünde tanımlıysa hepsi kabul edilir (Recall = herhangi biri). Kaynak: ROOT_CAUSE_REPORT §12.2, validation/combined_2026-10-26/combined.py:K8S_GOLD.",
+ "questions": [
+  {
+   "qid": 1,
+   "query": "What two changes does PrepareForCreate make to a FlowSchema object before it is persisted?",
+   "gold": [
+    "pkg/registry/flowcontrol/flowschema/strategy.go"
+   ]
+  },
+  {
+   "qid": 2,
+   "query": "How does the name of the concurrency-share field in v1beta2 compare to its counterpart in v1beta3?",
+   "gold": [
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ]
+  },
+  {
+   "qid": 3,
+   "query": "Which annotation key allows a v1beta3 PriorityLevelConfiguration to explicitly preserve a zero concurrency-share value?",
+   "gold": [
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ]
+  },
+  {
+   "qid": 4,
+   "query": "How does the v1 (GA) API represent the zero-vs-unspecified distinction differently from v1beta3?",
+   "gold": [
+    "staging/src/k8s.io/api/flowcontrol/v1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ]
+  },
+  {
+   "qid": 5,
+   "query": "What does the NamespaceScoped method return for PriorityLevelConfiguration, and is the accompanying code comment accurate?",
+   "gold": [
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/strategy.go"
+   ]
+  },
+  {
+   "qid": 6,
+   "query": "What field does flowSchemaStrategy.GetResetFields protect from direct client modification for the main FlowSchema resource?",
+   "gold": [
+    "pkg/registry/flowcontrol/flowschema/strategy.go"
+   ]
+  },
+  {
+   "qid": 7,
+   "query": "What are the names of the four built-in system preset priority-class / flow-schema name constants?",
+   "gold": [
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ]
+  },
+  {
+   "qid": 8,
+   "query": "What does the v1beta3-preserve-zero-concurrency-shares annotation do operationally?",
+   "gold": [
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go"
+   ]
+  },
+  {
+   "qid": 9,
+   "query": "What are the names of the two mandatory PriorityLevelConfiguration objects defined in MandatoryPriorityLevelConfigurations?",
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/apis/flowcontrol/bootstrap/default.go"
+   ]
+  },
+  {
+   "qid": 10,
+   "query": "What are the NominalConcurrencyShares and LendablePercent values in the Spec.Exempt field of the mandatory 'exempt' PriorityLevelConfiguration?",
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/apis/flowcontrol/bootstrap/default.go"
+   ]
+  },
+  {
+   "qid": 11,
+   "query": "What is the matchingPrecedence value of MandatoryFlowSchemaCatchAll, and which distinguisher method type does it use?",
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/apis/flowcontrol/bootstrap/default.go"
+   ]
+  },
+  {
+   "qid": 12,
+   "query": "How many priority levels are defined in SuggestedPriorityLevelConfigurations, and what are their names?",
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/apis/flowcontrol/bootstrap/default.go"
+   ]
+  },
+  {
+   "qid": 13,
+   "query": "What is the value of the FlowSchemaDefaultMatchingPrecedence constant, and when does SetDefaults_FlowSchemaSpec apply it?",
+   "gold": [
+    "pkg/apis/flowcontrol/v1/defaults.go",
+    "pkg/apis/flowcontrol/v1beta1/defaults.go",
+    "pkg/apis/flowcontrol/v1beta2/defaults.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go"
+   ]
+  },
+  {
+   "qid": 14,
+   "query": "What are the default HandSize, Queues, and QueueLengthLimit values for a QueuingConfiguration?",
+   "gold": [
+    "pkg/apis/flowcontrol/v1/defaults.go",
+    "pkg/apis/flowcontrol/v1beta1/defaults.go",
+    "pkg/apis/flowcontrol/v1beta2/defaults.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go"
+   ]
+  },
+  {
+   "qid": 15,
+   "query": "If NominalConcurrencyShares is left unspecified (nil) on a LimitedPriorityLevelConfiguration, what default value is assigned?",
+   "gold": [
+    "pkg/apis/flowcontrol/v1/defaults.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go"
+   ]
+  },
+  {
+   "qid": 16,
+   "query": "What field name does getVersionedFieldNameForConcurrencyShares return for v1beta1 and v1beta2 requests, versus other versions?",
+   "gold": [
+    "pkg/apis/flowcontrol/validation/validation.go"
+   ]
+  },
+  {
+   "qid": 17,
+   "query": "According to ValidatePriorityLevelConfigurationSpec, under what condition must the type field be 'Exempt'?",
+   "gold": [
+    "pkg/apis/flowcontrol/validation/validation.go"
+   ]
+  },
+  {
+   "qid": 18,
+   "query": "Which three fields does ValidatePriorityLevelQueuingConfiguration require to have a positive value?",
+   "gold": [
+    "pkg/apis/flowcontrol/validation/validation.go"
+   ]
+  },
+  {
+   "qid": 19,
+   "query": "Which three methods does the MaxSeatsTracker interface define?",
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/max_seats.go"
+   ]
+  },
+  {
+   "qid": 20,
+   "query": "What underlying Go type is SeatSeconds based on, and what is the value of the ssScale constant?",
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/seat_seconds.go"
+   ]
+  },
+  {
+   "qid": 21,
+   "query": "Which three fields does the WorkEstimate struct contain?",
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/width.go"
+   ]
+  },
+  {
+   "qid": 22,
+   "query": "Does WorkEstimate.MaxSeats() return InitialSeats or FinalSeats?",
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/width.go"
+   ]
+  },
+  {
+   "qid": 23,
+   "query": "How does the matchesSubject function match a subject whose Kind is 'User', based on username?",
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/rule.go"
+   ]
+  },
+  {
+   "qid": 24,
+   "query": "How do flowSchemaStrategy.GetResetFields and flowSchemaStatusStrategy.GetResetFields differ in the fields they protect?",
+   "gold": [
+    "pkg/registry/flowcontrol/flowschema/strategy.go"
+   ]
+  }
+ ]
+}

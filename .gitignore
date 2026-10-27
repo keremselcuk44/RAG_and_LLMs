@@ -29,3 +29,7 @@ Thumbs.db
 
 # Bulut / Not Defteri önbellekleri
 .ipynb_checkpoints/
+# Kaggle/yerel retrieval-only ve doğrulama indeksleri
+chroma_*/
+smoke/
+results/
