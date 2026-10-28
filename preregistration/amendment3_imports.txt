@@ -1,0 +1,21 @@
+OK    ragas
+OK    ragas.evaluate
+OK    ragas.RunConfig
+OK    ragas.dataset_schema.EvaluationDataset
+OK    ragas.llms.LangchainLLMWrapper
+OK    ragas.embeddings.LangchainEmbeddingsWrapper
+OK    ragas.metrics.faithfulness
+OK    ragas.metrics.answer_relevancy
+OK    ragas.metrics.context_precision
+OK    langchain_community.embeddings.HuggingFaceEmbeddings
+OK    langchain_classic.retrievers.ParentDocumentRetriever
+OK    langchain_ollama
+OK    langchain_chroma
+OK    evaluation.ragas_eval (depo)
+OK    core.retriever (depo)
+OK    core.llm_factory (depo)
+OK    compare_models (depo)
+OK    run_ragas_eval (depo)
+stub'lanmış langchain_community modülleri: yok
+sürümler: {"ragas": "0.4.3", "langchain-community": "0.4.1", "langchain-core": "1.5.3", "torch": "2.14.1+cpu"}
+SONUÇ: TÜM IMPORTLAR OK

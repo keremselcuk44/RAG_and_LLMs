@@ -341,3 +341,48 @@ doğrulama ortamı):
 Python sürümünde bir sabit sürüm kurulamazsa hücre 1 hata verir veya hücre 5 durur; bu
 durumda yapılacak değişiklik bu belgeye **Amendment 3** olarak, tam koşu sonucu görülmeden
 yazılır.
+
+---
+
+## Amendment 3 — langchain-community 0.4.1 ve proje sırası (2026-10-28)
+
+**Durum:** Tam koşu sonucu görülmedi. Sorun Kaggle'da hücre 1'de (kurulum/import) ortaya çıktı.
+
+**Bulgu.** `ragas 0.4.3`, `langchain_community.chat_models.vertexai` modülünü import ediyor.
+Bu modül `langchain-community 0.4.2`'de kaldırılmış, `0.4.1`'de mevcut. Temiz bir ortamda
+`ragas==0.4.3` + `langchain-community==0.4.2` → `No module named
+'langchain_community.chat_models.vertexai'`. Amendment 2'deki sürümler yerel Windows
+ortamından alınmıştı; o ortam eski bir kurulumdan kalan dosyalar nedeniyle bu uyumsuzluğu
+büyük olasılıkla gizledi.
+
+**Değişiklik.** `langchain-community`: `0.4.2` → **`0.4.1`** (`preregistration/lock.json` →
+`runtime.pip`, `kaggle/rag_full_run.ipynb` hücre 1). Amendment 2 tablosundaki diğer tüm
+sürümler aynı kalır.
+
+**Doğrulama — yeni ve boş bir venv'de** (Python 3.13, yalnız `lock.json`'daki pip sürümleri +
+torch CPU `2.14.1+cpu` + sabitlenmemiş yardımcılar `nltk colorama python-dotenv tabulate tqdm`):
+* `pip check`: **No broken requirements found.** (`preregistration/amendment3_pip_check.txt`;
+  tam paket listesi `amendment3_pip_freeze.txt`)
+* Import'ların hepsi başarılı (`amendment3_imports.txt`): `ragas`, `ragas.evaluate`,
+  `ragas.RunConfig`, `ragas.dataset_schema.EvaluationDataset`, `ragas.llms.LangchainLLMWrapper`,
+  `ragas.embeddings.LangchainEmbeddingsWrapper`, `ragas.metrics` (faithfulness,
+  answer_relevancy, context_precision), `langchain_community.embeddings.HuggingFaceEmbeddings`,
+  `langchain_classic.retrievers.ParentDocumentRetriever`, `langchain_ollama`,
+  `langchain_chroma`; ayrıca deponun `evaluation.ragas_eval`, `core.retriever`,
+  `core.llm_factory`, `compare_models`, `run_ragas_eval` modülleri. `ragas_eval`'in import
+  telafisi hiçbir `langchain_community` modülünü taklit etmek (stub) zorunda kalmadı.
+* `compare_models.py --project urllib3 --limit 1 --eval none` (qwen2.5-coder:7b): çalıştı;
+  ön-kayıt kilidi uyumlu, `rag/vanilla_prompt_eval_count` = 1231 / 102, `num_ctx` 8192,
+  kırpma yok.
+* `run_ragas_eval.py --metrics both --limit 1 --project urllib3` (qwen hakemi): çalıştı;
+  jüri puanı, ROUGE-L, `ragas_faithfulness`, `ragas_faithfulness_raw`,
+  `ragas_faithfulness_suspect`, `ragas_answer_relevancy`, `ragas_context_precision`,
+  `.partial.csv` ve birincil tablo üretildi.
+
+Bu tek satırlık koşular yalnız kurulum doğrulamasıdır; çıktıları hiçbir analizde kullanılmaz.
+
+**Proje sırası değişti: urllib3 → Kubernetes → PayApp** (Amendment 2'de urllib3 → PayApp →
+Kubernetes). Değişiklik **hiçbir sonuç görülmeden**, yalnız zamanlama nedeniyle yapıldı.
+Amendment 2'deki kural aynen geçerli: hiçbir projenin sonucu bir sonrakinin koşulup
+koşulmayacağını veya nasıl koşulacağını belirlemez; üçü de §10'daki aşamaların tamamıyla
+koşulur.
