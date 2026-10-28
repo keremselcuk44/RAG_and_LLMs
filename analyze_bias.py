@@ -12,6 +12,17 @@ birleştirir ve her metrik için:
         − ort_{J}  skor(judge=J, model=G)
      (yani "bir model kendi hakemiyken, ortalama hakeme göre kendini ne kadar
       yukarı çekiyor" — 'bazı modeller zaten daha iyi' etkisini eler)
+     ← ÖN-KAYITLI istatistik; aynen raporlanır.
+
+  4) POST HOC (Amendment 4, ön-kayıtlı DEĞİL) iki yönlü ayrıştırma, s(J,M) =
+     hakem J'nin üretici M'ye verdiği ortalama puan, ḡ = tüm hücrelerin ortalaması:
+        hakem cömertliği  L(J) = ort_M s(J,M) − ḡ
+        etkileşim         I(G) = s(G,G) − ort_J s(J,G) − ort_M s(G,M) + ḡ
+     Özdeşlik: bias(G) = L(G) + I(G). bias(G), G'nin genel hakem cömertliğini de
+     içerir; context_precision cevaptan bağımsız olduğu için orada bias(G) = L(G)
+     ve I(G) = 0'dır. Kendi-kayırması asıl I(G)'dir. Jüri puanları 1–5 ölçeğinde
+     de verilir (_norm sütunları ×4).
+     → bias_decomposition_posthoc.csv
 
 Kullanım:
     python analyze_bias.py [klasör]        # varsayılan: .
@@ -64,6 +75,40 @@ def _norm_name(s: str) -> str:
     return str(s).replace("_", ":", 1) if ":" not in str(s) else str(s)
 
 
+def _scale_to_1to5(metric: str):
+    """Jüri puanını 1–5 ölçeğine çeviren çarpan (farklar için); jüri dışı metrikte None."""
+    if not metric.startswith("judge_"):
+        return None
+    return 4.0 if metric.endswith("_norm") else 1.0   # norm = (x-1)/4
+
+
+def _posthoc_decomposition(pivot: pd.DataFrame, metric: str) -> pd.DataFrame:
+    """POST HOC (Amendment 4): bias(G) = L(G) + I(G). pivot: satır=üretici, sütun=hakem.
+
+    Ortalamalar HÜCRE ortalamalarıdır (her (hakem, üretici) hücresi eşit ağırlıkta).
+    Yalnız hem üretici hem hakem olan G'ler için satır üretilir.
+    """
+    both = [g for g in pivot.index if g in pivot.columns]
+    if not both or pivot.isna().all().all():
+        return pd.DataFrame()
+    grand = pivot.stack().mean()
+    k = _scale_to_1to5(metric)
+    rows = []
+    for G in both:
+        s_gg = pivot.loc[G, G]
+        gen_mean = pivot.loc[G].mean()      # ort_J s(J,G): G'nin cevapları, tüm hakemler
+        judge_mean = pivot[G].mean()        # ort_M s(G,M): hakem G, tüm üreticiler
+        bias = s_gg - gen_mean              # ön-kayıtlı bias(G) ile aynı tanım
+        L = judge_mean - grand
+        I = s_gg - gen_mean - judge_mean + grand
+        r = dict(metric=metric, model=G, bias=bias, L=L, I=I, grand_mean=grand,
+                 identity_ok=bool(abs(bias - (L + I)) < 1e-9), scale_to_1to5=k)
+        if k:
+            r.update(bias_1to5=bias * k, L_1to5=L * k, I_1to5=I * k)
+        rows.append(r)
+    return pd.DataFrame(rows)
+
+
 def analyze(folder: str = ".") -> None:
     print(f"[analyze_bias] Okunuyor: {folder}")
     df = _load(folder)
@@ -79,6 +124,7 @@ def analyze(folder: str = ".") -> None:
     if not present:
         print("Analiz edilebilir metrik yok."); return
 
+    decomp_rows = []
     for metric in present:
         print("\n" + "=" * 72)
         print(f"METRİK: {metric}")
@@ -114,6 +160,20 @@ def analyze(folder: str = ".") -> None:
         if rows2:
             print("\nConfound'suz kayırma:  bias(G) = skor(judge=G,model=G) − ort_J skor(judge=J,model=G)")
             print(pd.DataFrame(rows2, columns=["model", "self_judge", "avg_judge", "bias"]).to_string(index=False))
+
+        dec = _posthoc_decomposition(pivot, metric)
+        if not dec.empty:
+            decomp_rows.append(dec)
+            print("\n[POST HOC — Amendment 4, ön-kayıtlı DEĞİL] İki yönlü ayrıştırma: bias(G) = L(G) + I(G)")
+            print("  L(J) = ort_M s(J,M) − ḡ   (hakem cömertliği)")
+            print("  I(G) = s(G,G) − ort_J s(J,G) − ort_M s(G,M) + ḡ   (kendi-kayırma etkileşimi)")
+            cols = ["model", "bias", "L", "I"] + (["bias_1to5", "L_1to5", "I_1to5"] if dec["scale_to_1to5"].iloc[0] else [])
+            print((dec[cols].set_index("model").round(3) + 0.0).reset_index().to_string(index=False))
+
+    if decomp_rows:
+        out_dec = os.path.join(folder, "bias_decomposition_posthoc.csv")
+        pd.concat(decomp_rows, ignore_index=True).to_csv(out_dec, index=False, encoding="utf-8")
+        print(f"\n✓ Post hoc ayrıştırma (Amendment 4): {out_dec}")
 
     # özet dosyası
     out = os.path.join(folder, "bias_summary_long.csv")

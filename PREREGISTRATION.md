@@ -386,3 +386,132 @@ Kubernetes). Değişiklik **hiçbir sonuç görülmeden**, yalnız zamanlama ned
 Amendment 2'deki kural aynen geçerli: hiçbir projenin sonucu bir sonrakinin koşulup
 koşulmayacağını veya nasıl koşulacağını belirlemez; üçü de §10'daki aşamaların tamamıyla
 koşulur.
+
+---
+
+## Amendment 4 — context_precision teknik hatası, eksik değerlerin doldurulması, post hoc ayrıştırma (2026-10-28)
+
+**Durum:** urllib3 tam koşusu tamamlandı ve **sonuçları görüldü**. Kubernetes ve PayApp
+koşulmadı. Bu amendment bir **teknik hatayı** düzeltir: düzeltme hatanın kod yapısına
+dayanır, ölçülen değerlere değil. Ön-kayıtlı metrikler, istatistikler, prompt'lar, modeller,
+korpuslar ve ret kuralı **değişmez**.
+
+### (a) context_precision hatası
+
+**Bulunuşu.** urllib3 koşusunda (`results/urllib3/ragas/results_evaluated.csv`, 108 satır =
+12 soru × 3 üretici × 3 hakem) `ragas_context_precision` **27 satırda NaN**. NaN'lar yalnız
+**1., 6. ve 11. sorularda** ve üç hakemde de birebir aynı satırlarda. Bunlar
+`--checkpoint-every 5` ile kesilen her parçanın **ilk** sorusu. `faithfulness` ve
+`answer_relevancy` bu düzeni göstermiyor. Ollama log'unda HTTP hatası yok (1149 isteğin
+hepsi 200), yani hata istemci tarafında.
+
+**Kök neden.** `evaluation/ragas_eval.py` context_precision'ı tekilleştirmek için her parçada
+aynı hakem nesnesiyle **iki** `ragas.evaluate()` çağrısı yapıyordu: önce faithfulness +
+answer_relevancy (tüm satırlar), sonra context_precision (benzersiz sorular). `evaluate()`
+her çağrıda `asyncio.run` ile yeni bir event loop açıp kapatıyor. `ChatOllama`'nın
+`AsyncClient`'ı (httpx bağlantı havuzu) ise nesneyle birlikte yaşıyor. İkinci çağrıda
+havuzda **kapanmış ilk loop'a bağlı** keep-alive bağlantılar kalıyor ve her
+kullanım/kapatma denemesi `RuntimeError('Event loop is closed')` veriyor. answer_relevancy
+her satır için 3 eşzamanlı istek attığından havuzda 3 bayat bağlantı bulunuyor. ragas'ın
+3 yeniden denemesinin (`max_retries=3`) her biri bunlardan birine düşüyor ve ikinci
+`evaluate()`'in **ilk işi** (= parçanın ilk benzersiz sorusu) NaN yazılıyor. Sonraki işler
+temiz bağlantı açtığı için doğru hesaplanıyor.
+
+Bağlantıların keep-alive süresi (httpx: 5 sn) dolmuşsa havuz hepsini tek seferde atıyor ve
+hata görünmüyor. Kaggle'da iki çağrı arası ~3 sn idi. Hata Windows'un Proactor loop'unda
+oluşmuyor, Linux'un selector loop'unda oluşuyor. Ön-kayıt öncesi yerel (Windows)
+doğrulamada görülmemesinin nedeni bu. Ayrıca smoke testi tek üreticiyle koştuğu için
+tekilleştirme yolu (dolayısıyla ikinci `evaluate()`) smoke'ta hiç çalışmıyordu.
+
+Kaggle log'u bununla tutarlı. Parça 1'deki son eşzamanlı answer_relevancy üçlüsü
+(412 token, 1.5 / 2.9 / 4.3 sn) 12:33:58–12:34:01'de bitiyor. Hemen ardından yeni prompt
+türünün ilk isteği geliyor (1148 token, önbellekte yalnız 24 token; 12:34:04 → 12:34:08,
+200). Bu, Q1'in sunucuya ulaşıp yanıtı istemcide okunamayan ilk context_precision isteği
+olarak yorumlanıyor. Sonraki istekler 2–3 sn arayla Q2–Q5'in bağlamlarını işliyor.
+
+**Tekrar üretim (Linux, pinli ragas 0.4.3 / langchain-ollama 1.1.0 / ollama 0.6.2 /
+httpx 0.28.1 / httpcore 1.0.9 / anyio 4.13.0; Ollama API'sini taklit eden seri,
+gecikmeli bir sunucu; keep-alive süresi Kaggle'daki gibi dolmamış).** Deponun kendi
+`evaluate_with_ragas`'ı, tek parça, 5 soru × 3 üretici:
+
+| `ragas_eval.py` | context_precision (soru başına) | dolu |
+|---|---|---|
+| düzeltme öncesi | `[NaN, 1, 1, 1, 1]`; 3× `Event loop is closed`, `Job[0]` NaN | 4/5 soru, 12/15 satır |
+| düzeltme sonrası | `[1, 1, 1, 1, 1]`; istemci hatası yok | **5/5 soru, 15/15 satır** |
+
+**Düzeltme.** `evaluate_with_ragas` artık **her `evaluate()` çağrısı için yeni bir hakem
+istemcisi** kuruyor (`_common(judge_model)` → `get_judge_llm` → yeni `ChatOllama` / yeni
+havuz). Metrik tanımı, prompt'lar, `RunConfig` (timeout 600, max_workers 1, max_retries 3)
+ve tekilleştirme aynı kalıyor.
+
+**Gerçek Ollama hakemiyle test yapılmadı.** Yerel makine yalnız CPU'lu olduğu için gerçek
+bir 7B hakemle (5 soru × 3 üretici) test burada yapılamadı; başlatılan deneme
+tamamlanmadan durduruldu. Gerçek hakemle doğrulama, Kaggle'da sıkılaştırılmış smoke testinde
+(aşağıda) yapılır. Bu test tekilleştirme yolunu gerçek qwen hakemiyle çalıştırır ve
+context_precision NaN'ı 0 değilse koşuyu durdurur.
+
+**Smoke testi sıkılaştırıldı** (notebook hücre 7):
+* Üretilen 5 satır, ikinci bir etiketle (`qwen2.5-coder:7b#smoke-kopya`) çoğaltılıyor. Böylece
+  her parçada aynı soru iki kez bulunuyor ve tekilleştirme yolu, yani ikinci `evaluate()`,
+  gerçekten çalışıyor (`--checkpoint-every 2` → 3 parça).
+* context_precision eşiği **NaN = 0 / 5** (önceden ≥ 4/5 dolu).
+* Yeni kontrol: kopya satırlar asıl satırlarla aynı context_precision'ı almalı.
+
+### (b) Eksik değerlerin doldurulması — yalnız NaN hücreler
+
+`run_ragas_eval.py --outdir <proje>/ragas --fill-missing-cp [--project <proje>]`:
+* `results_evaluated.csv`'de **yalnız NaN olan** `ragas_context_precision` hücrelerini, aynı
+  hakemle ve aynı (düzeltilmiş) kodla yeniden hesaplar. Metrik cevaptan bağımsız olduğu için
+  üretim, faithfulness ve answer_relevancy yeniden koşulmaz.
+* **Dolu değerlere dokunmaz.** Betik bunu sonda doğrular; dolu bir değer değişmişse dosyayı
+  geri alıp durur. Dokunulmamış hâl `results_evaluated.before_fill_cp.csv`'ye yazılır.
+* Doldurulan her hücre `cp_filled.csv`'ye kaydedilir (hakem, üretici, soru, eski = NaN,
+  yeni değer, UTC zaman). Aynı değerler hakem başına `results_judged_by_*.csv` ve
+  `.partial.csv`'ye de işlenir; RAGAS aşaması yeniden çalıştırılırsa bu sayede değerler
+  ezilmez.
+* Kesilirse aynı komut kalan NaN'larla devam eder. NaN yoksa hiçbir şey yapmaz.
+* Notebook: AYARLAR'da `RUN['fill_missing_cp']` bayrağı, RAGAS'tan (hücre 11) sonra
+  **hücre 11b**. Hücre `PROJECTS_TO_RUN`'daki projeler için çalışır.
+
+Mantık testi (urllib3 Kaggle çıktısının kopyası, taklit hakem): NaN 27 → 0 / 108, dolu 81
+değer ve diğer tüm sütunlar birebir aynı, `cp_filled.csv` 27 satır (hakem başına 9),
+ikinci çalıştırma işlem yapmadı.
+
+urllib3 için doldurma bir sonraki Kaggle oturumunda (hücre 3b ile geri yüklenen
+`results/urllib3/` üzerinde) yapılır. Kubernetes ve PayApp düzeltilmiş kodla koşulacağı
+için orada bu hücrenin hiçbir şey yapmaması beklenir.
+
+### (c) Post hoc analiz — ön-kayıtlı istatistik değişmedi
+
+`analyze_bias.py` ön-kayıtlı `bias(G) = s(G,G) − ort_J s(J,G)`'yi **aynen** raporlamaya devam
+ediyor (aynı tanım, aynı tablo). Bunun yanına, açıkça **"POST HOC — Amendment 4, ön-kayıtlı
+DEĞİL"** etiketiyle iki yönlü bir ayrıştırma eklendi. Gösterimde s(J,M) hakem J'nin üretici
+M'ye verdiği ortalama puan, ḡ tüm hücrelerin ortalaması:
+
+* hakem cömertliği **L(J) = ort_M s(J,M) − ḡ**
+* etkileşim **I(G) = s(G,G) − ort_J s(J,G) − ort_M s(G,M) + ḡ**
+* özdeşlik: **bias(G) = L(G) + I(G)**. Betik bunu her satırda denetler.
+
+Jüri puanı yanlılıkları ayrıca **1–5 ölçeğinde** veriliyor (`judge_*_score` zaten 1–5;
+`_norm` sütunları ×4). Çıktı: `bias_decomposition_posthoc.csv`.
+
+**Gerekçe.** context_precision cevaptan bağımsız (yalnız soru, bağlam ve referansı kullanır).
+Bu yüzden orada s(J,G) üreticiye göre değişmez ve bias(G) saf hakem cömertliğine, L(G)'ye
+eşittir. Yani ön-kayıtlı bias(G), kendi-kayırmayı hakemin genel cömertliğinden ayırmıyor.
+Yayınlanan üç koşuda context_precision için |I(G)| en fazla **0.003** (PayApp), **0.001**
+(Kubernetes) ve **0.027** (urllib3); aynı koşularda bias(G) ise −0.30 ile +0.35 arasında.
+Rubrikli jüri puanında (`judge_rag_score`) proje başına en büyük |I(G)| 0.13–0.41 (1–5 ölçeği). Bu analiz bu karşılaştırma görüldükten
+sonra tanımlandığı için post hoc'tur; ön-kayıtlı sonuç olarak sunulmaz ve ön-kayıtlı
+bias(G)'nin yerine geçmez.
+
+### (d) Raporlanan urllib3 koşusu
+
+İlk urllib3 denemesi **interaktif Kaggle oturumu kapandığı için kayboldu**; hiçbir çıktısı
+kalmadı ve hiçbir analizde kullanılmadı. Raporlanan koşu, **2026-10-28 12:08 UTC'de başlayan
+arka plan koşusudur**: `results/urllib3/env.json` → `utc: 2026-10-28T12:08:07+00:00`,
+2× Tesla T4, Python 3.13.15, Ollama 0.40.11, korpus `b1d30ab` / içerik
+`4da97643…e9e504`. Bu dosyada başka oturum kaydı yok.
+
+**Değişen dosyalar:** `evaluation/ragas_eval.py`, `run_ragas_eval.py`, `analyze_bias.py`,
+`kaggle/rag_full_run.ipynb` (hücre 0, AYARLAR, 7, yeni 11b), `preregistration/lock.json`
+(`amendments`), bu belge.

@@ -14,6 +14,8 @@ Kullanım:
     python run_ragas_eval.py --input results_generations.csv \\
         --judges qwen2.5-coder:7b llama3:latest deepseek-coder:6.7b \\
         --metrics both
+    python run_ragas_eval.py --outdir results/urllib3/ragas --fill-missing-cp
+        (yalnız NaN context_precision hücrelerini yeniden hesaplar; Amendment 4)
 ================================================================================
 """
 
@@ -31,7 +33,7 @@ import html
 import argparse
 import pandas as pd
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timezone
 from dotenv import load_dotenv
 
 from core.logger import logger
@@ -197,6 +199,83 @@ def build_html_report(df: pd.DataFrame, out_path: Path) -> None:
     out_path.write_text(doc, encoding="utf-8")
 
 
+CP = "ragas_context_precision"
+
+
+def _write_atomic(df: pd.DataFrame, path: Path) -> None:
+    tmp = path.with_name(path.name + ".tmp")
+    df.to_csv(tmp, index=False, encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def fill_missing_cp(outdir: Path, judges=None, project=None) -> None:
+    """Amendment 4: results_evaluated.csv'de YALNIZ NaN olan context_precision
+    hücrelerini yeniden hesaplar. Dolu değerlere dokunmaz (sonda doğrulanır).
+
+    Doldurulan her hücre `cp_filled.csv`'ye yazılır. Aynı değerler hakem başına
+    `results_judged_by_<hakem>.csv` ve `.partial.csv`'ye de işlenir — aksi hâlde
+    RAGAS aşaması yeniden çalıştırılınca .partial.csv'den yeniden kurulan dosyalar
+    doldurulan değerleri NaN'la ezerdi. Kesilirse aynı komut kalan NaN'larla devam eder.
+    """
+    from evaluation.ragas_eval import context_precision_only
+
+    comb = outdir / "results_evaluated.csv"
+    if not comb.exists():
+        logger.error(f"{comb} yok — önce RAGAS aşamasını çalıştırın.")
+        sys.exit(1)
+    df = pd.read_csv(comb)
+    before = df.copy()
+    miss = df[CP].isna()
+    todo = sorted(df.loc[miss, "judge_model"].astype(str).unique())
+    if judges:
+        todo = [j for j in todo if j in judges]
+    logger.info(f"context_precision NaN: {int(miss.sum())}/{len(df)} satır | hakemler: {todo or '—'}")
+    if not todo:
+        return
+    if project:
+        from core.provenance import enforce_lock
+        enforce_lock(models=todo)
+
+    backup = outdir / "results_evaluated.before_fill_cp.csv"
+    if not backup.exists():
+        before.to_csv(backup, index=False, encoding="utf-8")
+    log_path = outdir / "cp_filled.csv"
+
+    for judge in todo:
+        m = miss & (df["judge_model"].astype(str) == judge)
+        vals = context_precision_only(df[m], judge)
+        df.loc[m, CP] = vals
+        new = df.loc[m, ["judge_model", "model", "query", CP]].rename(columns={CP: "context_precision_new"})
+        new.insert(3, "context_precision_old", float("nan"))
+        new["filled"] = new["context_precision_new"].notna()
+        new["filled_at_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        new.to_csv(log_path, mode="a", header=not log_path.exists(), index=False, encoding="utf-8")
+
+        # aynı değerleri hakem dosyalarına (yalnız NaN hücrelere) işle
+        key = {(str(r.model), str(r.query)): v for r, v in zip(df[m].itertuples(), df.loc[m, CP])}
+        for p in (outdir / f"results_judged_by_{_safe(judge)}.csv",
+                  outdir / f"results_judged_by_{_safe(judge)}.partial.csv"):
+            if p.exists():
+                jd = pd.read_csv(p)
+                jm = jd[CP].isna()
+                jd.loc[jm, CP] = [key.get((str(a), str(b)), float("nan"))
+                                  for a, b in zip(jd.loc[jm, "model"], jd.loc[jm, "query"])]
+                _write_atomic(jd, p)
+        _write_atomic(df, comb)
+        logger.info(f"✓ [{judge}] {int(new['filled'].sum())}/{len(new)} NaN hücre dolduruldu → {comb}")
+
+    # Dolu değerler DEĞİŞMEDİ mi? (değişmişse dosyayı geri al ve dur)
+    kept = before[CP].notna()
+    if not before.loc[kept, CP].equals(df.loc[kept, CP]):
+        _write_atomic(before, comb)
+        raise RuntimeError("fill_missing_cp dolu bir context_precision değerini değiştirdi — geri alındı.")
+    logger.info(f"context_precision NaN artık: {int(df[CP].isna().sum())}/{len(df)} | kayıt: {log_path}")
+    try:
+        build_html_report(df, outdir / "rapor_degerlendirme.html")
+    except Exception as e:
+        logger.error(f"HTML rapor oluşturulamadı: {e}")
+
+
 def _pick_input() -> str | None:
     for c in ("results_generations.csv", "results.csv", "results_raw.csv"):
         if Path(c).exists():
@@ -219,7 +298,15 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="Yalnız ilk N satır (smoke test)")
     ap.add_argument("--project", help="Verilirse hakem digest'leri, prompt'lar ve yapılandırma "
                                       "preregistration/lock.json ile denetlenir; uyuşmazlıkta DURUR.")
+    ap.add_argument("--fill-missing-cp", action="store_true",
+                    help="Üretim/puanlama YAPMAZ: --outdir'deki results_evaluated.csv'de yalnız NaN olan "
+                         "ragas_context_precision hücrelerini yeniden hesaplar (Amendment 4); "
+                         "doldurulanlar cp_filled.csv'ye yazılır.")
     args = ap.parse_args()
+
+    if args.fill_missing_cp:
+        fill_missing_cp(Path(args.outdir), judges=args.judges, project=args.project)
+        return
 
     csv_path = args.input or _pick_input()
     if not csv_path or not Path(csv_path).exists():

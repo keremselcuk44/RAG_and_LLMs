@@ -113,6 +113,11 @@
    "id": 3,
    "date": "2026-10-28",
    "summary": "langchain-community 0.4.2 -> 0.4.1 (ragas 0.4.3 vertexai import uyumsuzluğu); proje sırası urllib3 -> Kubernetes -> PayApp (zamanlama)"
+  },
+  {
+   "id": 4,
+   "date": "2026-10-28",
+   "summary": "teknik hata: context_precision her parçanın ilk sorusunda NaN (ikinci evaluate() kapanmış event loop'a bağlı httpx bağlantılarını kullanıyordu) -> her evaluate() için yeni hakem istemcisi; yalnız NaN hücreler yeniden hesaplanır (--fill-missing-cp); analyze_bias'a post hoc L(J)/I(G) ayrıştırması (ön-kayıtlı bias(G) değişmedi)"
   }
  ],
  "runtime": {

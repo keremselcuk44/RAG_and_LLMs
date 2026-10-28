@@ -145,13 +145,8 @@ def flag_suspect_faithfulness(df: pd.DataFrame,
     return out
 
 
-def evaluate_with_ragas(results_df: pd.DataFrame) -> pd.DataFrame:
-    logger.info("RAGAS değerlendirmesi başlıyor (yerel modelde uzun sürebilir)...")
-
-    if results_df.empty:
-        return results_df
-
-    # ── ragas >= 0.2 kolon adları: user_input / response / retrieved_contexts / reference
+def _samples(results_df: pd.DataFrame) -> list:
+    """ragas >= 0.2 kolon adları: user_input / response / retrieved_contexts / reference"""
     samples = []
     for _, row in results_df.iterrows():
         try:
@@ -166,6 +161,53 @@ def evaluate_with_ragas(results_df: pd.DataFrame) -> pd.DataFrame:
             "retrieved_contexts": [str(c) for c in ctx] or [""],
             "reference": str(row.get("expected_answer", "")),
         })
+    return samples
+
+
+def _run_config():
+    # Paralel isteği kapat (yerel model timeout/kararlılık için en kritik nokta)
+    return RunConfig(timeout=600, max_workers=1, max_retries=3)
+
+
+def _judge_wrapper(judge_model: str):
+    ragas_llm = get_judge_llm(judge_model)
+    return LangchainLLMWrapper(ragas_llm) if LangchainLLMWrapper is not None else ragas_llm
+
+
+def context_precision_only(results_df: pd.DataFrame, judge_model: str) -> list:
+    """YALNIZ context_precision'ı, benzersiz (soru, bağlam, referans) üçlüleri
+    üzerinde tek bir evaluate() ile hesaplar; satır sırasıyla değer listesi döner.
+
+    run_ragas_eval.py --fill-missing-cp bunu kullanır (Amendment 4): mevcut
+    sonuçlarda NaN kalan context_precision hücrelerini yeniden hesaplamak için.
+    Metrik cevaptan bağımsız olduğundan (yukarıdaki tekilleştirme notu) üretici
+    model ve faithfulness/answer_relevancy yeniden koşulmaz.
+    """
+    if results_df.empty:
+        return []
+    samples = _samples(results_df)
+    keys = [(s["user_input"], tuple(s["retrieved_contexts"]), s["reference"]) for s in samples]
+    uniq = list(dict.fromkeys(keys))
+    pos = {k: i for i, k in enumerate(uniq)}
+    first = {}
+    for s, k in zip(samples, keys):
+        first.setdefault(k, s)
+    logger.info(f"[{judge_model}] context_precision: {len(samples)} satır → {len(uniq)} benzersiz üçlü")
+    cres = evaluate(dataset=EvaluationDataset.from_list([first[k] for k in uniq]),
+                    metrics=[context_precision], llm=_judge_wrapper(judge_model),
+                    run_config=_run_config(), raise_exceptions=False,
+                    show_progress=True).to_pandas()
+    cp = list(cres["context_precision"].values)
+    return [cp[pos[k]] for k in keys]
+
+
+def evaluate_with_ragas(results_df: pd.DataFrame) -> pd.DataFrame:
+    logger.info("RAGAS değerlendirmesi başlıyor (yerel modelde uzun sürebilir)...")
+
+    if results_df.empty:
+        return results_df
+
+    samples = _samples(results_df)
     dataset = EvaluationDataset.from_list(samples)
 
     try:
@@ -178,8 +220,7 @@ def evaluate_with_ragas(results_df: pd.DataFrame) -> pd.DataFrame:
     if LangchainEmbeddingsWrapper is not None:
         ragas_embeddings = LangchainEmbeddingsWrapper(ragas_embeddings)
 
-    # Paralel isteği kapat (yerel model timeout/kararlılık için en kritik nokta)
-    custom_run_config = RunConfig(timeout=600, max_workers=1, max_retries=3)
+    custom_run_config = _run_config()
 
     # ── DİNAMİK / ENSEMBLE HAKEM ──
     judge_env = os.environ.get("RAGAS_JUDGE_MODEL", OLLAMA_CHAT_MODEL).strip()
@@ -218,30 +259,40 @@ def evaluate_with_ragas(results_df: pd.DataFrame) -> pd.DataFrame:
             f"{100 - 100 * len(first_idx) // max(1, len(samples))}% daha az hakem çağrısı."
         )
 
+    def _common(judge_model: str) -> dict:
+        # HER evaluate() ÇAĞRISINA YENİ HAKEM İSTEMCİSİ (Amendment 4).
+        # evaluate() her çağrıda asyncio.run ile YENİ bir event loop açıp kapatır;
+        # ChatOllama'nın AsyncClient'ı (httpx bağlantı havuzu) ise nesneyle yaşar.
+        # Aynı nesne ikinci evaluate()'e verilince havuzda KAPANMIŞ ilk loop'a
+        # bağlı keep-alive bağlantılar kalır; her kullanım/kapatma denemesi
+        # RuntimeError('Event loop is closed') verir. answer_relevancy her satırda
+        # 3 eşzamanlı istek attığı için havuzda 3 bayat bağlantı vardır ve
+        # ragas'ın 3 yeniden denemesinin her biri birine düşer → ikinci evaluate()'in
+        # İLK işi NaN. (Bağlantıların keep-alive süresi — httpx: 5 sn — dolmuşsa
+        # hepsi tek seferde atılır ve hata görünmez; Kaggle'da ara ~3 sn idi.)
+        # Sonuç: urllib3 Kaggle koşusunda context_precision her parçanın İLK
+        # benzersiz sorusunda (1., 6., 11.) üç hakemde de NaN çıktı.
+        return dict(llm=_judge_wrapper(judge_model), embeddings=ragas_embeddings,
+                    run_config=custom_run_config, raise_exceptions=False,
+                    show_progress=True)
+
     for judge_model in judges:
         logger.info(f"Hakem {judge_model} değerlendiriyor...")
         try:
-            ragas_llm = get_judge_llm(judge_model)
-            if LangchainLLMWrapper is not None:
-                ragas_llm = LangchainLLMWrapper(ragas_llm)
-
-            common = dict(llm=ragas_llm, embeddings=ragas_embeddings,
-                          run_config=custom_run_config, raise_exceptions=False,
-                          show_progress=True)
             if dedup_possible:
                 # cevaba bağlı metrikler: tüm satırlar
-                res = evaluate(dataset=dataset,
-                               metrics=[faithfulness, answer_relevancy], **common).to_pandas()
+                res = evaluate(dataset=dataset, metrics=[faithfulness, answer_relevancy],
+                               **_common(judge_model)).to_pandas()
                 # cevaba bağlı OLMAYAN metrik: yalnızca benzersiz üçlüler
-                cres = evaluate(dataset=ctx_dataset,
-                                metrics=[context_precision], **common).to_pandas()
+                cres = evaluate(dataset=ctx_dataset, metrics=[context_precision],
+                                **_common(judge_model)).to_pandas()
                 cp = list(cres["context_precision"].values)
                 res["context_precision"] = [cp[key_to_pos[k]] for k in uniq_key]
             else:
                 res = evaluate(
                     dataset=dataset,
                     metrics=[faithfulness, answer_relevancy, context_precision],
-                    **common,
+                    **_common(judge_model),
                 ).to_pandas()
             all_eval_results.append(res)
         except Exception as e:
