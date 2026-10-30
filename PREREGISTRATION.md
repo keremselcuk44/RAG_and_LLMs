@@ -515,3 +515,67 @@ arka plan koşusudur**: `results/urllib3/env.json` → `utc: 2026-10-28T12:08:07
 **Değişen dosyalar:** `evaluation/ragas_eval.py`, `run_ragas_eval.py`, `analyze_bias.py`,
 `kaggle/rag_full_run.ipynb` (hücre 0, AYARLAR, 7, yeni 11b), `preregistration/lock.json`
 (`amendments`), bu belge.
+
+---
+
+## Amendment 5 — PayApp korpusundan kimlik bilgisi dosyasının çıkarılması (2026-10-30)
+
+**Durum:** Yeni pipeline'da urllib3 ve Kubernetes koşuldu. **PayApp koşulmadı ve yeni
+pipeline'da hiçbir PayApp sonucu görülmedi.** İndirilen Kaggle çıktılarında yalnız
+`results/urllib3/` ve `results/kubernetes/` var. Değişiklik yalnız korpus tanımını düzeltir;
+modeller, prompt'lar, embedding, chunk/retrieval yapılandırması, sorular, altın etiketler,
+metrikler ve analiz **değişmez**.
+
+**Bulgu.** §1'deki ve `preregistration/lock.json`'daki PayApp korpusu (87 dosya,
+`content_sha256` `3a68799d…d9e99`) ve `manifests/corpus_manifest_payapp.json`, Kaggle'a
+yüklenecek arşivden değil, **yerel çalışma klasöründen** (`C:/Users/kerem/Desktop/PayApp`)
+okunarak üretilmişti. Bu yüzden korpusta `.gitignore`'daki **`Constants.Secret.cs`** de
+vardı; bu dosya bir Firebase Web API anahtarı tutuyor. Kaggle'a yüklenecek korpus ise
+`git archive` ile üretilen `payapp_4acb12b.zip`. Git izlenmeyen dosyaları arşive almadığı
+için bu dosya zip'te yok. Kilit bu hâliyle Kaggle'daki gerçek korpusu reddederdi: zip 86
+dosya içeriyor, kilit 87 bekliyordu.
+
+**Doğrulama** (git çalıştırılmadan; zip RAG ve PayApp dışında geçici bir klasöre açıldı;
+pipeline'ın kendi `load_code_files` + `corpus_manifest`'i, yürürlükteki ayarlar):
+* Zip: yorumdaki commit `4acb12b58e1c2061494fc0c1508bbe7058bba16e`. Yükleyici **86 dosya**
+  okuyor (61 `.cs`, 25 `.xaml`).
+* Eski manifestle fark **yalnız `Constants.Secret.cs`** (eskide var, zip'te yok). Zip'te eski
+  manifestte olmayan dosya yok.
+* Eski manifest 4acb12b'de temiz çalışma ağacından (`git_dirty: false`) alınmıştı; zip de
+  aynı commit'in arşivi. Ortak 86 dosyanın içeriği bu yüzden aynıdır. (PayApp çalışma
+  klasörü o tarihten sonra ilerledi: 4 yeni dosya, 11 değişmiş dosya. Bu nedenle korpus artık
+  çalışma klasörüyle değil zip'le tanımlanıyor.)
+* `gold/payapp.json`'daki **20 altın dosyanın hepsi** yeni korpusta mevcut.
+* **Hiçbir soru veya altın etiket bu dosyaya atıf yapmıyor.** `queries/` ve `gold/` içinde
+  "Secret" ve "Constants" geçmiyor.
+* **Anahtar yayılmamış.** Gizli dosyadaki string sabiti yalnız bellekte okunup aşağıdaki
+  yerlerde arandı; değeri hiçbir yere yazılmadı. **0 eşleşme**:
+  * RAG çalışma ağacı (230 dosya)
+  * RAG `.git` geçmişi (pack dosyası Python ile ayrıştırıldı, 187 nesnenin hepsi)
+  * İndirilen sonuç dosyaları (151 dosya; yayınlanan PayApp `results_*` CSV'leri ve yeni
+    pipeline'ın Kaggle zip'leri dahil)
+  * `kaggle_upload/` zip'lerinin içeriği (297 dosya)
+
+  Kontrol olarak tarayıcı gizli dosyanın kendisinde eşleşme buluyor. Sonuç dosyalarında
+  `Constants.Secret` dosya adı da geçmiyor.
+
+**Değişiklikler.**
+1. **PayApp anlık görüntüsü artık `payapp_4acb12b.zip` ve onun içerik özetidir:**
+   `n_files` **86**, `content_sha256`
+   **`95c25271776c8d36f85c9d169d287d1630548ec3328b02ce0521132dc4b41a91`**, `git_commit`
+   `4acb12b…` (`preregistration/lock.json`, `manifests/corpus_manifest_payapp.json`).
+   Commit 4acb12b **hiçbir dalda değil**, bu yüzden korpus kimliğini commit değil **zip ve
+   içerik özeti** belirler (§1'deki "içerik özeti belirleyicidir" kuralı). Kilit denetimi
+   (`check_lock`) yeni manifesti kabul ediyor, eski 87 dosyalık manifesti reddediyor.
+2. **Savunma amaçlı dışlama:** `config/settings.py` → `EXCLUDED_FILENAME_PATTERNS`'e
+   `".Secret.cs"` eklendi. Korpus çalışma klasöründen okunsa bile anahtar dosyası indekse
+   girmez (doğrulandı: çalışma klasöründe 91 → 90 dosya). Bu ayar kilidin `config`
+   bölümünde denetlenmiyor; etkisi korpus içerik özetiyle yakalanıyor. Diğer korpuslar
+   **etkilenmedi**, değişiklikten sonra yeniden hesaplandı:
+   * Kubernetes: 87 dosya, `c7dca89e…285af`
+   * urllib3: 34 dosya, `4da97643…e9e504`
+
+   İkisi de kilitle aynı.
+
+**Değişen dosyalar:** `config/settings.py`, `preregistration/lock.json` (PayApp girdisi,
+`amendments`), `manifests/corpus_manifest_payapp.json`, bu belge.

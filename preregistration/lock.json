@@ -28,10 +28,10 @@
   "payapp": {
    "git_commit": "4acb12b58e1c2061494fc0c1508bbe7058bba16e",
    "git_dirty": false,
-   "n_files": 87,
-   "content_sha256": "3a68799dc56fa4941113e997c1673b299e2ec2e2f2594f3866d02def983d9e99",
+   "n_files": 86,
+   "content_sha256": "95c25271776c8d36f85c9d169d287d1630548ec3328b02ce0521132dc4b41a91",
    "subdirs": [],
-   "source": "Kaggle'a zip dataset olarak yüklenir (yerel depo C:/Users/kerem/Desktop/PayApp @ 4acb12b); .git yoksa içerik özeti belirleyicidir",
+   "source": "payapp_4acb12b.zip (git archive, commit 4acb12b; Kaggle'a zip dataset olarak yüklenir). Commit hiçbir dalda değil: anlık görüntüyü zip ve content_sha256 tanımlar. Amendment 5: eski girdi (87 dosya, 3a68799d…) çalışma klasöründen okunmuştu ve Constants.Secret.cs'yi içeriyordu.",
    "queryset": "queries/payapp.csv",
    "gold": "gold/payapp.json"
   },
@@ -118,6 +118,11 @@
    "id": 4,
    "date": "2026-10-28",
    "summary": "teknik hata: context_precision her parçanın ilk sorusunda NaN (ikinci evaluate() kapanmış event loop'a bağlı httpx bağlantılarını kullanıyordu) -> her evaluate() için yeni hakem istemcisi; yalnız NaN hücreler yeniden hesaplanır (--fill-missing-cp); analyze_bias'a post hoc L(J)/I(G) ayrıştırması (ön-kayıtlı bias(G) değişmedi)"
+  },
+  {
+   "id": 5,
+   "date": "2026-10-30",
+   "summary": "PayApp korpusu: kimlik bilgisi dosyası Constants.Secret.cs çıkarıldı; anlık görüntü payapp_4acb12b.zip (git archive), 87 -> 86 dosya, content_sha256 3a68799d… -> 95c25271…; EXCLUDED_FILENAME_PATTERNS'e .Secret.cs (Kubernetes/urllib3 özetleri değişmedi)"
   }
  ],
  "runtime": {

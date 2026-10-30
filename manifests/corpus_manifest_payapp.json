@@ -16,23 +16,22 @@
   "inject_path_header": true,
   "hybrid": false
  },
- "root": "C:\\Users\\kerem\\Desktop\\PayApp",
+ "root": "payapp_4acb12b.zip (git archive; Kaggle: /kaggle/input/... altında açılır)",
  "subdirs": [],
- "n_files": 87,
+ "n_files": 86,
  "extensions": {
-  ".cs": 62,
+  ".cs": 61,
   ".xaml": 25
  },
- "total_chars": 515695,
+ "total_chars": 515521,
  "git_commit": "4acb12b58e1c2061494fc0c1508bbe7058bba16e",
  "git_dirty": false,
- "content_sha256": "3a68799dc56fa4941113e997c1673b299e2ec2e2f2594f3866d02def983d9e99",
+ "content_sha256": "95c25271776c8d36f85c9d169d287d1630548ec3328b02ce0521132dc4b41a91",
  "files": [
   "App.xaml",
   "App.xaml.cs",
   "AppShell.xaml",
   "AppShell.xaml.cs",
-  "Constants.Secret.cs",
   "Controls/AppOverlayHost.xaml",
   "Controls/AppOverlayHost.xaml.cs",
   "Controls/CustomTabBar.xaml",
@@ -122,7 +121,8 @@
   "deepseek-coder:6.7b": "ce298d984115b93bb1b191b47fee6b39e4e9fbd5f18e651c02f9fa74e0edcd13"
  },
  "provenance": {
-  "source": "C:/Users/kerem/Desktop/PayApp (yerel depo, branch main)",
-  "pinned_commit_note": "2026-10-26: 87 dosyalık çalışma ağacı 4acb12b olarak commit'lendi"
+  "source": "C:/Users/kerem/Desktop/kaggle_upload/payapp_4acb12b.zip",
+  "archive": "git archive, commit 4acb12b58e1c2061494fc0c1508bbe7058bba16e (zip yorumu); commit hiçbir dalda değil — anlık görüntüyü zip ve içerik özeti tanımlar",
+  "note": "Amendment 5 (2026-10-30): eski manifest (87 dosya, 3a68799d…) çalışma klasöründen okunmuş ve .gitignore'daki Constants.Secret.cs'yi içeriyordu; zip bu dosyayı içermez. Fark yalnız bu dosya."
  }
 }

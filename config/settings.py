@@ -208,11 +208,15 @@ EXCLUDED_EXTENSIONS = {
 #   C#/.NET MAUI  : *.g.cs / *.g.i.cs / *.Designer.cs / AssemblyInfo.cs
 #                   (XAML derleyicisinin ürettiği kod-arkası dosyalar; normalde
 #                    obj/ altında olurlar ama bazı şablonlar proje köküne de koyar)
+#   Kimlik bilgisi: *.Secret.cs (PayApp'te .gitignore'daki Constants.Secret.cs
+#                   Firebase Web API anahtarını tutar). Korpus çalışma klasöründen
+#                   okunsa bile indekse girmesin — Amendment 5.
 # Alt-dize (substring) olarak eşleşenler — hepsi nokta içerdiği için güvenli.
 EXCLUDED_FILENAME_PATTERNS = (
     "_test.go", "zz_generated", ".pb.go", "generated.pb.go",
     "_test.py", "conftest.py",
     ".g.cs", ".g.i.cs", ".Designer.cs", "AssemblyInfo.cs",
+    ".Secret.cs",
 )
 # ÖN EK olarak eşleşenler — alt-dize olarak kullanılamazlar.
 # ("test_" alt-dize sayılsa "latest_config.py" gibi meşru dosyalar da
