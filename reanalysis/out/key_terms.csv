@@ -1,0 +1,57 @@
+system,qid,key_terms
+Kubernetes,K1,FlowSchemaStatus
+Kubernetes,K2,AssuredConcurrencyShares; NominalConcurrencyShares
+Kubernetes,K3,PriorityLevelPreserveZeroConcurrencySharesKey; flowcontrol.k8s.io
+Kubernetes,K4,0; NominalConcurrencyShares; int32
+Kubernetes,K5,PriorityClass; PriorityClasses
+Kubernetes,K6,v1; v1beta1; v1beta2; v1beta3
+Kubernetes,K7,FlowSchemaNameCatchAll; FlowSchemaNameExempt; PriorityLevelConfigurationNameCatchAll; PriorityLevelConfigurationNameExempt
+Kubernetes,K8,0; NominalConcurrencyShares
+Kubernetes,K9,MandatoryPriorityLevelConfigurationCatchAll; MandatoryPriorityLevelConfigurationExempt
+Kubernetes,K10,0; int32; ptr.To
+Kubernetes,K11,10000; FlowDistinguisherMethodByUserType
+Kubernetes,K12,6
+Kubernetes,K13,0; 1000
+Kubernetes,K14,50; 64; 8; PriorityLevelConfigurationDefaultHandSize
+Kubernetes,K15,PriorityLevelConfigurationDefaultNominalConcurrencyShares
+Kubernetes,K16,assuredConcurrencyShares; nominalConcurrencyShares; v1beta3
+Kubernetes,K17,
+Kubernetes,K18,handSize; queueLengthLimit
+Kubernetes,K19,ForgetPriorityLevel; GetMaxSeats; SetMaxSeats
+Kubernetes,K20,100000000; uint64
+Kubernetes,K21,AdditionalLatency; FinalSeats; InitialSeats
+Kubernetes,K22,
+Kubernetes,K23,GetName; NameAll
+Kubernetes,K24,
+urllib3,U1,DELETE; GET; HEAD; OPTIONS; PUT; TRACE
+urllib3,U2,120; backoff_factor; get_backoff_time
+urllib3,U3,0; 1; 2; backoff_factor; backoff_max; backoff_value; consecutive_errors_len; random
+urllib3,U4,consecutive_errors_len; history
+urllib3,U5,413; 429; 503
+urllib3,U6,21600; 6; Retry-After; parse_retry_after
+urllib3,U7,0
+urllib3,U8,MaxRetryError; ResponseError; _pool
+urllib3,U9,Proxy-Authorization
+urllib3,U10,1; 2; RETRY_AFTER_STATUS_CODES; has_retry_after; respect_retry_after_header; status_code; status_forcelist; total
+urllib3,U11,_stacktrace
+urllib3,U12,3
+PayApp,P1,AddExpenseViewModel; AddExpenseViewModel.cs; BindingContext; ViewModels; WalletPage; WalletPage.xaml.cs; WalletViewModel; WalletViewModel.cs
+PayApp,P2,AddSingleton; CurrentGroup; CurrentUser; MauiProgram; MauiProgram.cs; SessionContext; SessionContext.cs; ViewModel
+PayApp,P3,PaymentRequest; PaymentRequest.cs; PendingPayments
+PayApp,P4,AndroidMessageHandler; CustomHttpClientFactory; CustomHttpClientProxy; FirebaseClient; FirebaseOptions; HttpClientFactory; HttpClientHandler; IHttpClientFactory; ServerCertificateCustomValidationCallback
+PayApp,P5,AppShell.xaml; CustomTabBar; CustomTabBar.xaml; CustomTabBar.xaml.cs; NavBarIsVisible; TabBarIsVisible
+PayApp,P6,App.xaml.cs; EnsureFcmTokenFreshAsync; FcmToken; FirebaseService; LoginUserAsync; PatchAsync; User.cs; WalletViewModel; WalletViewModel.cs; userId
+PayApp,P7,10; 20; RecentExpenses; Take; ViewModels; WalletViewModel; WalletViewModel.cs; sortedExpenses
+PayApp,P8,CurrentGroup; FirebaseService; OnGroupChanged; SessionContext; SessionContext.cs; StartGroupSync; StopGroupSync; _currentGroup; groupId; onGroupUpdated
+PayApp,P9,#1E6E43; #2D9D60; #E8F5E9; AppShell; AppShell.xaml; Colors.xaml; CustomTabBar; CustomTabBar.xaml.cs; E8F5E9; PrimaryDark
+PayApp,P10,AppShell; AppShell.xaml.cs; CheckForForceUpdateAsync; OpenAsync
+PayApp,P11,12; 3; ApprovalStatuses; CheckPendingApprovalsAsync; Date; FirebaseService; PendingApprovalsViewModel; PendingApprovalsViewModel.cs; ServerTimeResyncInterval; TickCount64; TotalHours; TrustedUtcNow; userId
+PayApp,P12,10; 2; AdConfig; AdService; AddExpenseViewModel; ExpenseQuota; FirebaseService; RewardQuota; TryEarnQuotaByWatchingAdAsync; UpdateUserExpenseQuotaAsync; User.cs
+PayApp,P13,5; AdGateExtensions; AddExpenseViewModel; AddSingleton; CrossMauiMTAdmob; EnsureRewardedWatchedAsync; MauiProgram; MauiProgram.cs; OnUserEarnedReward; ShowRewardedAsync; TaskCompletionSource; ViewModels
+PayApp,P14,FromToken; IsCleanDictionary; JoinedGroupIdsReader; KEY; VALUE; WriteJson; v1
+PayApp,P15,5; AuthTokenAsyncFactory; FirebaseOptions; FirebaseService; GetValidAuthTokenAsync; NeedsRenewal; ReadExpiry; SemaphoreSlim; TokenRenewMargin; _tokenRefreshLock
+PayApp,P16,AddExpense; UpdateDebt; _debtMatrix; debtorId_to_creditorId
+PayApp,P17,InputValidator; InputValidator.cs; IsSafePassword; IsSafeText
+PayApp,P18,FirebaseService; GetMyGroupsAsync; HasFailures; UnreadableGroupIds
+PayApp,P19,AppConfig; AppInfo; AppShell; CheckForForceUpdateAsync; FirebaseService; GetMinimumRequiredVersionAsync; MinAndroidVersion; Quit
+PayApp,P20,AdMob; AdService; AddExpenseViewModel; AddSingleton; AddTransient; CrossFirebase; ExpenseManager; FirebaseService; HomePage; Initialize; LoginPage; LoginViewModel; NotificationService; OnCreate; PendingApprovalsViewModel; SessionContext; UseMauiMTAdmob; ViewModel; WalletPage; WalletViewModel

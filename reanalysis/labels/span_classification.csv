@@ -1,0 +1,26 @@
+system,qid,gen,first_gold_rank,n_contexts,answer_span,gold_chunks_contained
+Kubernetes,K1,DeepSeek-Coder,1,9,complete,PrepareForCreate body with both changes
+Kubernetes,K22,DeepSeek-Coder,1,10,complete,MaxSeats() body
+Kubernetes,K24,DeepSeek-Coder,1,9,complete,Both GetResetFields bodies
+PayApp,P3,DeepSeek-Coder,5,8,complete,PendingPayments = new List<PaymentRequest>()
+Kubernetes,K4,Llama 3,1,10,partial,v1beta3 annotation; not the v1 *int32 type
+Kubernetes,K4,DeepSeek-Coder,1,10,partial,v1beta3 annotation; not the v1 *int32 type
+Kubernetes,K14,DeepSeek-Coder,3,10,partial,Default constant names; not their values
+Kubernetes,K15,DeepSeek-Coder,1,10,partial,Default constant name; not its value (30)
+PayApp,P5,Qwen2.5-Coder,3,9,partial,AppShell hides default bars; folder absent
+PayApp,P5,Llama 3,3,9,partial,AppShell hides default bars; folder absent
+PayApp,P5,DeepSeek-Coder,3,9,partial,AppShell hides default bars; folder absent
+PayApp,P12,DeepSeek-Coder,1,9,partial,Ad reward flow; default quota (2) absent
+PayApp,P13,Qwen2.5-Coder,7,9,partial,AdService code; not the reason for the change
+PayApp,P19,Llama 3,8,10,partial,Update dialog; not the database node
+PayApp,P19,DeepSeek-Coder,8,10,partial,Update dialog; not the database node
+Kubernetes,K7,Qwen2.5-Coder,2,9,absent,List type declarations only
+Kubernetes,K7,Llama 3,2,9,absent,List type declarations only
+Kubernetes,K7,DeepSeek-Coder,2,9,absent,List type declarations only
+Kubernetes,K11,Qwen2.5-Coder,6,8,absent,"MandatoryFlowSchemaExempt, not CatchAll"
+Kubernetes,K11,DeepSeek-Coder,6,8,absent,"MandatoryFlowSchemaExempt, not CatchAll"
+Kubernetes,K18,Qwen2.5-Coder,1,9,absent,Function comment line only
+Kubernetes,K18,Llama 3,1,9,absent,Function comment line only
+Kubernetes,K18,DeepSeek-Coder,1,9,absent,Function comment line only
+PayApp,P10,Qwen2.5-Coder,5,10,absent,File header; package ID absent
+PayApp,P10,Llama 3,5,10,absent,File header; package ID absent

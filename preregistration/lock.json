@@ -123,6 +123,11 @@
    "id": 5,
    "date": "2026-10-30",
    "summary": "PayApp korpusu: kimlik bilgisi dosyası Constants.Secret.cs çıkarıldı; anlık görüntü payapp_4acb12b.zip (git archive), 87 -> 86 dosya, content_sha256 3a68799d… -> 95c25271…; EXCLUDED_FILENAME_PATTERNS'e .Secret.cs (Kubernetes/urllib3 özetleri değişmedi)"
+  },
+  {
+   "id": 6,
+   "date": "2026-12-02",
+   "summary": "POST HOC (hakem isteği): vanilla koşulu kod tabanı ön ekiyle yeniden üretildi ve puanlandı (run_vanilla_prefixed.py; 168 üretim, 504 hakem kararı; kilit denetimi geçti); parent/child chunk sayıları hesaplandı (chunk_counts.py). Ana koşunun hiçbir sonucu değişmedi; kilitli yapılandırma değişmedi."
   }
  ],
  "runtime": {

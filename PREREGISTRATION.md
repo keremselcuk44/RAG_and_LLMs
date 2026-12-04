@@ -579,3 +579,45 @@ pipeline'ın kendi `load_code_files` + `corpus_manifest`'i, yürürlükteki ayar
 
 **Değişen dosyalar:** `config/settings.py`, `preregistration/lock.json` (PayApp girdisi,
 `amendments`), `manifests/corpus_manifest_payapp.json`, bu belge.
+
+---
+
+## Amendment 6 — POST HOC: kod tabanı ön ekiyle vanilla yeniden koşusu ve chunk sayıları (2026-12-02)
+
+**Durum:** Ana koşunun **tüm sonuçları görüldükten sonra**, hakem isteği üzerine ayrı bir Kaggle
+oturumunda yapıldı. Bu bir **post hoc** analizdir; ön-kayıtlı hiçbir sonucu, metriği veya
+yapılandırmayı değiştirmez ve ön-kayıtlı karşılaştırmanın yerine geçmez.
+
+**Gerekçe.** Ana koşuda vanilla prompt'u yalnız soruyu içeriyor ve Kubernetes/urllib3
+sorularının hiçbiri sistemin adını vermiyor (PayApp'te 20 sorunun 8'i "PayApp" diyor). RAG
+bağlamları ise dosya yolları üzerinden projeyi ortaya koyuyor. Bu yüzden RAG−vanilla farkının
+ne kadarının yalnızca "hangi proje" bilgisinden geldiği ölçülmek istendi.
+
+**Yapılan.**
+1. `run_vanilla_prefixed.py`: vanilla koşulu, soruya sistemi ve sürümü adlandıran sabit bir
+   ön ek eklenerek yeniden üretildi:
+   * Kubernetes: `About Kubernetes v1.32.0 (API Priority and Fairness, API group flowcontrol.apiserver.k8s.io): `
+   * urllib3: `About urllib3 2.8.0 (Python HTTP library, Retry mechanism): `
+   * PayApp: `About PayApp (a .NET MAUI expense-sharing app with a Firebase backend): `
+
+   Modeller, vanilla prompt'u, hakemler, rubrik ve reddetme kuralı **değişmedi**; koşudan önce
+   kilit denetimi (`load_lock`) geçti. 3 proje × 3 model × 56 soru = **168 üretim**, her biri 3
+   hakemle = **504 hakem kararı**. Üretim sıcaklığı 0.1, sabit seed yok; bu yüzden fark
+   koşudan koşuya değişkenliği de içerir. Orijinal vanilla koşulu aynı oturumda
+   **tekrarlanmadı**.
+2. `chunk_counts.py`: indeks, kilitli ayarlarla (parent 800/100, child 300/50) yeniden
+   kurularak parent/child chunk sayıları hesaplandı: Kubernetes 1,359 / 4,373; urllib3
+   779 / 2,496; PayApp 901 / 2,853.
+
+**Analiz (post hoc).** `reanalysis/prefix_kt.py`: rubrik puanı (üç hakem ortalaması), reddetme
+oranı, ön ek etkisi (ön ekli vanilla − vanilla) ve RAG − ön ekli vanilla; soru düzeyinde
+yüzdelik bootstrap GA'ları; dokuz model düzeyindeki "RAG − ön ekli vanilla" farkı için
+işaret çevirme permütasyon testi ve Holm düzeltmesi; ana analizdeki kurallarla anahtar-terim
+recall'u. Çıktı: `reanalysis/out/prefix_kt.json`.
+
+**Çıktılar:** `outputs/amendment6/<proje>/vanilla_prefixed.csv`, `env.json`;
+`outputs/amendment6/chunk_counts.json`.
+
+**Değişen dosyalar:** `run_vanilla_prefixed.py`, `chunk_counts.py`, `kaggle/rag_amendment6.ipynb`
+(yeni), `preregistration/lock.json` (`amendments`), bu belge. Kilitli yapılandırma
+(`config`, `models`, `corpora`, `prompts_sha256`) değişmedi.

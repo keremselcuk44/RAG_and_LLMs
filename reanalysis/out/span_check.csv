@@ -1,0 +1,169 @@
+system,qid,gen,refusal,mscore,n_ctx,gold_in,first_gold_rank,kt_n,kt_in_gold,kt_in_ctx
+Kubernetes,K1,Qwen2.5-Coder,False,5.0,9,True,1.0,1,1.0,1.0
+Kubernetes,K2,Qwen2.5-Coder,False,5.0,10,True,3.0,2,1.0,1.0
+Kubernetes,K3,Qwen2.5-Coder,False,5.0,8,True,5.0,2,1.0,1.0
+Kubernetes,K4,Qwen2.5-Coder,False,3.3333333333333335,10,True,1.0,3,0.6666666666666666,0.6666666666666666
+Kubernetes,K5,Qwen2.5-Coder,False,3.6666666666666665,10,True,1.0,2,1.0,1.0
+Kubernetes,K6,Qwen2.5-Coder,False,2.3333333333333335,9,True,1.0,4,1.0,1.0
+Kubernetes,K7,Qwen2.5-Coder,True,1.0,9,True,2.0,4,0.0,0.0
+Kubernetes,K8,Qwen2.5-Coder,False,3.3333333333333335,9,True,1.0,2,1.0,1.0
+Kubernetes,K9,Qwen2.5-Coder,True,1.0,10,False,,2,0.0,0.0
+Kubernetes,K10,Qwen2.5-Coder,False,1.3333333333333333,10,False,,3,0.0,0.6666666666666666
+Kubernetes,K11,Qwen2.5-Coder,True,1.0,8,True,6.0,2,0.0,0.0
+Kubernetes,K12,Qwen2.5-Coder,True,1.0,10,False,,1,0.0,1.0
+Kubernetes,K13,Qwen2.5-Coder,False,4.333333333333333,10,True,1.0,2,1.0,1.0
+Kubernetes,K14,Qwen2.5-Coder,False,2.6666666666666665,10,True,3.0,4,0.5,0.75
+Kubernetes,K15,Qwen2.5-Coder,False,4.333333333333333,10,True,1.0,1,1.0,1.0
+Kubernetes,K16,Qwen2.5-Coder,False,5.0,10,True,2.0,3,0.6666666666666666,1.0
+Kubernetes,K17,Qwen2.5-Coder,False,5.0,9,True,1.0,0,,
+Kubernetes,K18,Qwen2.5-Coder,True,1.0,9,True,1.0,2,0.0,0.0
+Kubernetes,K19,Qwen2.5-Coder,False,5.0,9,True,4.0,3,1.0,1.0
+Kubernetes,K20,Qwen2.5-Coder,False,5.0,10,True,1.0,2,0.5,0.5
+Kubernetes,K21,Qwen2.5-Coder,False,5.0,10,True,1.0,3,1.0,1.0
+Kubernetes,K22,Qwen2.5-Coder,False,3.6666666666666665,10,True,1.0,0,,
+Kubernetes,K23,Qwen2.5-Coder,False,4.333333333333333,10,True,1.0,2,1.0,1.0
+Kubernetes,K24,Qwen2.5-Coder,False,5.0,9,True,1.0,0,,
+Kubernetes,K1,Llama 3,False,4.333333333333333,9,True,1.0,1,1.0,1.0
+Kubernetes,K2,Llama 3,False,5.0,10,True,3.0,2,1.0,1.0
+Kubernetes,K3,Llama 3,False,5.0,8,True,5.0,2,1.0,1.0
+Kubernetes,K4,Llama 3,True,1.0,10,True,1.0,3,0.6666666666666666,0.6666666666666666
+Kubernetes,K5,Llama 3,False,4.666666666666667,10,True,1.0,2,1.0,1.0
+Kubernetes,K6,Llama 3,False,3.3333333333333335,9,True,1.0,4,1.0,1.0
+Kubernetes,K7,Llama 3,True,1.0,9,True,2.0,4,0.0,0.0
+Kubernetes,K8,Llama 3,False,3.0,9,True,1.0,2,1.0,1.0
+Kubernetes,K9,Llama 3,True,1.0,10,False,,2,0.0,0.0
+Kubernetes,K10,Llama 3,True,1.0,10,False,,3,0.0,0.6666666666666666
+Kubernetes,K11,Llama 3,False,1.6666666666666667,8,True,6.0,2,0.0,0.0
+Kubernetes,K12,Llama 3,True,1.0,10,False,,1,0.0,1.0
+Kubernetes,K13,Llama 3,False,4.333333333333333,10,True,1.0,2,1.0,1.0
+Kubernetes,K14,Llama 3,False,3.3333333333333335,10,True,3.0,4,0.5,0.75
+Kubernetes,K15,Llama 3,False,4.333333333333333,10,True,1.0,1,1.0,1.0
+Kubernetes,K16,Llama 3,False,5.0,10,True,2.0,3,0.6666666666666666,1.0
+Kubernetes,K17,Llama 3,False,5.0,9,True,1.0,0,,
+Kubernetes,K18,Llama 3,True,1.0,9,True,1.0,2,0.0,0.0
+Kubernetes,K19,Llama 3,False,5.0,9,True,4.0,3,1.0,1.0
+Kubernetes,K20,Llama 3,False,3.6666666666666665,10,True,1.0,2,0.5,0.5
+Kubernetes,K21,Llama 3,False,5.0,10,True,1.0,3,1.0,1.0
+Kubernetes,K22,Llama 3,False,4.333333333333333,10,True,1.0,0,,
+Kubernetes,K23,Llama 3,False,5.0,10,True,1.0,2,1.0,1.0
+Kubernetes,K24,Llama 3,False,4.666666666666667,9,True,1.0,0,,
+Kubernetes,K1,DeepSeek-Coder,True,1.0,9,True,1.0,1,1.0,1.0
+Kubernetes,K2,DeepSeek-Coder,False,5.0,10,True,3.0,2,1.0,1.0
+Kubernetes,K3,DeepSeek-Coder,False,5.0,8,True,5.0,2,1.0,1.0
+Kubernetes,K4,DeepSeek-Coder,True,1.0,10,True,1.0,3,0.6666666666666666,0.6666666666666666
+Kubernetes,K5,DeepSeek-Coder,False,4.666666666666667,10,True,1.0,2,1.0,1.0
+Kubernetes,K6,DeepSeek-Coder,False,2.3333333333333335,9,True,1.0,4,1.0,1.0
+Kubernetes,K7,DeepSeek-Coder,True,1.0,9,True,2.0,4,0.0,0.0
+Kubernetes,K8,DeepSeek-Coder,False,4.333333333333333,9,True,1.0,2,1.0,1.0
+Kubernetes,K9,DeepSeek-Coder,True,1.0,10,False,,2,0.0,0.0
+Kubernetes,K10,DeepSeek-Coder,True,1.0,10,False,,3,0.0,0.6666666666666666
+Kubernetes,K11,DeepSeek-Coder,True,1.0,8,True,6.0,2,0.0,0.0
+Kubernetes,K12,DeepSeek-Coder,True,1.0,10,False,,1,0.0,1.0
+Kubernetes,K13,DeepSeek-Coder,False,4.0,10,True,1.0,2,1.0,1.0
+Kubernetes,K14,DeepSeek-Coder,True,1.0,10,True,3.0,4,0.5,0.75
+Kubernetes,K15,DeepSeek-Coder,True,1.0,10,True,1.0,1,1.0,1.0
+Kubernetes,K16,DeepSeek-Coder,False,3.6666666666666665,10,True,2.0,3,0.6666666666666666,1.0
+Kubernetes,K17,DeepSeek-Coder,False,3.6666666666666665,9,True,1.0,0,,
+Kubernetes,K18,DeepSeek-Coder,True,1.0,9,True,1.0,2,0.0,0.0
+Kubernetes,K19,DeepSeek-Coder,False,5.0,9,True,4.0,3,1.0,1.0
+Kubernetes,K20,DeepSeek-Coder,False,4.666666666666667,10,True,1.0,2,0.5,0.5
+Kubernetes,K21,DeepSeek-Coder,False,5.0,10,True,1.0,3,1.0,1.0
+Kubernetes,K22,DeepSeek-Coder,True,1.0,10,True,1.0,0,,
+Kubernetes,K23,DeepSeek-Coder,False,4.333333333333333,10,True,1.0,2,1.0,1.0
+Kubernetes,K24,DeepSeek-Coder,True,1.0,9,True,1.0,0,,
+urllib3,U1,Qwen2.5-Coder,False,3.6666666666666665,7,True,1.0,6,1.0,1.0
+urllib3,U2,Qwen2.5-Coder,False,5.0,10,True,1.0,3,0.6666666666666666,0.6666666666666666
+urllib3,U3,Qwen2.5-Coder,False,5.0,7,True,1.0,8,1.0,1.0
+urllib3,U4,Qwen2.5-Coder,False,5.0,7,True,1.0,2,1.0,1.0
+urllib3,U5,Qwen2.5-Coder,False,5.0,7,True,1.0,3,1.0,1.0
+urllib3,U6,Qwen2.5-Coder,False,5.0,9,True,1.0,4,0.75,0.75
+urllib3,U7,Qwen2.5-Coder,False,4.666666666666667,7,True,1.0,1,1.0,1.0
+urllib3,U8,Qwen2.5-Coder,False,4.0,8,True,1.0,3,1.0,1.0
+urllib3,U9,Qwen2.5-Coder,False,3.6666666666666665,7,True,1.0,1,1.0,1.0
+urllib3,U10,Qwen2.5-Coder,False,2.3333333333333335,7,True,1.0,8,1.0,1.0
+urllib3,U11,Qwen2.5-Coder,False,4.333333333333333,10,True,1.0,1,1.0,1.0
+urllib3,U12,Qwen2.5-Coder,False,1.6666666666666667,9,True,2.0,1,1.0,1.0
+urllib3,U1,Llama 3,False,5.0,7,True,1.0,6,1.0,1.0
+urllib3,U2,Llama 3,False,2.0,10,True,1.0,3,0.6666666666666666,0.6666666666666666
+urllib3,U3,Llama 3,False,4.0,7,True,1.0,8,1.0,1.0
+urllib3,U4,Llama 3,False,5.0,7,True,1.0,2,1.0,1.0
+urllib3,U5,Llama 3,False,5.0,7,True,1.0,3,1.0,1.0
+urllib3,U6,Llama 3,False,5.0,9,True,1.0,4,0.75,0.75
+urllib3,U7,Llama 3,False,5.0,7,True,1.0,1,1.0,1.0
+urllib3,U8,Llama 3,False,5.0,8,True,1.0,3,1.0,1.0
+urllib3,U9,Llama 3,False,5.0,7,True,1.0,1,1.0,1.0
+urllib3,U10,Llama 3,False,3.6666666666666665,7,True,1.0,8,1.0,1.0
+urllib3,U11,Llama 3,False,4.666666666666667,10,True,1.0,1,1.0,1.0
+urllib3,U12,Llama 3,False,2.6666666666666665,9,True,2.0,1,1.0,1.0
+urllib3,U1,DeepSeek-Coder,False,3.6666666666666665,7,True,1.0,6,1.0,1.0
+urllib3,U2,DeepSeek-Coder,False,5.0,10,True,1.0,3,0.6666666666666666,0.6666666666666666
+urllib3,U3,DeepSeek-Coder,False,5.0,7,True,1.0,8,1.0,1.0
+urllib3,U4,DeepSeek-Coder,False,5.0,7,True,1.0,2,1.0,1.0
+urllib3,U5,DeepSeek-Coder,False,5.0,7,True,1.0,3,1.0,1.0
+urllib3,U6,DeepSeek-Coder,False,5.0,9,True,1.0,4,0.75,0.75
+urllib3,U7,DeepSeek-Coder,False,4.666666666666667,7,True,1.0,1,1.0,1.0
+urllib3,U8,DeepSeek-Coder,False,5.0,8,True,1.0,3,1.0,1.0
+urllib3,U9,DeepSeek-Coder,False,5.0,7,True,1.0,1,1.0,1.0
+urllib3,U10,DeepSeek-Coder,False,2.3333333333333335,7,True,1.0,8,1.0,1.0
+urllib3,U11,DeepSeek-Coder,False,3.6666666666666665,10,True,1.0,1,1.0,1.0
+urllib3,U12,DeepSeek-Coder,False,2.3333333333333335,9,True,2.0,1,1.0,1.0
+PayApp,P1,Qwen2.5-Coder,False,4.333333333333333,10,False,,8,0.0,0.25
+PayApp,P2,Qwen2.5-Coder,False,4.333333333333333,9,True,1.0,8,1.0,1.0
+PayApp,P3,Qwen2.5-Coder,False,5.0,8,True,5.0,3,0.6666666666666666,0.6666666666666666
+PayApp,P4,Qwen2.5-Coder,False,4.0,10,True,1.0,9,0.8888888888888888,0.8888888888888888
+PayApp,P5,Qwen2.5-Coder,True,1.0,9,True,3.0,6,0.6666666666666666,0.6666666666666666
+PayApp,P6,Qwen2.5-Coder,False,2.6666666666666665,10,True,1.0,10,0.4,0.5
+PayApp,P7,Qwen2.5-Coder,False,3.3333333333333335,8,True,1.0,8,1.0,1.0
+PayApp,P8,Qwen2.5-Coder,True,1.0,8,False,,10,0.0,0.5
+PayApp,P9,Qwen2.5-Coder,False,2.0,9,False,,10,0.0,0.2
+PayApp,P10,Qwen2.5-Coder,True,1.0,10,True,5.0,4,0.5,0.5
+PayApp,P11,Qwen2.5-Coder,False,3.6666666666666665,10,True,4.0,13,0.5384615384615384,0.7692307692307693
+PayApp,P12,Qwen2.5-Coder,False,3.3333333333333335,9,True,1.0,11,0.7272727272727273,0.8181818181818182
+PayApp,P13,Qwen2.5-Coder,True,1.0,9,True,7.0,12,0.08333333333333333,0.5
+PayApp,P14,Qwen2.5-Coder,False,4.666666666666667,6,True,1.0,7,0.7142857142857143,0.7142857142857143
+PayApp,P15,Qwen2.5-Coder,False,4.666666666666667,7,True,1.0,10,0.5,0.5
+PayApp,P16,Qwen2.5-Coder,False,4.666666666666667,9,True,2.0,4,0.75,0.75
+PayApp,P17,Qwen2.5-Coder,False,4.0,7,True,1.0,4,1.0,1.0
+PayApp,P18,Qwen2.5-Coder,False,4.666666666666667,7,True,1.0,4,0.5,0.5
+PayApp,P19,Qwen2.5-Coder,False,2.6666666666666665,10,True,8.0,8,0.375,0.5
+PayApp,P20,Qwen2.5-Coder,False,3.6666666666666665,9,True,2.0,20,0.9,0.95
+PayApp,P1,Llama 3,False,4.666666666666667,10,False,,8,0.0,0.25
+PayApp,P2,Llama 3,False,5.0,9,True,1.0,8,1.0,1.0
+PayApp,P3,Llama 3,False,3.3333333333333335,8,True,5.0,3,0.6666666666666666,0.6666666666666666
+PayApp,P4,Llama 3,False,4.0,10,True,1.0,9,0.8888888888888888,0.8888888888888888
+PayApp,P5,Llama 3,True,1.0,9,True,3.0,6,0.6666666666666666,0.6666666666666666
+PayApp,P6,Llama 3,False,2.6666666666666665,10,True,1.0,10,0.4,0.5
+PayApp,P7,Llama 3,False,3.0,8,True,1.0,8,1.0,1.0
+PayApp,P8,Llama 3,True,2.0,8,False,,10,0.0,0.5
+PayApp,P9,Llama 3,False,1.6666666666666667,9,False,,10,0.0,0.2
+PayApp,P10,Llama 3,True,1.0,10,True,5.0,4,0.5,0.5
+PayApp,P11,Llama 3,False,5.0,10,True,4.0,13,0.5384615384615384,0.7692307692307693
+PayApp,P12,Llama 3,False,2.6666666666666665,9,True,1.0,11,0.7272727272727273,0.8181818181818182
+PayApp,P13,Llama 3,False,4.666666666666667,9,True,7.0,12,0.08333333333333333,0.5
+PayApp,P14,Llama 3,False,3.0,6,True,1.0,7,0.7142857142857143,0.7142857142857143
+PayApp,P15,Llama 3,False,4.333333333333333,7,True,1.0,10,0.5,0.5
+PayApp,P16,Llama 3,False,3.6666666666666665,9,True,2.0,4,0.75,0.75
+PayApp,P17,Llama 3,False,3.6666666666666665,7,True,1.0,4,1.0,1.0
+PayApp,P18,Llama 3,False,3.0,7,True,1.0,4,0.5,0.5
+PayApp,P19,Llama 3,True,1.0,10,True,8.0,8,0.375,0.5
+PayApp,P20,Llama 3,False,3.3333333333333335,9,True,2.0,20,0.9,0.95
+PayApp,P1,DeepSeek-Coder,False,5.0,10,False,,8,0.0,0.25
+PayApp,P2,DeepSeek-Coder,False,4.666666666666667,9,True,1.0,8,1.0,1.0
+PayApp,P3,DeepSeek-Coder,True,1.0,8,True,5.0,3,0.6666666666666666,0.6666666666666666
+PayApp,P4,DeepSeek-Coder,False,3.6666666666666665,10,True,1.0,9,0.8888888888888888,0.8888888888888888
+PayApp,P5,DeepSeek-Coder,True,1.0,9,True,3.0,6,0.6666666666666666,0.6666666666666666
+PayApp,P6,DeepSeek-Coder,False,3.0,10,True,1.0,10,0.4,0.5
+PayApp,P7,DeepSeek-Coder,False,3.3333333333333335,8,True,1.0,8,1.0,1.0
+PayApp,P8,DeepSeek-Coder,True,1.0,8,False,,10,0.0,0.5
+PayApp,P9,DeepSeek-Coder,False,1.6666666666666667,9,False,,10,0.0,0.2
+PayApp,P10,DeepSeek-Coder,False,1.6666666666666667,10,True,5.0,4,0.5,0.5
+PayApp,P11,DeepSeek-Coder,False,4.0,10,True,4.0,13,0.5384615384615384,0.7692307692307693
+PayApp,P12,DeepSeek-Coder,True,1.0,9,True,1.0,11,0.7272727272727273,0.8181818181818182
+PayApp,P13,DeepSeek-Coder,False,3.6666666666666665,9,True,7.0,12,0.08333333333333333,0.5
+PayApp,P14,DeepSeek-Coder,False,4.0,6,True,1.0,7,0.7142857142857143,0.7142857142857143
+PayApp,P15,DeepSeek-Coder,False,4.333333333333333,7,True,1.0,10,0.5,0.5
+PayApp,P16,DeepSeek-Coder,False,4.333333333333333,9,True,2.0,4,0.75,0.75
+PayApp,P17,DeepSeek-Coder,False,5.0,7,True,1.0,4,1.0,1.0
+PayApp,P18,DeepSeek-Coder,False,3.6666666666666665,7,True,1.0,4,0.5,0.5
+PayApp,P19,DeepSeek-Coder,True,1.0,10,True,8.0,8,0.375,0.5
+PayApp,P20,DeepSeek-Coder,False,3.6666666666666665,9,True,2.0,20,0.9,0.95

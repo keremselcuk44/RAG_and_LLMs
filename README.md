@@ -1,0 +1,162 @@
+# RAG vs. vanilla generation on codebase-specific questions — code, data, and reanalysis
+
+This repository accompanies the paper *Retrieval-Augmented Code Documentation with Open-Weight LLMs on
+Codebase-Specific Questions: Gains, Refusals, and Judge Leniency*. It contains the pipeline, the frozen
+analysis plan, all model outputs of the main run and of the post hoc rerun (Amendment 6), the reanalysis
+scripts that produce every number in the paper, and the exploratory labels.
+
+Three 4-bit-quantized open-weight models (DeepSeek-Coder-6.7B, Llama 3 8B, Qwen2.5-Coder-7B, served by
+Ollama on Kaggle) answer 56 questions about three codebases with and without retrieval, and each model
+also judges all answers.
+
+| System | Version | Questions | Corpus |
+|---|---|---|---|
+| Kubernetes, API Priority and Fairness | v1.32.0 (`70d3cc9`) | 24 | 87 files, 5 flowcontrol subtrees |
+| urllib3, Retry | 2.8.0 (`b1d30ab`) | 12 | 34 files, `src/` |
+| PayApp (private .NET MAUI app) | `4acb12b` | 20 | 86 files; identified by its SHA-256 content hash only |
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `PREREGISTRATION.md` | Frozen analysis plan and Amendments 1–6 (**in Turkish**; English summary below) |
+| `preregistration/lock.json` | Machine-readable lock: model digests, corpus hashes, prompt hashes, configuration, amendment log |
+| `manifests/` | Corpus manifests (file lists and content hashes) |
+| `queries/`, `gold/` | Question sets with reference answers; frozen gold-file labels |
+| `config/`, `core/`, `generation/`, `evaluation/`, `reporting/` | Pipeline code (retrieval, generation, rubric judge, RAGAS, refusal rule, provenance checks) |
+| `compare_models.py`, `run_ragas_eval.py`, `run_retrieval_eval.py`, `analyze_bias.py`, `main.py` | Entry points used by the notebook |
+| `kaggle/rag_full_run.ipynb` | Notebook of the main run (outputs are in `outputs/main_run/`, not in the notebook) |
+| `kaggle/rag_amendment6.ipynb`, `run_vanilla_prefixed.py`, `chunk_counts.py` | Post hoc rerun with a codebase prefix and chunk counts (Amendment 6) |
+| `outputs/main_run/<system>/` | All outputs of the main run (see below) |
+| `outputs/amendment6/` | Outputs of the prefixed vanilla rerun and the chunk counts |
+| `reanalysis/` | Scripts that produce the statistics, tables, and figures of the paper |
+| `reanalysis/out/` | Their outputs, as used in the paper |
+| `reanalysis/labels/` | Exploratory, LLM-assisted labels (refusal audit, span-level check) |
+| `validation/combined_2026-10-26/` | **Development data from before the plan was frozen** (see below) |
+| `ROOT_CAUSE_REPORT.md` | **Development log in Turkish** (see below) |
+| `rapor.md`, `rapor.html` | **Development artifact, not used in the paper** (an early single-model report; its latency and ROUGE-L values are not comparable with the paper) |
+
+### `outputs/main_run/<system>/`
+
+| File | Contents |
+|---|---|
+| `results_generations.csv` | One row per question × generator: RAG and vanilla answers, refusal flags, retrieved contexts, prompt sizes |
+| `judge/results_evaluated.csv` | Rubric scores (1–5) of every answer by every judge (over the three systems: 504 judgments per condition, 1,008 in total) |
+| `judge/results_judged_by_<model>.csv` | The same, per judge |
+| `ragas/results_evaluated.csv` | RAGAS faithfulness, answer relevancy, context precision, and ROUGE-L per answer and critic |
+| `retrieval_<system>_{minilm,bge}.json`, `retrieval_metrics.json` | Retrieval metrics against the gold files (Table VIII); `bge` is the retrieval-only ablation |
+| `env.json`, `corpus_manifest_<system>.json` | Runtime environment (GPU, Ollama version, model digests, package versions) and corpus hash of the run |
+
+urllib3 additionally contains `ragas/results_evaluated.before_fill_cp.csv` and `ragas/cp_filled.csv`
+(the context-precision values filled under Amendment 4).
+
+**PayApp contexts.** PayApp's source code is not public. In all PayApp files, every retrieved context is
+reduced to its header (`[n] FILE: <path>`) followed by `<content withheld …>`. Questions, references,
+answers, scores, gold labels, file paths, and ranks are complete.
+
+Not included: intermediate `.partial.csv` checkpoints (identical to the final files), the per-run HTML
+reports, and the Ollama server logs.
+
+### `outputs/amendment6/`
+
+`<system>/vanilla_prefixed.csv` holds, for each question and generator, the prefix, the prefixed vanilla
+answer, its refusal flag, and the scores of the three judges. `<system>/env.json` records the runtime, and
+`chunk_counts.json` the parent and child chunk counts reported in Table II.
+
+## Reproducing the numbers in the paper
+
+Requirements: Python 3.11+, `numpy`, `pandas`, `scipy`, and `pillow` (figures only). No model is run.
+
+```bash
+# from the repository root
+cd reanalysis/out
+python ../analysis.py      # writes results.json
+python ../analysis2.py     # reads and extends results.json; writes the CSVs below
+cd ../..
+python reanalysis/prefix_kt.py   # Amendment 6; writes reanalysis/out/prefix_kt.json
+python reanalysis/figs_pil.py    # Figures 1-3 (uses Times New Roman from C:\Windows\Fonts)
+```
+
+`analysis.py` and `analysis2.py` take about five minutes. Run on the files in this repository, they
+reproduce `reanalysis/out/results.json`, `answers_scored.csv`, `refusal_audit.csv`, and `span_check.csv`
+exactly, and `prefix_kt.py` reproduces `prefix_kt.json` exactly. The PayApp key-term columns of
+`span_check.csv` need the withheld context text; `analysis2.py` therefore keeps them from the released file.
+
+| Paper | Source |
+|---|---|
+| Table II (chunk counts) | `outputs/amendment6/chunk_counts.json` |
+| Table V, Table VI | `analysis.py` → `results.json["delta"]`, `["delta_model"]` |
+| Table VII | `prefix_kt.py` → `prefix_kt.json["table7"]` (Holm: `["table"]`, column `p_holm`) |
+| Table VIII | `outputs/main_run/<system>/retrieval_<system>_{minilm,bge}.json` |
+| Table IX, Fig. 2 | `reanalysis/labels/span_classification.csv`; counts in `results.json["span"]`, `["fig1"]`, `["rank_cmp"]` |
+| Table X | `results.json["agreement"]` |
+| Table XI | `results.json["keyterm"]`; prefixed columns from `prefix_kt.json["table"]`; key terms in `key_terms.csv` |
+| Table XII | `results.json["selective"]` |
+| Tables XIII, XIV, XVIII | `results.json["ragas_inter"]`, `["cp_critic"]`; RAGAS values in `outputs/main_run/*/ragas/` |
+| Tables XV, XVI, δ | `results.json["mats"]`, `["decomp"]`, `["delta"]` (one-parameter model in `analysis.py`, section 4) |
+| Fig. 3 | `results.json["fig2"]` |
+| Refusal audit (Section IV-D) | `reanalysis/labels/refusal_audit_labels.csv`; `results.json["refusal_counts"]` |
+| Judge leniency on generic answers (Section IV-D) | `results.json["payapp_van"]`, `["kt_validity"]` |
+
+### Exploratory labels (`reanalysis/labels/`)
+
+Both label sets were proposed with an LLM assistant and **were not independently verified** by the author or
+a second annotator; the paper treats the related findings as exploratory.
+
+* `span_classification.csv` — the 25 RAG refusals given with a gold file in context: rank of the first gold
+  context, whether the retrieved gold chunks contained the complete answer, part of it, or none of it, and
+  what they contained (Table IX).
+* `refusal_audit_labels.csv` — the 72 answers flagged by the refusal rule (Appendix C). 67 are outright
+  refusals; 5 decline and then add generic statements without codebase-specific facts. These 5 are the
+  flagged answers with a mean judge score above 1 (1.33–2.00); the label column records this split.
+
+## The analysis plan in brief (English summary of `PREREGISTRATION.md`)
+
+The plan was frozen in this version-controlled repository before the main run; it was not registered with a
+public, time-stamped registry.
+
+* **Pipeline (§3).** all-MiniLM-L6-v2 embeddings; child chunks 300/50 characters for search, parent chunks
+  800/100 returned as context; top-10 child chunks; a path header (`// file: <path>`) in every chunk; every
+  context labeled `[n] FILE: <path>`; no hybrid BM25; MAUI template folders `Platforms/` and `Properties/`
+  excluded.
+* **Embedding decision (§3).** bge-base-en-v1.5 was not adopted. The reasons recorded are: under the
+  frozen manual gold labels its gold-file recall on PayApp was lower (0.750 vs. 0.850 for MiniLM), it was
+  equal on Kubernetes and urllib3, and its only consistent gain was MRR; and, in an end-to-end development
+  comparison on five PayApp questions (generator Qwen2.5-Coder, two judges), the RAG–vanilla gain was
+  +0.30 with bge against +1.00 with MiniLM (`ROOT_CAUSE_REPORT.md` §12.5a). bge is reported only as a
+  retrieval-only ablation. The paper discusses this decision as a threat to internal validity (Section VII).
+* **Provenance checks (§4).** Model digests, corpus content hashes, and prompt hashes must match
+  `lock.json`, or the run stops.
+* **Primary metric (§6).** Rubric score 1–5 from each of the three judges; RAG − vanilla per question with
+  bootstrap confidence intervals over questions; pre-specified self-preference statistic
+  bias(G) = s(G, G) − mean over judges J of s(J, G).
+* **Secondary metrics (§8).** RAGAS faithfulness, answer relevancy, and context precision; ROUGE-L;
+  retrieval metrics against the frozen gold files (§7).
+* **Amendments.**
+  1. (2026-10-27) urllib3 corpus pinned to 2.8.0.
+  2. (2026-10-27) Operational: project-by-project execution and pinned package versions.
+  3. (2026-10-28) langchain-community 0.4.1 (import incompatibility); project order.
+  4. (2026-10-28) Technical fix for missing context-precision values, which were filled for urllib3;
+     post hoc leniency/interaction decomposition L(J), I(G), reported alongside the unchanged bias(G).
+  5. (2026-10-30) A credential file excluded from the PayApp corpus (86 files instead of 87), before any
+     PayApp result of the main run existed.
+  6. (2026-12-02, post hoc) Vanilla condition rerun with a codebase prefix, and chunk counts.
+
+## Development data and logs
+
+* `validation/combined_2026-10-26/` contains experiments run **during development, before the plan was
+  frozen**, on the same questions: retrieval comparisons of MiniLM and bge, a 45-answer judged sample, and
+  vanilla-prompt ablations (`van_ablate`, `van_sysfix`). They document how the pipeline decisions were
+  reached and are not used for any number in the paper.
+* `ROOT_CAUSE_REPORT.md` (Turkish) is the development log: the failure mechanisms that were found (loss of
+  provenance, template hubs, refusal-inflated baselines, and others) and the fixes, including the
+  end-to-end embedding comparison in §12.5a.
+* `rapor.md` and `rapor.html` are an early single-model report from development and are not used in the
+  paper.
+
+## Notes
+
+* The main run used temperature 0.1 without a fixed seed; each answer was generated once.
+* PayApp is a private application; it can be verified only through the content hash in `lock.json`.
+* `.env` files and the vector stores are excluded by `.gitignore`. No credentials are stored in this
+  repository.

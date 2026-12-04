@@ -1,0 +1,253 @@
+{
+ "n": 12,
+ "k": 10,
+ "Recall@10": 1.0,
+ "GoldPrec@10": 0.92,
+ "MRR": 0.958,
+ "AllGold@10": 0.958,
+ "missed": [],
+ "gold_questions_not_in_input": 0,
+ "per_question": [
+  {
+   "query": "Which six HTTP methods are included in Retry.DEFAULT_ALLOWED_METHODS by default?",
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 1.0,
+   "all_gold": 1.0
+  },
+  {
+   "query": "What is the value of Retry.DEFAULT_BACKOFF_MAX, and what does it constrain?",
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 1.0,
+   "all_gold": 1.0
+  },
+  {
+   "query": "What formula does Retry.get_backoff_time() use to compute the backoff delay, and how does backoff_jitter modify it?",
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 1.0,
+   "all_gold": 1.0
+  },
+  {
+   "query": "Under what condition does Retry.get_backoff_time() return 0 immediately, without evaluating the exponential formula?",
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 1.0,
+   "all_gold": 1.0
+  },
+  {
+   "query": "Which three HTTP status codes are included in Retry.RETRY_AFTER_STATUS_CODES by default?",
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 1.0,
+   "all_gold": 1.0
+  },
+  {
+   "query": "What is the value of Retry.DEFAULT_RETRY_AFTER_MAX, and what does it constrain?",
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 1.0,
+   "all_gold": 1.0
+  },
+  {
+   "query": "In Retry.parse_retry_after(), what happens if the computed Retry-After value in seconds is negative?",
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 1.0,
+   "all_gold": 1.0
+  },
+  {
+   "query": "In Retry.increment(), when the newly-created Retry object is exhausted (is_exhausted() returns True), which exception is raised, and what three arguments are passed to it?",
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 1.0,
+   "all_gold": 1.0
+  },
+  {
+   "query": "Which three headers are included in Retry.DEFAULT_REMOVE_HEADERS_ON_REDIRECT by default?",
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 1.0,
+   "all_gold": 1.0
+  },
+  {
+   "query": "According to Retry.is_retry(), under what two distinct conditions is a request (with a retryable method) considered retryable?",
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 1.0,
+   "all_gold": 1.0
+  },
+  {
+   "query": "In Retry.increment(), when the error is classified as a connection error (self._is_connection_error(error) is True) and self.connect has been explicitly set to False, what happens instead of decrementing a retry counter?",
+   "files": [
+    "src/urllib3/util/retry.py",
+    "src/urllib3/connectionpool.py",
+    "src/urllib3/__init__.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/connectionpool.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/connectionpool.py",
+    "src/urllib3/util/retry.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "gold": [
+    "src/urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 0.6,
+   "all_gold": 1.0
+  },
+  {
+   "query": "When HTTPConnectionPool.__init__ receives retries=None, what does it assign to self.retries, and what is the value of that default?",
+   "files": [
+    "src/urllib3/poolmanager.py",
+    "src/urllib3/connectionpool.py",
+    "src/urllib3/poolmanager.py",
+    "src/urllib3/__init__.py",
+    "src/urllib3/connectionpool.py",
+    "src/urllib3/contrib/emscripten/response.py",
+    "src/urllib3/poolmanager.py",
+    "src/urllib3/connectionpool.py",
+    "src/urllib3/connectionpool.py"
+   ],
+   "gold": [
+    "src/urllib3/connectionpool.py",
+    "src/urllib3/util/retry.py"
+   ],
+   "hit": true,
+   "rank": 2,
+   "gold_prec": 0.4444444444444444,
+   "all_gold": 0.5
+  }
+ ],
+ "queries_with_model_dependent_context": 0
+}

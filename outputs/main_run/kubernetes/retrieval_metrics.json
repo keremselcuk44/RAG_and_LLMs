@@ -1,0 +1,547 @@
+{
+ "n": 24,
+ "k": 10,
+ "Recall@10": 0.875,
+ "GoldPrec@10": 0.361,
+ "MRR": 0.678,
+ "AllGold@10": 0.815,
+ "missed": [
+  "What are the names of the two mandatory PriorityLevelConfiguration objects defin",
+  "What are the NominalConcurrencyShares and LendablePercent values in the Spec.Exe",
+  "How many priority levels are defined in SuggestedPriorityLevelConfigurations, an"
+ ],
+ "gold_questions_not_in_input": 0,
+ "per_question": [
+  {
+   "query": "What two changes does PrepareForCreate make to a FlowSchema object before it is persisted?",
+   "files": [
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "staging/src/k8s.io/api/flowcontrol/v1/types.go",
+    "pkg/registry/flowcontrol/ensurer/flowschema.go"
+   ],
+   "gold": [
+    "pkg/registry/flowcontrol/flowschema/strategy.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 0.4444444444444444,
+   "all_gold": 1.0
+  },
+  {
+   "query": "How does the name of the concurrency-share field in v1beta2 compare to its counterpart in v1beta3?",
+   "files": [
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types_swagger_doc_generated.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types_swagger_doc_generated.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types_swagger_doc_generated.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types_swagger_doc_generated.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types_swagger_doc_generated.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ],
+   "hit": true,
+   "rank": 3,
+   "gold_prec": 0.4,
+   "all_gold": 1.0
+  },
+  {
+   "query": "Which annotation key allows a v1beta3 PriorityLevelConfiguration to explicitly preserve a zero concurrency-share value?",
+   "files": [
+    "pkg/apis/flowcontrol/v1beta3/defaults.go",
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/strategy.go",
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/strategy.go",
+    "pkg/apis/flowcontrol/internalbootstrap/default-internal.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ],
+   "hit": true,
+   "rank": 5,
+   "gold_prec": 0.25,
+   "all_gold": 1.0
+  },
+  {
+   "query": "How does the v1 (GA) API represent the zero-vs-unspecified distinction differently from v1beta3?",
+   "files": [
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/api/flowcontrol/v1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 0.5,
+   "all_gold": 0.5
+  },
+  {
+   "query": "What does the NamespaceScoped method return for PriorityLevelConfiguration, and is the accompanying code comment accurate?",
+   "files": [
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/strategy.go",
+    "pkg/apis/flowcontrol/types.go",
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/strategy.go",
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/strategy.go",
+    "pkg/apis/flowcontrol/types.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ],
+   "gold": [
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/strategy.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 0.3,
+   "all_gold": 1.0
+  },
+  {
+   "query": "What field does flowSchemaStrategy.GetResetFields protect from direct client modification for the main FlowSchema resource?",
+   "files": [
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/registry/flowcontrol/flowschema/storage/storage.go",
+    "pkg/apis/flowcontrol/types.go",
+    "pkg/registry/flowcontrol/flowschema/storage/storage.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/registry/flowcontrol/rest/storage_flowcontrol.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/registry/flowcontrol/flowschema/doc.go"
+   ],
+   "gold": [
+    "pkg/registry/flowcontrol/flowschema/strategy.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 0.4444444444444444,
+   "all_gold": 1.0
+  },
+  {
+   "query": "What are the names of the four built-in system preset priority-class / flow-schema name constants?",
+   "files": [
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/strategy.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ],
+   "gold": [
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ],
+   "hit": true,
+   "rank": 2,
+   "gold_prec": 0.8888888888888888,
+   "all_gold": 0.8
+  },
+  {
+   "query": "What does the v1beta3-preserve-zero-concurrency-shares annotation do operationally?",
+   "files": [
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "pkg/registry/flowcontrol/ensurer/strategy.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go",
+    "pkg/registry/flowcontrol/ensurer/strategy.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 0.4444444444444444,
+   "all_gold": 1.0
+  },
+  {
+   "query": "What are the names of the two mandatory PriorityLevelConfiguration objects defined in MandatoryPriorityLevelConfigurations?",
+   "files": [
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/strategy.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "pkg/apis/flowcontrol/internalbootstrap/default-internal.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/apis/flowcontrol/bootstrap/default.go"
+   ],
+   "hit": false,
+   "rank": null,
+   "gold_prec": 0.0,
+   "all_gold": 0.0
+  },
+  {
+   "query": "What are the NominalConcurrencyShares and LendablePercent values in the Spec.Exempt field of the mandatory 'exempt' PriorityLevelConfiguration?",
+   "files": [
+    "pkg/registry/flowcontrol/ensurer/prioritylevelconfiguration.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types_swagger_doc_generated.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/apis/flowcontrol/bootstrap/default.go"
+   ],
+   "hit": false,
+   "rank": null,
+   "gold_prec": 0.0,
+   "all_gold": 0.0
+  },
+  {
+   "query": "What is the matchingPrecedence value of MandatoryFlowSchemaCatchAll, and which distinguisher method type does it use?",
+   "files": [
+    "pkg/apis/flowcontrol/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "staging/src/k8s.io/api/flowcontrol/v1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/apiserver/pkg/apis/flowcontrol/bootstrap/default.go",
+    "pkg/apis/flowcontrol/v1beta2/defaults.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/apis/flowcontrol/bootstrap/default.go"
+   ],
+   "hit": true,
+   "rank": 6,
+   "gold_prec": 0.125,
+   "all_gold": 1.0
+  },
+  {
+   "query": "How many priority levels are defined in SuggestedPriorityLevelConfigurations, and what are their names?",
+   "files": [
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/strategy.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/apis/flowcontrol/bootstrap/default.go"
+   ],
+   "hit": false,
+   "rank": null,
+   "gold_prec": 0.0,
+   "all_gold": 0.0
+  },
+  {
+   "query": "What is the value of the FlowSchemaDefaultMatchingPrecedence constant, and when does SetDefaults_FlowSchemaSpec apply it?",
+   "files": [
+    "pkg/apis/flowcontrol/v1beta1/defaults.go",
+    "pkg/apis/flowcontrol/v1/defaults.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go",
+    "pkg/apis/flowcontrol/v1beta2/defaults.go",
+    "staging/src/k8s.io/api/flowcontrol/v1/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "pkg/apis/flowcontrol/v1beta1/defaults.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go"
+   ],
+   "gold": [
+    "pkg/apis/flowcontrol/v1/defaults.go",
+    "pkg/apis/flowcontrol/v1beta1/defaults.go",
+    "pkg/apis/flowcontrol/v1beta2/defaults.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 0.5,
+   "all_gold": 1.0
+  },
+  {
+   "query": "What are the default HandSize, Queues, and QueueLengthLimit values for a QueuingConfiguration?",
+   "files": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/fairqueuing/queueset/queueset.go",
+    "staging/src/k8s.io/apiserver/pkg/apis/flowcontrol/bootstrap/default.go",
+    "pkg/apis/flowcontrol/v1/defaults.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/fairqueuing/interface.go",
+    "pkg/apis/flowcontrol/v1beta1/defaults.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/fairqueuing/interface.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/fairqueuing/interface.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/fairqueuing/queueset/queueset.go"
+   ],
+   "gold": [
+    "pkg/apis/flowcontrol/v1/defaults.go",
+    "pkg/apis/flowcontrol/v1beta1/defaults.go",
+    "pkg/apis/flowcontrol/v1beta2/defaults.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go"
+   ],
+   "hit": true,
+   "rank": 3,
+   "gold_prec": 0.3,
+   "all_gold": 0.75
+  },
+  {
+   "query": "If NominalConcurrencyShares is left unspecified (nil) on a LimitedPriorityLevelConfiguration, what default value is assigned?",
+   "files": [
+    "pkg/apis/flowcontrol/v1beta3/defaults.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "pkg/apis/flowcontrol/v1beta1/conversion.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "pkg/apis/flowcontrol/v1beta2/conversion.go"
+   ],
+   "gold": [
+    "pkg/apis/flowcontrol/v1/defaults.go",
+    "pkg/apis/flowcontrol/v1beta3/defaults.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 0.2,
+   "all_gold": 0.5
+  },
+  {
+   "query": "What field name does getVersionedFieldNameForConcurrencyShares return for v1beta1 and v1beta2 requests, versus other versions?",
+   "files": [
+    "pkg/apis/flowcontrol/v1beta2/conversion.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/v1beta2/conversion.go",
+    "pkg/apis/flowcontrol/v1beta1/conversion.go",
+    "pkg/apis/flowcontrol/v1beta1/conversion.go",
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/storage/storage.go",
+    "pkg/registry/flowcontrol/flowschema/storage/storage.go",
+    "pkg/apis/flowcontrol/v1beta2/conversion.go",
+    "pkg/apis/flowcontrol/v1beta3/conversion.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types_swagger_doc_generated.go"
+   ],
+   "gold": [
+    "pkg/apis/flowcontrol/validation/validation.go"
+   ],
+   "hit": true,
+   "rank": 2,
+   "gold_prec": 0.1,
+   "all_gold": 1.0
+  },
+  {
+   "query": "According to ValidatePriorityLevelConfigurationSpec, under what condition must the type field be 'Exempt'?",
+   "files": [
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/types.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go"
+   ],
+   "gold": [
+    "pkg/apis/flowcontrol/validation/validation.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 0.8888888888888888,
+   "all_gold": 1.0
+  },
+  {
+   "query": "Which three fields does ValidatePriorityLevelQueuingConfiguration require to have a positive value?",
+   "files": [
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "pkg/apis/flowcontrol/validation/validation.go"
+   ],
+   "gold": [
+    "pkg/apis/flowcontrol/validation/validation.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 1.0,
+   "all_gold": 1.0
+  },
+  {
+   "query": "Which three methods does the MaxSeatsTracker interface define?",
+   "files": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/apf_filter.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/apf_controller.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/apf_controller.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/max_seats.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/width.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/max_seats.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/max_seats.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/dropped_requests_tracker.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/max_seats.go"
+   ],
+   "hit": true,
+   "rank": 4,
+   "gold_prec": 0.3333333333333333,
+   "all_gold": 1.0
+  },
+  {
+   "query": "What underlying Go type is SeatSeconds based on, and what is the value of the ssScale constant?",
+   "files": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/seat_seconds.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/seat_seconds.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/seat_seconds.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/seat_seconds.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/seat_seconds.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 0.4,
+   "all_gold": 1.0
+  },
+  {
+   "query": "Which three fields does the WorkEstimate struct contain?",
+   "files": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/width.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1/types.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/width.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 0.1,
+   "all_gold": 1.0
+  },
+  {
+   "query": "Does WorkEstimate.MaxSeats() return InitialSeats or FinalSeats?",
+   "files": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/width.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/fairqueuing/queueset/queueset.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/width.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/mutating_work_estimator.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/list_work_estimator.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/width.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/list_work_estimator.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/list_work_estimator.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/list_work_estimator.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/mutating_work_estimator.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/request/width.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 0.3,
+   "all_gold": 1.0
+  },
+  {
+   "query": "How does the matchesSubject function match a subject whose Kind is 'User', based on username?",
+   "files": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/rule.go",
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/rule.go",
+    "staging/src/k8s.io/api/flowcontrol/v1/types_swagger_doc_generated.go",
+    "pkg/apis/flowcontrol/validation/validation.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types_swagger_doc_generated.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types_swagger_doc_generated.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta1/types_swagger_doc_generated.go",
+    "pkg/apis/flowcontrol/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta3/types.go",
+    "staging/src/k8s.io/api/flowcontrol/v1beta2/types.go"
+   ],
+   "gold": [
+    "staging/src/k8s.io/apiserver/pkg/util/flowcontrol/rule.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 0.2,
+   "all_gold": 1.0
+  },
+  {
+   "query": "How do flowSchemaStrategy.GetResetFields and flowSchemaStatusStrategy.GetResetFields differ in the fields they protect?",
+   "files": [
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/registry/flowcontrol/flowschema/storage/storage.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/apis/flowcontrol/types.go",
+    "pkg/registry/flowcontrol/flowschema/strategy.go",
+    "pkg/registry/flowcontrol/prioritylevelconfiguration/storage/storage.go",
+    "pkg/apis/flowcontrol/types.go"
+   ],
+   "gold": [
+    "pkg/registry/flowcontrol/flowschema/strategy.go"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 0.5555555555555556,
+   "all_gold": 1.0
+  }
+ ],
+ "queries_with_model_dependent_context": 0
+}

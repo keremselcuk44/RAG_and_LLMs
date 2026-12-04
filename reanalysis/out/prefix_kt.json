@@ -1,0 +1,486 @@
+{
+ "table": [
+  {
+   "system": "Kubernetes",
+   "model": "DeepSeek-Coder",
+   "nq_kt": 21,
+   "kt_rag": 0.341,
+   "kt_van": 0.0,
+   "kt_pre": 0.099,
+   "kt_pre_eff": 0.099,
+   "kt_pre_eff_ci": [
+    0.02,
+    0.18
+   ],
+   "kt_rag_pre": 0.242,
+   "kt_rag_pre_ci": [
+    0.05,
+    0.44
+   ],
+   "judge_rag_pre": 0.403,
+   "p_perm": 0.31894,
+   "p_holm": 0.95682
+  },
+  {
+   "system": "Kubernetes",
+   "model": "Llama 3",
+   "nq_kt": 21,
+   "kt_rag": 0.508,
+   "kt_van": 0.0,
+   "kt_pre": 0.028,
+   "kt_pre_eff": 0.028,
+   "kt_pre_eff_ci": [
+    0.0,
+    0.07
+   ],
+   "kt_rag_pre": 0.48,
+   "kt_rag_pre_ci": [
+    0.29,
+    0.67
+   ],
+   "judge_rag_pre": 1.222,
+   "p_perm": 0.002635,
+   "p_holm": 0.023715
+  },
+  {
+   "system": "Kubernetes",
+   "model": "Qwen2.5-Coder",
+   "nq_kt": 21,
+   "kt_rag": 0.44,
+   "kt_van": 0.063,
+   "kt_pre": 0.123,
+   "kt_pre_eff": 0.06,
+   "kt_pre_eff_ci": [
+    -0.02,
+    0.15
+   ],
+   "kt_rag_pre": 0.317,
+   "kt_rag_pre_ci": [
+    0.07,
+    0.54
+   ],
+   "judge_rag_pre": 1.056,
+   "p_perm": 0.008045,
+   "p_holm": 0.04827
+  },
+  {
+   "system": "Kubernetes",
+   "model": "All models",
+   "nq_kt": 21,
+   "kt_rag": 0.43,
+   "kt_van": 0.021,
+   "kt_pre": 0.083,
+   "kt_pre_eff": 0.062,
+   "kt_pre_eff_ci": [
+    0.01,
+    0.12
+   ],
+   "kt_rag_pre": 0.347,
+   "kt_rag_pre_ci": [
+    0.16,
+    0.53
+   ],
+   "judge_rag_pre": 0.894,
+   "p_perm": NaN,
+   "p_holm": NaN
+  },
+  {
+   "system": "urllib3",
+   "model": "DeepSeek-Coder",
+   "nq_kt": 12,
+   "kt_rag": 0.705,
+   "kt_van": 0.146,
+   "kt_pre": 0.295,
+   "kt_pre_eff": 0.149,
+   "kt_pre_eff_ci": [
+    0.02,
+    0.33
+   ],
+   "kt_rag_pre": 0.41,
+   "kt_rag_pre_ci": [
+    0.06,
+    0.71
+   ],
+   "judge_rag_pre": 1.333,
+   "p_perm": 0.015625,
+   "p_holm": 0.078125
+  },
+  {
+   "system": "urllib3",
+   "model": "Llama 3",
+   "nq_kt": 12,
+   "kt_rag": 0.743,
+   "kt_van": 0.326,
+   "kt_pre": 0.264,
+   "kt_pre_eff": -0.062,
+   "kt_pre_eff_ci": [
+    -0.25,
+    0.06
+   ],
+   "kt_rag_pre": 0.479,
+   "kt_rag_pre_ci": [
+    0.28,
+    0.69
+   ],
+   "judge_rag_pre": 1.528,
+   "p_perm": 0.005859375,
+   "p_holm": 0.046875
+  },
+  {
+   "system": "urllib3",
+   "model": "Qwen2.5-Coder",
+   "nq_kt": 12,
+   "kt_rag": 0.604,
+   "kt_van": 0.198,
+   "kt_pre": 0.191,
+   "kt_pre_eff": -0.007,
+   "kt_pre_eff_ci": [
+    -0.11,
+    0.09
+   ],
+   "kt_rag_pre": 0.413,
+   "kt_rag_pre_ci": [
+    0.2,
+    0.62
+   ],
+   "judge_rag_pre": 1.389,
+   "p_perm": 0.005859375,
+   "p_holm": 0.046875
+  },
+  {
+   "system": "urllib3",
+   "model": "All models",
+   "nq_kt": 12,
+   "kt_rag": 0.684,
+   "kt_van": 0.223,
+   "kt_pre": 0.25,
+   "kt_pre_eff": 0.027,
+   "kt_pre_eff_ci": [
+    -0.06,
+    0.11
+   ],
+   "kt_rag_pre": 0.434,
+   "kt_rag_pre_ci": [
+    0.23,
+    0.64
+   ],
+   "judge_rag_pre": 1.417,
+   "p_perm": NaN,
+   "p_holm": NaN
+  },
+  {
+   "system": "PayApp",
+   "model": "DeepSeek-Coder",
+   "nq_kt": 20,
+   "kt_rag": 0.237,
+   "kt_van": 0.017,
+   "kt_pre": 0.045,
+   "kt_pre_eff": 0.028,
+   "kt_pre_eff_ci": [
+    0.0,
+    0.07
+   ],
+   "kt_rag_pre": 0.192,
+   "kt_rag_pre_ci": [
+    0.07,
+    0.33
+   ],
+   "judge_rag_pre": 0.583,
+   "p_perm": 0.1517181396484375,
+   "p_holm": 0.60687255859375
+  },
+  {
+   "system": "PayApp",
+   "model": "Llama 3",
+   "nq_kt": 20,
+   "kt_rag": 0.261,
+   "kt_van": 0.029,
+   "kt_pre": 0.039,
+   "kt_pre_eff": 0.01,
+   "kt_pre_eff_ci": [
+    -0.03,
+    0.05
+   ],
+   "kt_rag_pre": 0.223,
+   "kt_rag_pre_ci": [
+    0.15,
+    0.3
+   ],
+   "judge_rag_pre": 0.167,
+   "p_perm": 0.6272048950195312,
+   "p_holm": 1.0
+  },
+  {
+   "system": "PayApp",
+   "model": "Qwen2.5-Coder",
+   "nq_kt": 20,
+   "kt_rag": 0.204,
+   "kt_van": 0.006,
+   "kt_pre": 0.051,
+   "kt_pre_eff": 0.044,
+   "kt_pre_eff_ci": [
+    0.01,
+    0.09
+   ],
+   "kt_rag_pre": 0.154,
+   "kt_rag_pre_ci": [
+    0.09,
+    0.23
+   ],
+   "judge_rag_pre": 0.25,
+   "p_perm": 0.509185791015625,
+   "p_holm": 1.0
+  },
+  {
+   "system": "PayApp",
+   "model": "All models",
+   "nq_kt": 20,
+   "kt_rag": 0.234,
+   "kt_van": 0.018,
+   "kt_pre": 0.045,
+   "kt_pre_eff": 0.027,
+   "kt_pre_eff_ci": [
+    0.01,
+    0.06
+   ],
+   "kt_rag_pre": 0.189,
+   "kt_rag_pre_ci": [
+    0.12,
+    0.26
+   ],
+   "judge_rag_pre": 0.333,
+   "p_perm": NaN,
+   "p_holm": NaN
+  }
+ ],
+ "table7": [
+  {
+   "system": "Kubernetes",
+   "model": "DeepSeek-Coder",
+   "rag": 2.65,
+   "vanilla": 1.33,
+   "prefix": 2.25,
+   "refusal_van": 83,
+   "refusal_pre": 12,
+   "prefix_effect": 0.92,
+   "prefix_effect_ci": [
+    0.49,
+    1.38
+   ],
+   "rag_minus_prefix": 0.4,
+   "rag_minus_prefix_ci": [
+    -0.32,
+    1.15
+   ]
+  },
+  {
+   "system": "Kubernetes",
+   "model": "Llama 3",
+   "rag": 3.44,
+   "vanilla": 2.06,
+   "prefix": 2.22,
+   "refusal_van": 0,
+   "refusal_pre": 0,
+   "prefix_effect": 0.17,
+   "prefix_effect_ci": [
+    -0.1,
+    0.4
+   ],
+   "rag_minus_prefix": 1.22,
+   "rag_minus_prefix_ci": [
+    0.57,
+    1.88
+   ]
+  },
+  {
+   "system": "Kubernetes",
+   "model": "Qwen2.5-Coder",
+   "rag": 3.47,
+   "vanilla": 2.19,
+   "prefix": 2.42,
+   "refusal_van": 0,
+   "refusal_pre": 0,
+   "prefix_effect": 0.22,
+   "prefix_effect_ci": [
+    -0.19,
+    0.57
+   ],
+   "rag_minus_prefix": 1.06,
+   "rag_minus_prefix_ci": [
+    0.37,
+    1.74
+   ]
+  },
+  {
+   "system": "Kubernetes",
+   "model": "All models",
+   "rag": 3.19,
+   "vanilla": 1.86,
+   "prefix": 2.3,
+   "refusal_van": 28,
+   "refusal_pre": 4,
+   "prefix_effect": 0.44,
+   "prefix_effect_ci": [
+    0.22,
+    0.66
+   ],
+   "rag_minus_prefix": 0.89,
+   "rag_minus_prefix_ci": [
+    0.3,
+    1.5
+   ]
+  },
+  {
+   "system": "urllib3",
+   "model": "DeepSeek-Coder",
+   "rag": 4.31,
+   "vanilla": 1.97,
+   "prefix": 2.97,
+   "refusal_van": 33,
+   "refusal_pre": 0,
+   "prefix_effect": 1.0,
+   "prefix_effect_ci": [
+    0.39,
+    1.67
+   ],
+   "rag_minus_prefix": 1.33,
+   "rag_minus_prefix_ci": [
+    0.5,
+    2.14
+   ]
+  },
+  {
+   "system": "urllib3",
+   "model": "Llama 3",
+   "rag": 4.33,
+   "vanilla": 2.47,
+   "prefix": 2.81,
+   "refusal_van": 0,
+   "refusal_pre": 0,
+   "prefix_effect": 0.33,
+   "prefix_effect_ci": [
+    0.03,
+    0.67
+   ],
+   "rag_minus_prefix": 1.53,
+   "rag_minus_prefix_ci": [
+    0.78,
+    2.22
+   ]
+  },
+  {
+   "system": "urllib3",
+   "model": "Qwen2.5-Coder",
+   "rag": 4.11,
+   "vanilla": 2.86,
+   "prefix": 2.72,
+   "refusal_van": 0,
+   "refusal_pre": 0,
+   "prefix_effect": -0.14,
+   "prefix_effect_ci": [
+    -0.89,
+    0.5
+   ],
+   "rag_minus_prefix": 1.39,
+   "rag_minus_prefix_ci": [
+    0.67,
+    2.14
+   ]
+  },
+  {
+   "system": "urllib3",
+   "model": "All models",
+   "rag": 4.25,
+   "vanilla": 2.44,
+   "prefix": 2.83,
+   "refusal_van": 11,
+   "refusal_pre": 0,
+   "prefix_effect": 0.4,
+   "prefix_effect_ci": [
+    0.09,
+    0.69
+   ],
+   "rag_minus_prefix": 1.42,
+   "rag_minus_prefix_ci": [
+    0.83,
+    2.0
+   ]
+  },
+  {
+   "system": "PayApp",
+   "model": "DeepSeek-Coder",
+   "rag": 3.03,
+   "vanilla": 1.82,
+   "prefix": 2.45,
+   "refusal_van": 60,
+   "refusal_pre": 20,
+   "prefix_effect": 0.63,
+   "prefix_effect_ci": [
+    0.37,
+    0.92
+   ],
+   "rag_minus_prefix": 0.58,
+   "rag_minus_prefix_ci": [
+    -0.17,
+    1.28
+   ]
+  },
+  {
+   "system": "PayApp",
+   "model": "Llama 3",
+   "rag": 3.13,
+   "vanilla": 2.67,
+   "prefix": 2.97,
+   "refusal_van": 0,
+   "refusal_pre": 0,
+   "prefix_effect": 0.3,
+   "prefix_effect_ci": [
+    0.05,
+    0.57
+   ],
+   "rag_minus_prefix": 0.17,
+   "rag_minus_prefix_ci": [
+    -0.42,
+    0.73
+   ]
+  },
+  {
+   "system": "PayApp",
+   "model": "Qwen2.5-Coder",
+   "rag": 3.28,
+   "vanilla": 2.67,
+   "prefix": 3.03,
+   "refusal_van": 0,
+   "refusal_pre": 0,
+   "prefix_effect": 0.37,
+   "prefix_effect_ci": [
+    0.0,
+    0.7
+   ],
+   "rag_minus_prefix": 0.25,
+   "rag_minus_prefix_ci": [
+    -0.43,
+    0.9
+   ]
+  },
+  {
+   "system": "PayApp",
+   "model": "All models",
+   "rag": 3.15,
+   "vanilla": 2.38,
+   "prefix": 2.82,
+   "refusal_van": 20,
+   "refusal_pre": 7,
+   "prefix_effect": 0.43,
+   "prefix_effect_ci": [
+    0.24,
+    0.64
+   ],
+   "rag_minus_prefix": 0.33,
+   "rag_minus_prefix_ci": [
+    -0.26,
+    0.88
+   ]
+  }
+ ]
+}

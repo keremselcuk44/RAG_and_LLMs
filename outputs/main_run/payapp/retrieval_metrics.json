@@ -1,0 +1,443 @@
+{
+ "n": 20,
+ "k": 10,
+ "Recall@10": 0.85,
+ "GoldPrec@10": 0.37,
+ "MRR": 0.563,
+ "AllGold@10": 0.683,
+ "missed": [
+  "In the PayApp project, according to the MVVM architecture, in which folder is th",
+  "How does PayApp keep the active group's data synchronized in real time when anot",
+  "Which specific color codes define the primary brand identity and UI theme of the"
+ ],
+ "gold_questions_not_in_input": 0,
+ "per_question": [
+  {
+   "query": "In the PayApp project, according to the MVVM architecture, in which folder is the business logic and state management handled, and how does it interact with the UI layer?",
+   "files": [
+    "ViewModels/EditExpenseViewModel.cs",
+    "ViewModels/AllExpensesViewModel.cs",
+    "Views/PendingApprovalsPage.xaml.cs",
+    "Views/FaqPage.xaml",
+    "ViewModels/RegisterViewModel.cs",
+    "Views/AllExpensesPage.xaml",
+    "Views/AllExpensesPage.xaml.cs",
+    "ViewModels/HomePageViewModel.cs",
+    "App.xaml",
+    "Views/SettingsPage.xaml.cs"
+   ],
+   "gold": [
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "Views/WalletPage.xaml.cs"
+   ],
+   "hit": false,
+   "rank": null,
+   "gold_prec": 0.0,
+   "all_gold": 0.0
+  },
+  {
+   "query": "Through which service is the active user and active group information managed globally, and how is that service registered for dependency injection?",
+   "files": [
+    "Services/SessionContext.cs",
+    "MauiProgram.cs",
+    "Services/SessionContext.cs",
+    "ViewModels/HomePageViewModel.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "Services/SessionContext.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "ViewModels/CreateGroupViewModel.cs",
+    "ViewModels/AddExpenseViewModel.cs"
+   ],
+   "gold": [
+    "Services/SessionContext.cs",
+    "MauiProgram.cs"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 0.4444444444444444,
+   "all_gold": 1.0
+  },
+  {
+   "query": "To prevent one-sided approval of debt payment processes and ensure reconciliation on the Wallet page, what new data model was created, and what list was added to the Group.cs model?",
+   "files": [
+    "Models/Debt.cs",
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/WalletViewModel.cs",
+    "Models/Group.cs",
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/WalletViewModel.cs",
+    "Models/Debt.cs"
+   ],
+   "gold": [
+    "Models/PaymentRequest.cs",
+    "Models/Group.cs"
+   ],
+   "hit": true,
+   "rank": 5,
+   "gold_prec": 0.125,
+   "all_gold": 0.5
+  },
+  {
+   "query": "What specific structure was used in FirebaseService.cs to overcome the SSL/TLS certificate validation problem when connecting to Firebase on older Android devices?",
+   "files": [
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs"
+   ],
+   "gold": [
+    "Services/FirebaseService.cs"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 1.0,
+   "all_gold": 1.0
+  },
+  {
+   "query": "What is the file name and folder location of the custom component that replaces the default AppShell bottom navigation bar with a floating green 'Pay Et' button in the center?",
+   "files": [
+    "Controls/AppOverlayHost.xaml.cs",
+    "Views/SettingsPage.xaml",
+    "AppShell.xaml",
+    "MainPage.xaml.cs",
+    "Views/WalletPage.xaml",
+    "AppShell.xaml.cs",
+    "Views/PendingApprovalsPage.xaml",
+    "AppShell.xaml.cs",
+    "AppShell.xaml.cs"
+   ],
+   "gold": [
+    "Controls/CustomTabBar.xaml",
+    "Controls/CustomTabBar.xaml.cs",
+    "AppShell.xaml"
+   ],
+   "hit": true,
+   "rank": 3,
+   "gold_prec": 0.1111111111111111,
+   "all_gold": 0.3333333333333333
+  },
+  {
+   "query": "In which model property is the Firebase Cloud Messaging (FCM) device token stored, and which method writes it to the database?",
+   "files": [
+    "Services/FirebaseService.cs",
+    "Services/NotificationService.cs",
+    "Services/NotificationService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/NotificationService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/NotificationService.cs"
+   ],
+   "gold": [
+    "Models/User.cs",
+    "Services/FirebaseService.cs"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 0.6,
+   "all_gold": 0.5
+  },
+  {
+   "query": "To preserve performance on the Wallet page instead of keeping all expenses, what is the name of the ObservableCollection that holds only the most recent transactions, and how many items does it keep?",
+   "files": [
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/AllExpensesViewModel.cs",
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/AllExpensesViewModel.cs",
+    "Views/WalletPage.xaml",
+    "ViewModels/WalletViewModel.cs"
+   ],
+   "gold": [
+    "ViewModels/WalletViewModel.cs"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 0.625,
+   "all_gold": 1.0
+  },
+  {
+   "query": "How does PayApp keep the active group's data synchronized in real time when another member changes it?",
+   "files": [
+    "ViewModels/GroupSelectionViewModel.cs",
+    "Views/GroupSelectionPage.xaml.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "ViewModels/CreateGroupViewModel.cs",
+    "ViewModels/EditGroupViewModel.cs",
+    "Models/Group.cs",
+    "ViewModels/WalletViewModel.cs",
+    "ViewModels/JoinGroupViewModel.cs"
+   ],
+   "gold": [
+    "Services/FirebaseService.cs",
+    "Services/SessionContext.cs"
+   ],
+   "hit": false,
+   "rank": null,
+   "gold_prec": 0.0,
+   "all_gold": 0.0
+  },
+  {
+   "query": "Which specific color codes define the primary brand identity and UI theme of the PayApp application, and in which file are they declared?",
+   "files": [
+    "App.xaml",
+    "Controls/AppOverlayHost.xaml.cs",
+    "MainPage.xaml.cs",
+    "Views/SettingsPage.xaml",
+    "Services/AdGateExtensions.cs",
+    "Services/AppNotifier.cs",
+    "Views/PendingApprovalsPage.xaml",
+    "Services/AppNotifier.cs",
+    "Controls/AppOverlayHost.xaml.cs"
+   ],
+   "gold": [
+    "Resources/Styles/Colors.xaml"
+   ],
+   "hit": false,
+   "rank": null,
+   "gold_prec": 0.0,
+   "all_gold": 0.0
+  },
+  {
+   "query": "What is the Android package identifier of PayApp, and where does it appear in the source code?",
+   "files": [
+    "App.xaml",
+    "MainPage.xaml.cs",
+    "Controls/AppOverlayHost.xaml.cs",
+    "AppShell.xaml",
+    "AppShell.xaml.cs",
+    "Services/AdGateExtensions.cs",
+    "Services/NotificationService.cs",
+    "Services/NotificationService.cs",
+    "MainPage.xaml",
+    "Services/AppNotifier.cs"
+   ],
+   "gold": [
+    "AppShell.xaml.cs"
+   ],
+   "hit": true,
+   "rank": 5,
+   "gold_prec": 0.1,
+   "all_gold": 1.0
+  },
+  {
+   "query": "How does PayApp automatically approve an expense that has been pending for too long, and why does it not use the device clock for this countdown?",
+   "files": [
+    "Views/PendingApprovalsPage.xaml.cs",
+    "ViewModels/PendingApprovalsViewModel.cs",
+    "AppShell.xaml.cs",
+    "Services/FirebaseService.cs",
+    "ViewModels/WalletViewModel.cs",
+    "Views/PendingApprovalsPage.xaml",
+    "ViewModels/PendingApprovalsViewModel.cs",
+    "Controls/AppOverlayHost.xaml.cs",
+    "Services/NotificationService.cs",
+    "ViewModels/EditExpenseViewModel.cs"
+   ],
+   "gold": [
+    "Services/FirebaseService.cs"
+   ],
+   "hit": true,
+   "rank": 4,
+   "gold_prec": 0.1,
+   "all_gold": 1.0
+  },
+  {
+   "query": "What is the default expense-adding quota of a new user, and how can the user earn more quota when it runs out?",
+   "files": [
+    "ViewModels/AddExpenseViewModel.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "Services/ExpenseManager.cs",
+    "Services/ExpenseVisibility.cs",
+    "Services/ExpenseVisibility.cs",
+    "Services/ExpenseVisibility.cs",
+    "Services/ExpenseManager.cs",
+    "Services/ExpenseVisibility.cs"
+   ],
+   "gold": [
+    "Models/User.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "Services/AdConfig.cs"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 0.3333333333333333,
+   "all_gold": 0.3333333333333333
+  },
+  {
+   "query": "Why was Services/AdService.cs introduced as a singleton instead of subscribing to the AdMob reward event inside each ViewModel?",
+   "files": [
+    "ViewModels/AddExpenseViewModel.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "ViewModels/SettingsViewModel.cs",
+    "ViewModels/SettingsViewModel.cs",
+    "ViewModels/CreateGroupViewModel.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "Services/AdService.cs",
+    "Services/AdService.cs",
+    "ViewModels/AddExpenseViewModel.cs"
+   ],
+   "gold": [
+    "Services/AdService.cs",
+    "MauiProgram.cs"
+   ],
+   "hit": true,
+   "rank": 7,
+   "gold_prec": 0.2222222222222222,
+   "all_gold": 0.5
+  },
+  {
+   "query": "What problem does Models/JoinedGroupIdsConverter.cs solve, and how does it decide where the real group ID is stored?",
+   "files": [
+    "Models/JoinedGroupIdsConverter.cs",
+    "Models/JoinedGroupIdsConverter.cs",
+    "Models/JoinedGroupIdsConverter.cs",
+    "Models/JoinedGroupIdsConverter.cs",
+    "Models/JoinedGroupIdsConverter.cs",
+    "Models/JoinedGroupIdsConverter.cs"
+   ],
+   "gold": [
+    "Models/JoinedGroupIdsConverter.cs"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 1.0,
+   "all_gold": 1.0
+  },
+  {
+   "query": "How does PayApp prevent Firebase requests from failing with HTTP 401 after the app has been open for more than an hour?",
+   "files": [
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs",
+    "Services/FirebaseService.cs"
+   ],
+   "gold": [
+    "Services/FirebaseService.cs"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 1.0,
+   "all_gold": 1.0
+  },
+  {
+   "query": "How does Services/ExpenseManager.cs store debts between members, and what happens when two members owe each other?",
+   "files": [
+    "Models/Debt.cs",
+    "Services/ExpenseManager.cs",
+    "Services/ExpenseVisibility.cs",
+    "Services/ExpenseVisibility.cs",
+    "Services/ExpenseManager.cs",
+    "Services/ExpenseManager.cs",
+    "Services/ExpenseManager.cs",
+    "ViewModels/WalletViewModel.cs",
+    "Services/ExpenseManager.cs"
+   ],
+   "gold": [
+    "Services/ExpenseManager.cs"
+   ],
+   "hit": true,
+   "rank": 2,
+   "gold_prec": 0.5555555555555556,
+   "all_gold": 1.0
+  },
+  {
+   "query": "Which class validates form input against SQL injection and XSS attempts in PayApp, and what rules does it apply?",
+   "files": [
+    "Services/InputValidator.cs",
+    "Services/InputValidator.cs",
+    "ViewModels/EditExpenseViewModel.cs",
+    "MainPage.xaml.cs",
+    "Controls/AppOverlayHost.xaml.cs",
+    "Services/AdGateExtensions.cs",
+    "Models/Group.cs"
+   ],
+   "gold": [
+    "Services/InputValidator.cs"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 0.2857142857142857,
+   "all_gold": 1.0
+  },
+  {
+   "query": "Why was the Models/MyGroupsResult.cs type introduced instead of returning a plain list of groups?",
+   "files": [
+    "Models/MyGroupsResult.cs",
+    "Models/Group.cs",
+    "Models/Group.cs",
+    "Models/JoinedGroupIdsConverter.cs",
+    "Models/JoinedGroupIdsConverter.cs",
+    "ViewModels/CreateGroupViewModel.cs",
+    "Models/User.cs"
+   ],
+   "gold": [
+    "Models/MyGroupsResult.cs"
+   ],
+   "hit": true,
+   "rank": 1,
+   "gold_prec": 0.14285714285714285,
+   "all_gold": 1.0
+  },
+  {
+   "query": "How is the force-update check implemented in PayApp, and which database node holds the minimum required version?",
+   "files": [
+    "ViewModels/EditExpenseViewModel.cs",
+    "Services/InputValidator.cs",
+    "App.xaml",
+    "Views/UpdateProfileInfoPage.xaml",
+    "Views/UpdateProfileInfoPage.xaml.cs",
+    "ViewModels/AddExpenseViewModel.cs",
+    "Services/ExpenseManager.cs",
+    "AppShell.xaml.cs",
+    "AppShell.xaml.cs",
+    "Models/Expense.cs"
+   ],
+   "gold": [
+    "Services/FirebaseService.cs",
+    "AppShell.xaml.cs"
+   ],
+   "hit": true,
+   "rank": 8,
+   "gold_prec": 0.2,
+   "all_gold": 0.5
+  },
+  {
+   "query": "Which services are registered as singletons in MauiProgram.cs, and which registrations are transient?",
+   "files": [
+    "Services/AppNotifier.cs",
+    "MauiProgram.cs",
+    "Services/AdService.cs",
+    "MauiProgram.cs",
+    "MauiProgram.cs",
+    "Services/NotificationService.cs",
+    "MauiProgram.cs",
+    "AppShell.xaml.cs",
+    "MauiProgram.cs"
+   ],
+   "gold": [
+    "MauiProgram.cs"
+   ],
+   "hit": true,
+   "rank": 2,
+   "gold_prec": 0.5555555555555556,
+   "all_gold": 1.0
+  }
+ ],
+ "queries_with_model_dependent_context": 0
+}

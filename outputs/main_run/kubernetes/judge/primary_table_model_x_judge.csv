@@ -1,0 +1,10 @@
+model,judge_model,n,RAG,vanilla,fark_ham,n_ret_haric,fark_ret_haric,ret_orani_rag,ret_orani_vanilla,yetersiz_n
+deepseek-coder:6.7b,deepseek-coder:6.7b,24,2.583,1.375,1.208,4,0.25,0.5,0.833,True
+deepseek-coder:6.7b,llama3:latest,24,2.792,1.417,1.375,4,-0.25,0.5,0.833,True
+deepseek-coder:6.7b,qwen2.5-coder:7b,24,2.583,1.208,1.375,4,0.5,0.5,0.833,True
+llama3:latest,deepseek-coder:6.7b,24,3.0,2.333,0.667,24,0.667,0.25,0.0,False
+llama3:latest,llama3:latest,24,3.833,2.333,1.5,24,1.5,0.25,0.0,False
+llama3:latest,qwen2.5-coder:7b,24,3.5,1.5,2.0,24,2.0,0.25,0.0,False
+qwen2.5-coder:7b,deepseek-coder:6.7b,24,3.208,2.292,0.917,24,0.917,0.208,0.0,False
+qwen2.5-coder:7b,llama3:latest,24,3.792,2.458,1.333,24,1.333,0.208,0.0,False
+qwen2.5-coder:7b,qwen2.5-coder:7b,24,3.417,1.833,1.583,24,1.583,0.208,0.0,False

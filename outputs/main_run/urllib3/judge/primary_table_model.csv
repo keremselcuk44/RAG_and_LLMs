@@ -1,0 +1,4 @@
+model,n,RAG,vanilla,fark_ham,n_ret_haric,fark_ret_haric,ret_orani_rag,ret_orani_vanilla,yetersiz_n
+deepseek-coder:6.7b,36,4.306,1.972,2.333,24,1.542,0.0,0.333,False
+llama3:latest,36,4.333,2.472,1.861,36,1.861,0.0,0.0,False
+qwen2.5-coder:7b,36,4.111,2.861,1.25,36,1.25,0.0,0.0,False

@@ -1,0 +1,28 @@
+judge_model,model,query,context_precision_old,context_precision_new,filled,filled_at_utc
+deepseek-coder:6.7b,qwen2.5-coder:7b,Which six HTTP methods are included in Retry.DEFAULT_ALLOWED_METHODS by default?,,0.5666666666525,True,2026-10-30T19:58:57Z
+deepseek-coder:6.7b,qwen2.5-coder:7b,"What is the value of Retry.DEFAULT_RETRY_AFTER_MAX, and what does it constrain?",,0.8755456349096906,True,2026-10-30T19:58:57Z
+deepseek-coder:6.7b,qwen2.5-coder:7b,"In Retry.increment(), when the error is classified as a connection error (self._is_connection_error(error) is True) and self.connect has been explicitly set to False, what happens instead of decrementing a retry counter?",,0.9583333333173611,True,2026-10-30T19:58:57Z
+deepseek-coder:6.7b,llama3:latest,Which six HTTP methods are included in Retry.DEFAULT_ALLOWED_METHODS by default?,,0.5666666666525,True,2026-10-30T19:58:57Z
+deepseek-coder:6.7b,llama3:latest,"What is the value of Retry.DEFAULT_RETRY_AFTER_MAX, and what does it constrain?",,0.8755456349096906,True,2026-10-30T19:58:57Z
+deepseek-coder:6.7b,llama3:latest,"In Retry.increment(), when the error is classified as a connection error (self._is_connection_error(error) is True) and self.connect has been explicitly set to False, what happens instead of decrementing a retry counter?",,0.9583333333173611,True,2026-10-30T19:58:57Z
+deepseek-coder:6.7b,deepseek-coder:6.7b,Which six HTTP methods are included in Retry.DEFAULT_ALLOWED_METHODS by default?,,0.5666666666525,True,2026-10-30T19:58:57Z
+deepseek-coder:6.7b,deepseek-coder:6.7b,"What is the value of Retry.DEFAULT_RETRY_AFTER_MAX, and what does it constrain?",,0.8755456349096906,True,2026-10-30T19:58:57Z
+deepseek-coder:6.7b,deepseek-coder:6.7b,"In Retry.increment(), when the error is classified as a connection error (self._is_connection_error(error) is True) and self.connect has been explicitly set to False, what happens instead of decrementing a retry counter?",,0.9583333333173611,True,2026-10-30T19:58:57Z
+llama3:latest,qwen2.5-coder:7b,Which six HTTP methods are included in Retry.DEFAULT_ALLOWED_METHODS by default?,,0.99999999998,True,2026-10-30T20:00:29Z
+llama3:latest,qwen2.5-coder:7b,"What is the value of Retry.DEFAULT_RETRY_AFTER_MAX, and what does it constrain?",,0.9087301587171768,True,2026-10-30T20:00:29Z
+llama3:latest,qwen2.5-coder:7b,"In Retry.increment(), when the error is classified as a connection error (self._is_connection_error(error) is True) and self.connect has been explicitly set to False, what happens instead of decrementing a retry counter?",,0.9467813051041186,True,2026-10-30T20:00:29Z
+llama3:latest,llama3:latest,Which six HTTP methods are included in Retry.DEFAULT_ALLOWED_METHODS by default?,,0.99999999998,True,2026-10-30T20:00:29Z
+llama3:latest,llama3:latest,"What is the value of Retry.DEFAULT_RETRY_AFTER_MAX, and what does it constrain?",,0.9087301587171768,True,2026-10-30T20:00:29Z
+llama3:latest,llama3:latest,"In Retry.increment(), when the error is classified as a connection error (self._is_connection_error(error) is True) and self.connect has been explicitly set to False, what happens instead of decrementing a retry counter?",,0.9467813051041186,True,2026-10-30T20:00:29Z
+llama3:latest,deepseek-coder:6.7b,Which six HTTP methods are included in Retry.DEFAULT_ALLOWED_METHODS by default?,,0.99999999998,True,2026-10-30T20:00:29Z
+llama3:latest,deepseek-coder:6.7b,"What is the value of Retry.DEFAULT_RETRY_AFTER_MAX, and what does it constrain?",,0.9087301587171768,True,2026-10-30T20:00:29Z
+llama3:latest,deepseek-coder:6.7b,"In Retry.increment(), when the error is classified as a connection error (self._is_connection_error(error) is True) and self.connect has been explicitly set to False, what happens instead of decrementing a retry counter?",,0.9467813051041186,True,2026-10-30T20:00:29Z
+qwen2.5-coder:7b,qwen2.5-coder:7b,Which six HTTP methods are included in Retry.DEFAULT_ALLOWED_METHODS by default?,,0.19999999998,True,2026-10-30T20:01:50Z
+qwen2.5-coder:7b,qwen2.5-coder:7b,"What is the value of Retry.DEFAULT_RETRY_AFTER_MAX, and what does it constrain?",,0.49999999995,True,2026-10-30T20:01:50Z
+qwen2.5-coder:7b,qwen2.5-coder:7b,"In Retry.increment(), when the error is classified as a connection error (self._is_connection_error(error) is True) and self.connect has been explicitly set to False, what happens instead of decrementing a retry counter?",,0.0,True,2026-10-30T20:01:50Z
+qwen2.5-coder:7b,llama3:latest,Which six HTTP methods are included in Retry.DEFAULT_ALLOWED_METHODS by default?,,0.19999999998,True,2026-10-30T20:01:50Z
+qwen2.5-coder:7b,llama3:latest,"What is the value of Retry.DEFAULT_RETRY_AFTER_MAX, and what does it constrain?",,0.49999999995,True,2026-10-30T20:01:50Z
+qwen2.5-coder:7b,llama3:latest,"In Retry.increment(), when the error is classified as a connection error (self._is_connection_error(error) is True) and self.connect has been explicitly set to False, what happens instead of decrementing a retry counter?",,0.0,True,2026-10-30T20:01:50Z
+qwen2.5-coder:7b,deepseek-coder:6.7b,Which six HTTP methods are included in Retry.DEFAULT_ALLOWED_METHODS by default?,,0.19999999998,True,2026-10-30T20:01:50Z
+qwen2.5-coder:7b,deepseek-coder:6.7b,"What is the value of Retry.DEFAULT_RETRY_AFTER_MAX, and what does it constrain?",,0.49999999995,True,2026-10-30T20:01:50Z
+qwen2.5-coder:7b,deepseek-coder:6.7b,"In Retry.increment(), when the error is classified as a connection error (self._is_connection_error(error) is True) and self.connect has been explicitly set to False, what happens instead of decrementing a retry counter?",,0.0,True,2026-10-30T20:01:50Z
