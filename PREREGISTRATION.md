@@ -621,3 +621,38 @@ recall'u. Çıktı: `reanalysis/out/prefix_kt.json`.
 **Değişen dosyalar:** `run_vanilla_prefixed.py`, `chunk_counts.py`, `kaggle/rag_amendment6.ipynb`
 (yeni), `preregistration/lock.json` (`amendments`), bu belge. Kilitli yapılandırma
 (`config`, `models`, `corpora`, `prompts_sha256`) değişmedi.
+
+---
+
+## Amendment 7 — POST HOC: üçüncü hakem turundaki yeniden analizler (2026-12-05)
+
+**Durum:** Tüm sonuçlar görüldükten sonra, hakem isteği üzerine. **Yeni model koşusu yok**; yalnız
+yayımlanan çıktılar yeniden analiz edildi (`reanalysis/round7.py` → `reanalysis/out/round7.json`).
+
+1. **Ana iddia yeniden ön-kayıtlı tahmin edici üzerinden.** §6(a) ana iddianın **ret-hariç fark**
+   üzerinden kurulacağını söylüyor; makalenin önceki sürümleri ham farkla başlıyordu. Bu sürüm
+   ret-hariç proje özetini (üç modelin ortalaması) soru düzeyinde bootstrap GA'larıyla verir ve
+   iddiayı onun üzerine kurar: urllib3 1.55 (0.92–2.21), Kubernetes 0.94 (0.39–1.51), PayApp 0.53
+   (−0.09–1.16). DeepSeek-Coder/Kubernetes hücresinde ret-hariç yalnız 4 soru kalıyor. Boru hattı
+   §6(a)'daki n<5 eşiğini hakem kararı satırlarına (12) uygulamıştı; bu hücre artık "yetersiz n"
+   olarak işaretlenir ve yorumlanmaz.
+2. **Geliştirme soruları.** `validation/combined_2026-10-26/` içindeki geliştirme deneylerinde,
+   plan dondurulmadan önce 15 soru (K2, K6, K12, K18, K20; U1, U4, U5, U8, U12; P1, P3, P11,
+   P17, P20) sonuç puanlarıyla kullanıldı. Ana karşılaştırmalar bu sorular çıkarılarak tekrarlandı.
+3. **Model bazlı öz-yargı etkileri.** Hakem cömertliği her matrisin altı köşegen dışı hücresine
+   oturtulan toplamsal modelle kestirildi. δ_G = öz-puan − uydurulan değer; 5.000 bootstrap ve
+   18 tahmin üzerinde Holm uygulandı. Amendment 4'teki I(G), bu modelde (δ_G + δ̄)/3'e eşittir.
+4. **Kesin testler ve aralıklar.**
+   * "RAG − önekli vanilla" ve anahtar-terim farkları için kesin işaret çevirme testleri ve Holm.
+   * Hit@10 için Wilson aralıkları, MRR için bootstrap aralıkları.
+5. **Ek duyarlılık analizleri.**
+   * Dosya adı terimleri çıkarılarak anahtar-terim recall'u.
+   * PayApp kazancı, referansın dosya adı verip vermemesine göre ayrı ayrı.
+   * On soruluk alt kümeler.
+6. **Veri koruması.** `validation/combined_2026-10-26/gen_payapp_bge.jsonl` içindeki PayApp
+   bağlamları yalnız dosya yolu başlıklarına indirildi.
+
+**Değişen dosyalar:** `reanalysis/round7.py` (yeni), `reanalysis/out/round7.json`,
+`reanalysis/out/dev_questions.json`, `reanalysis/figs_pil.py` (yazı tipi yedeği),
+`validation/combined_2026-10-26/gen_payapp_bge.jsonl`, `preregistration/lock.json`
+(`amendments`), `README.md`, bu belge.

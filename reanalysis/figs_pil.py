@@ -7,10 +7,20 @@ from PIL import Image, ImageDraw, ImageFont
 
 DPI = 600; PX = DPI / 72.0
 WIDTH = int(3.26 * DPI)
-FD = r"C:\Windows\Fonts"
+# Times New Roman on Windows; Liberation Serif or DejaVu Serif elsewhere (metric-compatible fallback).
+FONT_CANDIDATES = {
+    "": ["C:/Windows/Fonts/times.ttf", "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
+         "/Library/Fonts/Times New Roman.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"],
+    "b": ["C:/Windows/Fonts/timesbd.ttf", "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf",
+          "/Library/Fonts/Times New Roman Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"],
+    "i": ["C:/Windows/Fonts/timesi.ttf", "/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf",
+          "/Library/Fonts/Times New Roman Italic.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf"],
+}
 def F(pt, style=""):
-    name = {"": "times.ttf", "b": "timesbd.ttf", "i": "timesi.ttf"}[style]
-    return ImageFont.truetype(os.path.join(FD, name), int(round(pt * PX)))
+    for path in FONT_CANDIDATES[style]:
+        if os.path.exists(path):
+            return ImageFont.truetype(path, int(round(pt * PX)))
+    raise FileNotFoundError("No serif font found; add a path to FONT_CANDIDATES")
 INK, INK2, GRID, SURF = (11, 11, 11), (82, 81, 78), (228, 227, 223), (255, 255, 255)
 def hexc(h): h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 BLUE, ORANGE, AQUA, GRAY = hexc("#2a78d6"), hexc("#eb6834"), hexc("#1baf7a"), hexc("#d9d8d3")

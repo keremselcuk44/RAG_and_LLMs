@@ -128,6 +128,11 @@
    "id": 6,
    "date": "2026-12-02",
    "summary": "POST HOC (hakem isteği): vanilla koşulu kod tabanı ön ekiyle yeniden üretildi ve puanlandı (run_vanilla_prefixed.py; 168 üretim, 504 hakem kararı; kilit denetimi geçti); parent/child chunk sayıları hesaplandı (chunk_counts.py). Ana koşunun hiçbir sonucu değişmedi; kilitli yapılandırma değişmedi."
+  },
+  {
+   "id": 7,
+   "date": "2026-12-05",
+   "summary": "POST HOC (üçüncü hakem): yeni model koşusu yok. Ana iddia yeniden ön-kayıtlı ret-hariç fark (§6a) üzerinden kuruldu; geliştirme sırasında kullanılan 15 soru açıklandı ve onlarsız duyarlılık analizi eklendi; dışı-köşegen cömertliğe karşı model bazlı öz-yargı etkileri δ_G; kesin işaret çevirme testleri; dosya adı terimleri olmadan anahtar-terim recall'u (reanalysis/round7.py). validation/ içindeki PayApp bağlamları yalnız dosya yollarına indirildi."
   }
  ],
  "runtime": {
