@@ -33,3 +33,13 @@ Thumbs.db
 chroma_*/
 smoke/
 results/
+
+# Yerel araç/asistan klasörleri (asla yüklenmez)
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+# Arşivler (özel kod içerebilir)
+*.zip
+*.7z
+*.tar.gz

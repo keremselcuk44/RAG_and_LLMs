@@ -1314,7 +1314,7 @@ kararlar soru bazındaki farklara değil, **retrieval'in deterministik**
 
 ## 13. NO-GO maddelerinin kapatılması ve ön-kayıt (2026-10-27)
 
-**Ön-kayıt commit'i:** `373c1814f45bf0f88bd479da738180f56401fb34`
+**Ön-kayıt commit'i:** `373c1814f45bf0f88bd479da738180f56401fb34` (git geçmişi 2026-12-05'te özel PayApp kodunu çıkarmak için yeniden yazıldı; aynı içerikli yeni commit: `5614ef1f98f92b9309f3fc2226bdd1606cfa7b3b`, bkz. README)
 Bu commit `PREREGISTRATION.md`, `preregistration/lock.json` ve aşağıdaki tüm kod
 değişikliklerini tek seferde içerir. Bu commit'ten sonra yapılandırma, prompt'lar, altın
 etiketler, metrik tanımları ve ret kuralı değişmez. (SHA, commit'in kendi içine
@@ -1414,7 +1414,7 @@ RAG prompt'u ve jüri rubriği yayınlananla birebir aynı. Üç şablonun sha25
 
 ### 13.7 Amendment 1 — urllib3 2.8.0'a sabitlendi (2026-10-27)
 
-**Amendment commit'i:** `8e4b66f5ffaff074f424f8f7e0aba4a93853ffcd`
+**Amendment commit'i:** `8e4b66f5ffaff074f424f8f7e0aba4a93853ffcd` (yeniden yazılmış geçmişte: `f4fcc05f89cfb54b3449c086b12f186b658a6c49`, bkz. README)
 
 Tam koşu başlamadan, sonuç görülmeden yapılan denetimde bulundu: ön-kayıttaki urllib3
 commit'i `8883fd9` (2026-10-23) yayınlanan koşudan sonra geliyor ve

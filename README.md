@@ -83,7 +83,7 @@ reproduce `reanalysis/out/results.json`, `answers_scored.csv`, `refusal_audit.cs
 exactly, and `prefix_kt.py` reproduces `prefix_kt.json` exactly. The PayApp key-term columns of
 `span_check.csv` need the withheld context text; `analysis2.py` therefore keeps them from the released file.
 
-Table and figure numbers refer to manuscript version 7.
+Table and figure numbers refer to manuscript version 8.
 
 | Paper | Source |
 |---|---|
@@ -111,7 +111,7 @@ a second annotator; the paper treats the related findings as exploratory.
 
 * `span_classification.csv` — the 25 RAG refusals given with a gold file in context: rank of the first gold
   context, whether the retrieved gold chunks contained the complete answer, part of it, or none of it, and
-  what they contained (Table XI).
+  what they contained (Table XI; the paper does not use these labels for any conclusion).
 * `refusal_audit_labels.csv` — the 72 answers flagged by the refusal rule (Appendix C). 67 are outright
   refusals; 5 decline and then add generic statements without codebase-specific facts. These 5 are the
   flagged answers with a mean judge score above 1 (1.33–2.00); the label column records this split.
@@ -164,6 +164,33 @@ public, time-stamped registry.
   end-to-end embedding comparison in §12.5a.
 * `rapor.md` and `rapor.html` are an early single-model report from development and are not used in the
   paper.
+
+## Commit history (rewritten on 2026-12-05)
+
+On 2026-12-05 the history of `main` was rewritten to remove private PayApp source code that an earlier version
+of `validation/combined_2026-10-26/gen_payapp_bge.jsonl` and a zip archive contained, and an earlier manuscript
+file. In every commit, `gen_payapp_bge.jsonl` was replaced by its cleaned version (contexts reduced to file-path
+headers), and the zip and the manuscript file were removed. All other file contents, commit messages, and author
+dates are unchanged; only the commit identifiers changed. Documents written before the rewrite cite the old
+identifiers:
+
+| Old | New | Commit |
+|---|---|---|
+| 48d3c21 | 48d3c21 | Initial upload (unchanged) |
+| f85b101 | f85b101 | (unchanged) |
+| 373c181 | 5614ef1 | Analysis plan frozen (2026-10-27) |
+| 1c75f6c | 1098e13 | Report §13: plan commit recorded |
+| 8e4b66f | f4fcc05 | Amendment 1 |
+| cc5f695 | 6c8b136 | Report §13.7: Amendment 1 commit recorded |
+| 7e551ff | 30f60b1 | Amendment 2 |
+| 9222037 | 591cd4c | Edits |
+| ddcb555 | 81d0f18 | Bug fix |
+| 508d9c8 | 17bf56b | Amendment 4 |
+| 402b850 | da3199a | Amendment 5 |
+| c11a6d9 | d2019ce | Notebook restored to Amendment 4 |
+| fe1ed18 | 8efedaf | Manuscript edits |
+| a9f17b7 | ad15886 | Manuscript edits |
+| d62a0f9 | 79c1307 | Amendment 6, outputs, reanalysis scripts, README |
 
 ## Notes
 
